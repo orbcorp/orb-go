@@ -352,7 +352,9 @@ func (r BillingEntityStatus) IsKnown() bool {
 
 type BillingEntityTaxRegistration struct {
 	// The jurisdiction the registration applies to. If null, it applies to every
-	// customer.
+	// customer. A Canadian provincial registration (`CA PST-BC`, `CA PST-MB`,
+	// `CA PST-SK`, `CA QST`) only applies to customers in its province, whatever this
+	// field holds.
 	AppliesTo string `json:"applies_to" api:"required,nullable"`
 	// The tax registration type, for example `DE VAT`.
 	Code string `json:"code" api:"required"`
@@ -414,7 +416,9 @@ type AccountBillingEntityNewParamsTaxRegistration struct {
 	// The registration number.
 	Value param.Field[string] `json:"value" api:"required"`
 	// The jurisdiction the registration applies to. If null, it applies to every
-	// customer.
+	// customer. A Canadian provincial registration (`CA PST-BC`, `CA PST-MB`,
+	// `CA PST-SK`, `CA QST`) only applies to customers in its province, whatever this
+	// field holds.
 	AppliesTo param.Field[string] `json:"applies_to"`
 }
 
@@ -493,7 +497,9 @@ type AccountBillingEntityUpdateParamsTaxRegistration struct {
 	// The registration number.
 	Value param.Field[string] `json:"value" api:"required"`
 	// The jurisdiction the registration applies to. If null, it applies to every
-	// customer.
+	// customer. A Canadian provincial registration (`CA PST-BC`, `CA PST-MB`,
+	// `CA PST-SK`, `CA QST`) only applies to customers in its province, whatever this
+	// field holds.
 	AppliesTo param.Field[string] `json:"applies_to"`
 }
 
@@ -607,7 +613,9 @@ type AccountBillingEntityUpdateByExternalIDParamsTaxRegistration struct {
 	// The registration number.
 	Value param.Field[string] `json:"value" api:"required"`
 	// The jurisdiction the registration applies to. If null, it applies to every
-	// customer.
+	// customer. A Canadian provincial registration (`CA PST-BC`, `CA PST-MB`,
+	// `CA PST-SK`, `CA QST`) only applies to customers in its province, whatever this
+	// field holds.
 	AppliesTo param.Field[string] `json:"applies_to"`
 }
 
