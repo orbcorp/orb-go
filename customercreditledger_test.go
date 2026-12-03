@@ -86,6 +86,7 @@ func TestCustomerCreditLedgerNewEntryWithOptionalParams(t *testing.T) {
 				MarkAsPaid:               orb.F(true),
 				Memo:                     orb.F("memo"),
 				NetTerms:                 orb.F(int64(0)),
+				PaymentExternalID:        orb.F("external_payment_id_123"),
 				RequireSuccessfulPayment: orb.F(true),
 			}),
 			Metadata: orb.F(map[string]string{
@@ -138,6 +139,7 @@ func TestCustomerCreditLedgerNewEntryByExternalIDWithOptionalParams(t *testing.T
 				MarkAsPaid:               orb.F(true),
 				Memo:                     orb.F("memo"),
 				NetTerms:                 orb.F(int64(0)),
+				PaymentExternalID:        orb.F("external_payment_id_123"),
 				RequireSuccessfulPayment: orb.F(true),
 			}),
 			Metadata: orb.F(map[string]string{

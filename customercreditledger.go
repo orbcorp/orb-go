@@ -2352,6 +2352,9 @@ type CustomerCreditLedgerNewEntryParamsAddIncrementCreditLedgerEntryRequestParam
 	// '0' here represents that the invoice is due on issue. You must set either
 	// `net_terms` or `custom_due_date`, but not both.
 	NetTerms param.Field[int64] `json:"net_terms"`
+	// An optional external ID to associate with the payment. Only applicable when
+	// `mark_as_paid` is true.
+	PaymentExternalID param.Field[string] `json:"payment_external_id"`
 	// If true, the new credit block will require that the corresponding invoice is
 	// paid before it can be drawn down from.
 	RequireSuccessfulPayment param.Field[bool] `json:"require_successful_payment"`
@@ -2691,6 +2694,9 @@ type CustomerCreditLedgerNewEntryByExternalIDParamsAddIncrementCreditLedgerEntry
 	// '0' here represents that the invoice is due on issue. You must set either
 	// `net_terms` or `custom_due_date`, but not both.
 	NetTerms param.Field[int64] `json:"net_terms"`
+	// An optional external ID to associate with the payment. Only applicable when
+	// `mark_as_paid` is true.
+	PaymentExternalID param.Field[string] `json:"payment_external_id"`
 	// If true, the new credit block will require that the corresponding invoice is
 	// paid before it can be drawn down from.
 	RequireSuccessfulPayment param.Field[bool] `json:"require_successful_payment"`
