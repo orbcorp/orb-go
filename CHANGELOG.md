@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.148.0](https://github.com/orbcorp/orb-go/compare/v1.147.0...v1.148.0) (2026-12-04)
+
+
+### Features
+
+* **api:** add optional payment_external_id to add-credits invoice settings ([fdd1fb8](https://github.com/orbcorp/orb-go/commit/fdd1fb8a332f3bf1d6b43b21d3b6bd548aaf9a06))
+
 ## [1.147.0](https://github.com/orbcorp/orb-go/compare/v1.146.0...v1.147.0) (2026-12-02)
 
 
