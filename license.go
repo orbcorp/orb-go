@@ -89,6 +89,24 @@ func (r *LicenseService) ListAutoPaging(ctx context.Context, query LicenseListPa
 	return pagination.NewPageAutoPager(r.List(ctx, query, opts...))
 }
 
+// This endpoint sets many licenses on a subscription active or inactive in one
+// request, 100 at most by default.
+//
+// Each operation names a license and the state it should end up in. A license
+// already in that state is left `unchanged`, so a request can be repeated safely.
+// The request is all or nothing: if any operation is invalid, nothing is written
+// and the error lists every invalid operation.
+//
+// Setting a license's state replaces what was scheduled for it. Activating cancels
+// later licenses scheduled for the same external id, and deactivating cancels the
+// ones that would start on or after the deactivation date.
+func (r *LicenseService) BulkSetState(ctx context.Context, body LicenseBulkSetStateParams, opts ...option.RequestOption) (res *LicenseBulkSetStateResponse, err error) {
+	opts = slices.Concat(r.Options, opts)
+	path := "licenses/bulk"
+	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
+	return res, err
+}
+
 // This endpoint is used to deactivate an existing license.
 //
 // If an end date is provided, the license will be deactivated at the **start** of
@@ -261,6 +279,124 @@ func (r LicenseListResponseStatus) IsKnown() bool {
 	return false
 }
 
+type LicenseBulkSetStateResponse struct {
+	// One result per operation, in request order.
+	Data []LicenseBulkSetStateResponseData `json:"data" api:"required"`
+	JSON licenseBulkSetStateResponseJSON   `json:"-"`
+}
+
+// licenseBulkSetStateResponseJSON contains the JSON metadata for the struct
+// [LicenseBulkSetStateResponse]
+type licenseBulkSetStateResponseJSON struct {
+	Data        apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *LicenseBulkSetStateResponse) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r licenseBulkSetStateResponseJSON) RawJSON() string {
+	return r.raw
+}
+
+type LicenseBulkSetStateResponseData struct {
+	ExternalLicenseID string `json:"external_license_id" api:"required"`
+	// Null when no license exists for this external id, or when the operation only
+	// cancelled unstarted licenses.
+	License       LicenseBulkSetStateResponseDataLicense `json:"license" api:"required,nullable"`
+	LicenseTypeID string                                 `json:"license_type_id" api:"required"`
+	Result        LicenseBulkSetStateResponseDataResult  `json:"result" api:"required"`
+	JSON          licenseBulkSetStateResponseDataJSON    `json:"-"`
+}
+
+// licenseBulkSetStateResponseDataJSON contains the JSON metadata for the struct
+// [LicenseBulkSetStateResponseData]
+type licenseBulkSetStateResponseDataJSON struct {
+	ExternalLicenseID apijson.Field
+	License           apijson.Field
+	LicenseTypeID     apijson.Field
+	Result            apijson.Field
+	raw               string
+	ExtraFields       map[string]apijson.Field
+}
+
+func (r *LicenseBulkSetStateResponseData) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r licenseBulkSetStateResponseDataJSON) RawJSON() string {
+	return r.raw
+}
+
+// Null when no license exists for this external id, or when the operation only
+// cancelled unstarted licenses.
+type LicenseBulkSetStateResponseDataLicense struct {
+	ID                string                                       `json:"id" api:"required"`
+	EndDate           time.Time                                    `json:"end_date" api:"required,nullable" format:"date-time"`
+	ExternalLicenseID string                                       `json:"external_license_id" api:"required"`
+	LicenseTypeID     string                                       `json:"license_type_id" api:"required"`
+	StartDate         time.Time                                    `json:"start_date" api:"required" format:"date-time"`
+	Status            LicenseBulkSetStateResponseDataLicenseStatus `json:"status" api:"required"`
+	SubscriptionID    string                                       `json:"subscription_id" api:"required"`
+	JSON              licenseBulkSetStateResponseDataLicenseJSON   `json:"-"`
+}
+
+// licenseBulkSetStateResponseDataLicenseJSON contains the JSON metadata for the
+// struct [LicenseBulkSetStateResponseDataLicense]
+type licenseBulkSetStateResponseDataLicenseJSON struct {
+	ID                apijson.Field
+	EndDate           apijson.Field
+	ExternalLicenseID apijson.Field
+	LicenseTypeID     apijson.Field
+	StartDate         apijson.Field
+	Status            apijson.Field
+	SubscriptionID    apijson.Field
+	raw               string
+	ExtraFields       map[string]apijson.Field
+}
+
+func (r *LicenseBulkSetStateResponseDataLicense) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r licenseBulkSetStateResponseDataLicenseJSON) RawJSON() string {
+	return r.raw
+}
+
+type LicenseBulkSetStateResponseDataLicenseStatus string
+
+const (
+	LicenseBulkSetStateResponseDataLicenseStatusActive   LicenseBulkSetStateResponseDataLicenseStatus = "active"
+	LicenseBulkSetStateResponseDataLicenseStatusInactive LicenseBulkSetStateResponseDataLicenseStatus = "inactive"
+)
+
+func (r LicenseBulkSetStateResponseDataLicenseStatus) IsKnown() bool {
+	switch r {
+	case LicenseBulkSetStateResponseDataLicenseStatusActive, LicenseBulkSetStateResponseDataLicenseStatusInactive:
+		return true
+	}
+	return false
+}
+
+type LicenseBulkSetStateResponseDataResult string
+
+const (
+	LicenseBulkSetStateResponseDataResultCreated     LicenseBulkSetStateResponseDataResult = "created"
+	LicenseBulkSetStateResponseDataResultReactivated LicenseBulkSetStateResponseDataResult = "reactivated"
+	LicenseBulkSetStateResponseDataResultDeactivated LicenseBulkSetStateResponseDataResult = "deactivated"
+	LicenseBulkSetStateResponseDataResultUnchanged   LicenseBulkSetStateResponseDataResult = "unchanged"
+)
+
+func (r LicenseBulkSetStateResponseDataResult) IsKnown() bool {
+	switch r {
+	case LicenseBulkSetStateResponseDataResultCreated, LicenseBulkSetStateResponseDataResultReactivated, LicenseBulkSetStateResponseDataResultDeactivated, LicenseBulkSetStateResponseDataResultUnchanged:
+		return true
+	}
+	return false
+}
+
 type LicenseDeactivateResponse struct {
 	ID                string                          `json:"id" api:"required"`
 	EndDate           time.Time                       `json:"end_date" api:"required,nullable" format:"date-time"`
@@ -407,6 +543,33 @@ func (r LicenseListParamsStatus) IsKnown() bool {
 		return true
 	}
 	return false
+}
+
+type LicenseBulkSetStateParams struct {
+	// The licenses to set active or inactive, 100 at most by default. A license can
+	// appear only once.
+	Operations     param.Field[[]LicenseBulkSetStateParamsOperation] `json:"operations" api:"required"`
+	SubscriptionID param.Field[string]                               `json:"subscription_id" api:"required"`
+}
+
+func (r LicenseBulkSetStateParams) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+type LicenseBulkSetStateParamsOperation struct {
+	// The state the license should end up in.
+	Active param.Field[bool] `json:"active" api:"required"`
+	// The external identifier for the license.
+	ExternalLicenseID param.Field[string] `json:"external_license_id" api:"required"`
+	LicenseTypeID     param.Field[string] `json:"license_type_id" api:"required"`
+	// When the change takes effect, at the start of this date in the customer's
+	// timezone. Defaults to today for an activation and tomorrow for a deactivation. A
+	// deactivation date of today or earlier means tomorrow.
+	Date param.Field[time.Time] `json:"date" format:"date"`
+}
+
+func (r LicenseBulkSetStateParamsOperation) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
 }
 
 type LicenseDeactivateParams struct {
