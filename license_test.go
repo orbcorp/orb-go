@@ -27,7 +27,7 @@ func TestLicenseNewWithOptionalParams(t *testing.T) {
 		option.WithAPIKey("My API Key"),
 	)
 	_, err := client.Licenses.New(context.TODO(), orb.LicenseNewParams{
-		ExternalLicenseID: orb.F("external_license_id"),
+		ExternalLicenseID: orb.F("x"),
 		LicenseTypeID:     orb.F("license_type_id"),
 		SubscriptionID:    orb.F("subscription_id"),
 		EndDate:           orb.F(time.Now()),

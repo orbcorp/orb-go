@@ -84,8 +84,8 @@ func TestEventIngestWithOptionalParams(t *testing.T) {
 	)
 	_, err := client.Events.Ingest(context.TODO(), orb.EventIngestParams{
 		Events: orb.F([]orb.EventIngestParamsEvent{{
-			EventName:      orb.F("event_name"),
-			IdempotencyKey: orb.F("idempotency_key"),
+			EventName:      orb.F("x"),
+			IdempotencyKey: orb.F("x"),
 			Properties: orb.F(map[string]interface{}{
 				"foo": "bar",
 			}),
