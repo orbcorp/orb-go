@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.149.0](https://github.com/orbcorp/orb-go/compare/v1.148.0...v1.149.0) (2026-12-06)
+
+
+### Features
+
+* **api:** add bulk endpoint to set license states active or inactive ([545e21d](https://github.com/orbcorp/orb-go/commit/545e21d65ecb2357e0edec2734ce19bc1a01eab1))
+* **api:** api update ([545e21d](https://github.com/orbcorp/orb-go/commit/545e21d65ecb2357e0edec2734ce19bc1a01eab1))
+
 ## [1.148.0](https://github.com/orbcorp/orb-go/compare/v1.147.0...v1.148.0) (2026-12-04)
 
 
