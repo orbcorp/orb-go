@@ -585,6 +585,9 @@ type InvoiceFetchUpcomingResponse struct {
 	// | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
 	// | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
 	CustomerTaxID shared.CustomerTaxID `json:"customer_tax_id" api:"required,nullable"`
+	// Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+	// code.
+	CustomerTaxIDs []shared.CustomerTaxID `json:"customer_tax_ids" api:"required"`
 	// This field is deprecated in favor of `discounts`. If a `discounts` list is
 	// provided, the first discount in the list will be returned. If the list is empty,
 	// `None` will be returned.
@@ -699,6 +702,7 @@ type invoiceFetchUpcomingResponseJSON struct {
 	Customer                    apijson.Field
 	CustomerBalanceTransactions apijson.Field
 	CustomerTaxID               apijson.Field
+	CustomerTaxIDs              apijson.Field
 	Discount                    apijson.Field
 	Discounts                   apijson.Field
 	DueDate                     apijson.Field
@@ -1683,6 +1687,9 @@ type InvoiceIssueSummaryResponse struct {
 	// | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
 	// | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
 	CustomerTaxID shared.CustomerTaxID `json:"customer_tax_id" api:"required,nullable"`
+	// Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+	// code.
+	CustomerTaxIDs []shared.CustomerTaxID `json:"customer_tax_ids" api:"required"`
 	// When the invoice payment is due. The due date is null if the invoice is not yet
 	// finalized.
 	DueDate time.Time `json:"due_date" api:"required,nullable" format:"date-time"`
@@ -1777,6 +1784,7 @@ type invoiceIssueSummaryResponseJSON struct {
 	Customer                    apijson.Field
 	CustomerBalanceTransactions apijson.Field
 	CustomerTaxID               apijson.Field
+	CustomerTaxIDs              apijson.Field
 	DueDate                     apijson.Field
 	EligibleToIssueAt           apijson.Field
 	HostedInvoiceURL            apijson.Field
@@ -2236,6 +2244,9 @@ type InvoiceListSummaryResponse struct {
 	// | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
 	// | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
 	CustomerTaxID shared.CustomerTaxID `json:"customer_tax_id" api:"required,nullable"`
+	// Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+	// code.
+	CustomerTaxIDs []shared.CustomerTaxID `json:"customer_tax_ids" api:"required"`
 	// When the invoice payment is due. The due date is null if the invoice is not yet
 	// finalized.
 	DueDate time.Time `json:"due_date" api:"required,nullable" format:"date-time"`
@@ -2330,6 +2341,7 @@ type invoiceListSummaryResponseJSON struct {
 	Customer                    apijson.Field
 	CustomerBalanceTransactions apijson.Field
 	CustomerTaxID               apijson.Field
+	CustomerTaxIDs              apijson.Field
 	DueDate                     apijson.Field
 	EligibleToIssueAt           apijson.Field
 	HostedInvoiceURL            apijson.Field

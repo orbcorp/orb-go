@@ -90,6 +90,11 @@ func TestCustomerNewWithOptionalParams(t *testing.T) {
 			Type:    orb.F(shared.CustomerTaxIDTypeAdNrt),
 			Value:   orb.F("value"),
 		}),
+		TaxIDs: orb.F([]shared.CustomerTaxIDParam{{
+			Country: orb.F(shared.CustomerTaxIDCountryAd),
+			Type:    orb.F(shared.CustomerTaxIDTypeAdNrt),
+			Value:   orb.F("value"),
+		}}),
 		Timezone: orb.F("timezone"),
 	})
 	if err != nil {
@@ -180,6 +185,11 @@ func TestCustomerUpdateWithOptionalParams(t *testing.T) {
 				Type:    orb.F(shared.CustomerTaxIDTypeAdNrt),
 				Value:   orb.F("value"),
 			}),
+			TaxIDs: orb.F([]shared.CustomerTaxIDParam{{
+				Country: orb.F(shared.CustomerTaxIDCountryAd),
+				Type:    orb.F(shared.CustomerTaxIDTypeAdNrt),
+				Value:   orb.F("value"),
+			}}),
 		},
 	)
 	if err != nil {
@@ -467,6 +477,11 @@ func TestCustomerUpdateByExternalIDWithOptionalParams(t *testing.T) {
 				Type:    orb.F(shared.CustomerTaxIDTypeAdNrt),
 				Value:   orb.F("value"),
 			}),
+			TaxIDs: orb.F([]shared.CustomerTaxIDParam{{
+				Country: orb.F(shared.CustomerTaxIDCountryAd),
+				Type:    orb.F(shared.CustomerTaxIDTypeAdNrt),
+				Value:   orb.F("value"),
+			}}),
 		},
 	)
 	if err != nil {

@@ -4702,8 +4702,9 @@ type CustomerEditedWebhookEventPropertiesPreviousAttributes struct {
 	// | Vietnam                | `vn_tin`     | Vietnamese Tax ID Number                                                                                |
 	// | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
 	// | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
-	TaxID shared.CustomerTaxID                                       `json:"tax_id" api:"nullable"`
-	JSON  customerEditedWebhookEventPropertiesPreviousAttributesJSON `json:"-"`
+	TaxID  shared.CustomerTaxID                                       `json:"tax_id" api:"nullable"`
+	TaxIDs []shared.CustomerTaxID                                     `json:"tax_ids" api:"nullable"`
+	JSON   customerEditedWebhookEventPropertiesPreviousAttributesJSON `json:"-"`
 }
 
 // customerEditedWebhookEventPropertiesPreviousAttributesJSON contains the JSON
@@ -4722,6 +4723,7 @@ type customerEditedWebhookEventPropertiesPreviousAttributesJSON struct {
 	PaymentProviderID      apijson.Field
 	ShippingAddress        apijson.Field
 	TaxID                  apijson.Field
+	TaxIDs                 apijson.Field
 	raw                    string
 	ExtraFields            map[string]apijson.Field
 }
@@ -7807,6 +7809,9 @@ type InvoiceIssuedSummaryWebhookEventInvoice struct {
 	// | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
 	// | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
 	CustomerTaxID shared.CustomerTaxID `json:"customer_tax_id" api:"required,nullable"`
+	// Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+	// code.
+	CustomerTaxIDs []shared.CustomerTaxID `json:"customer_tax_ids" api:"required"`
 	// When the invoice payment is due. The due date is null if the invoice is not yet
 	// finalized.
 	DueDate time.Time `json:"due_date" api:"required,nullable" format:"date-time"`
@@ -7901,6 +7906,7 @@ type invoiceIssuedSummaryWebhookEventInvoiceJSON struct {
 	Customer                    apijson.Field
 	CustomerBalanceTransactions apijson.Field
 	CustomerTaxID               apijson.Field
+	CustomerTaxIDs              apijson.Field
 	DueDate                     apijson.Field
 	EligibleToIssueAt           apijson.Field
 	HostedInvoiceURL            apijson.Field

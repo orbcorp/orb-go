@@ -1195,6 +1195,9 @@ type ChangedSubscriptionResourcesCreatedInvoice struct {
 	// | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
 	// | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
 	CustomerTaxID CustomerTaxID `json:"customer_tax_id" api:"required,nullable"`
+	// Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+	// code.
+	CustomerTaxIDs []CustomerTaxID `json:"customer_tax_ids" api:"required"`
 	// This field is deprecated in favor of `discounts`. If a `discounts` list is
 	// provided, the first discount in the list will be returned. If the list is empty,
 	// `None` will be returned.
@@ -1311,6 +1314,7 @@ type changedSubscriptionResourcesCreatedInvoiceJSON struct {
 	Customer                    apijson.Field
 	CustomerBalanceTransactions apijson.Field
 	CustomerTaxID               apijson.Field
+	CustomerTaxIDs              apijson.Field
 	Discount                    apijson.Field
 	Discounts                   apijson.Field
 	DueDate                     apijson.Field
@@ -3872,6 +3876,9 @@ type Invoice struct {
 	// | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
 	// | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
 	CustomerTaxID CustomerTaxID `json:"customer_tax_id" api:"required,nullable"`
+	// Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+	// code.
+	CustomerTaxIDs []CustomerTaxID `json:"customer_tax_ids" api:"required"`
 	// This field is deprecated in favor of `discounts`. If a `discounts` list is
 	// provided, the first discount in the list will be returned. If the list is empty,
 	// `None` will be returned.
@@ -3985,6 +3992,7 @@ type invoiceJSON struct {
 	Customer                    apijson.Field
 	CustomerBalanceTransactions apijson.Field
 	CustomerTaxID               apijson.Field
+	CustomerTaxIDs              apijson.Field
 	Discount                    apijson.Field
 	Discounts                   apijson.Field
 	DueDate                     apijson.Field

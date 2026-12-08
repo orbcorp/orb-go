@@ -582,6 +582,8 @@ type Customer struct {
 	// | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
 	// | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
 	TaxID shared.CustomerTaxID `json:"tax_id" api:"required,nullable"`
+	// Every tax ID the customer holds. `tax_id` is the first of these by code.
+	TaxIDs []shared.CustomerTaxID `json:"tax_ids" api:"required"`
 	// A timezone identifier from the IANA timezone database, such as
 	// "America/Los_Angeles". This "defaults to your account's timezone if not set.
 	// This cannot be changed after customer creation.
@@ -627,6 +629,7 @@ type customerJSON struct {
 	PortalURL                   apijson.Field
 	ShippingAddress             apijson.Field
 	TaxID                       apijson.Field
+	TaxIDs                      apijson.Field
 	Timezone                    apijson.Field
 	AccountingSyncConfiguration apijson.Field
 	AutomaticTaxEnabled         apijson.Field
@@ -1305,6 +1308,10 @@ type CustomerNewParams struct {
 	// | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
 	// | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
 	TaxID param.Field[shared.CustomerTaxIDParam] `json:"tax_id"`
+	// Every tax ID for a customer that holds more than one, for example a federal and
+	// a provincial registration. Replaces all of the customer's tax IDs when sent;
+	// can't be sent with `tax_id`.
+	TaxIDs param.Field[[]shared.CustomerTaxIDParam] `json:"tax_ids"`
 	// A timezone identifier from the IANA timezone database, such as
 	// `"America/Los_Angeles"`. This defaults to your account's timezone if not set.
 	// This cannot be changed after customer creation.
@@ -1725,6 +1732,10 @@ type CustomerUpdateParams struct {
 	// | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
 	// | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
 	TaxID param.Field[shared.CustomerTaxIDParam] `json:"tax_id"`
+	// Every tax ID for a customer that holds more than one, for example a federal and
+	// a provincial registration. Replaces all of the customer's tax IDs when sent;
+	// can't be sent with `tax_id`.
+	TaxIDs param.Field[[]shared.CustomerTaxIDParam] `json:"tax_ids"`
 }
 
 func (r CustomerUpdateParams) MarshalJSON() (data []byte, err error) {
@@ -2195,6 +2206,10 @@ type CustomerUpdateByExternalIDParams struct {
 	// | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
 	// | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
 	TaxID param.Field[shared.CustomerTaxIDParam] `json:"tax_id"`
+	// Every tax ID for a customer that holds more than one, for example a federal and
+	// a provincial registration. Replaces all of the customer's tax IDs when sent;
+	// can't be sent with `tax_id`.
+	TaxIDs param.Field[[]shared.CustomerTaxIDParam] `json:"tax_ids"`
 }
 
 func (r CustomerUpdateByExternalIDParams) MarshalJSON() (data []byte, err error) {
