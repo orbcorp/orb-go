@@ -340,6 +340,9 @@ type PlanAdjustment struct {
 	// The percentage (as a value between 0 and 1) by which to discount the price
 	// intervals this adjustment applies to in a given billing period.
 	PercentageDiscount float64 `json:"percentage_discount"`
+	// If true, the minimum amount is prorated for partial billing periods. If false,
+	// the full minimum amount is enforced in every billing period it applies to.
+	Prorated bool `json:"prorated"`
 	// This field can have the runtime type of
 	// [[]PlanAdjustmentsPlanPhaseTieredPercentageDiscountAdjustmentTier].
 	Tiers interface{} `json:"tiers"`
@@ -365,6 +368,7 @@ type planAdjustmentJSON struct {
 	MaximumAmount        apijson.Field
 	MinimumAmount        apijson.Field
 	PercentageDiscount   apijson.Field
+	Prorated             apijson.Field
 	Tiers                apijson.Field
 	UsageDiscount        apijson.Field
 	raw                  string
@@ -873,6 +877,9 @@ type PlanVersionAdjustment struct {
 	// The percentage (as a value between 0 and 1) by which to discount the price
 	// intervals this adjustment applies to in a given billing period.
 	PercentageDiscount float64 `json:"percentage_discount"`
+	// If true, the minimum amount is prorated for partial billing periods. If false,
+	// the full minimum amount is enforced in every billing period it applies to.
+	Prorated bool `json:"prorated"`
 	// This field can have the runtime type of
 	// [[]PlanVersionAdjustmentsPlanPhaseTieredPercentageDiscountAdjustmentTier].
 	Tiers interface{} `json:"tiers"`
@@ -899,6 +906,7 @@ type planVersionAdjustmentJSON struct {
 	MaximumAmount        apijson.Field
 	MinimumAmount        apijson.Field
 	PercentageDiscount   apijson.Field
+	Prorated             apijson.Field
 	Tiers                apijson.Field
 	UsageDiscount        apijson.Field
 	raw                  string
@@ -3544,9 +3552,13 @@ type PlanNewParamsAdjustmentsAdjustment struct {
 	MinimumAmount      param.Field[string]  `json:"minimum_amount"`
 	PercentageDiscount param.Field[float64] `json:"percentage_discount"`
 	// If set, only prices of the specified type will have the adjustment applied.
-	PriceType     param.Field[PlanNewParamsAdjustmentsAdjustmentPriceType] `json:"price_type"`
-	Tiers         param.Field[interface{}]                                 `json:"tiers"`
-	UsageDiscount param.Field[float64]                                     `json:"usage_discount"`
+	PriceType param.Field[PlanNewParamsAdjustmentsAdjustmentPriceType] `json:"price_type"`
+	// If true, the minimum amount is prorated for partial billing periods. If false,
+	// the full minimum amount is enforced in every billing period it applies to.
+	// Defaults to true.
+	Prorated      param.Field[bool]        `json:"prorated"`
+	Tiers         param.Field[interface{}] `json:"tiers"`
+	UsageDiscount param.Field[float64]     `json:"usage_discount"`
 }
 
 func (r PlanNewParamsAdjustmentsAdjustment) MarshalJSON() (data []byte, err error) {
@@ -3920,9 +3932,13 @@ type PlanNewPlanVersionParamsAddAdjustmentsAdjustment struct {
 	MinimumAmount      param.Field[string]  `json:"minimum_amount"`
 	PercentageDiscount param.Field[float64] `json:"percentage_discount"`
 	// If set, only prices of the specified type will have the adjustment applied.
-	PriceType     param.Field[PlanNewPlanVersionParamsAddAdjustmentsAdjustmentPriceType] `json:"price_type"`
-	Tiers         param.Field[interface{}]                                               `json:"tiers"`
-	UsageDiscount param.Field[float64]                                                   `json:"usage_discount"`
+	PriceType param.Field[PlanNewPlanVersionParamsAddAdjustmentsAdjustmentPriceType] `json:"price_type"`
+	// If true, the minimum amount is prorated for partial billing periods. If false,
+	// the full minimum amount is enforced in every billing period it applies to.
+	// Defaults to true.
+	Prorated      param.Field[bool]        `json:"prorated"`
+	Tiers         param.Field[interface{}] `json:"tiers"`
+	UsageDiscount param.Field[float64]     `json:"usage_discount"`
 }
 
 func (r PlanNewPlanVersionParamsAddAdjustmentsAdjustment) MarshalJSON() (data []byte, err error) {
@@ -6444,9 +6460,13 @@ type PlanNewPlanVersionParamsReplaceAdjustmentsAdjustment struct {
 	MinimumAmount      param.Field[string]  `json:"minimum_amount"`
 	PercentageDiscount param.Field[float64] `json:"percentage_discount"`
 	// If set, only prices of the specified type will have the adjustment applied.
-	PriceType     param.Field[PlanNewPlanVersionParamsReplaceAdjustmentsAdjustmentPriceType] `json:"price_type"`
-	Tiers         param.Field[interface{}]                                                   `json:"tiers"`
-	UsageDiscount param.Field[float64]                                                       `json:"usage_discount"`
+	PriceType param.Field[PlanNewPlanVersionParamsReplaceAdjustmentsAdjustmentPriceType] `json:"price_type"`
+	// If true, the minimum amount is prorated for partial billing periods. If false,
+	// the full minimum amount is enforced in every billing period it applies to.
+	// Defaults to true.
+	Prorated      param.Field[bool]        `json:"prorated"`
+	Tiers         param.Field[interface{}] `json:"tiers"`
+	UsageDiscount param.Field[float64]     `json:"usage_discount"`
 }
 
 func (r PlanNewPlanVersionParamsReplaceAdjustmentsAdjustment) MarshalJSON() (data []byte, err error) {

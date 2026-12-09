@@ -6323,9 +6323,13 @@ type SubscriptionNewParamsAddAdjustmentsAdjustment struct {
 	MinimumAmount      param.Field[string]  `json:"minimum_amount"`
 	PercentageDiscount param.Field[float64] `json:"percentage_discount"`
 	// If set, only prices of the specified type will have the adjustment applied.
-	PriceType     param.Field[SubscriptionNewParamsAddAdjustmentsAdjustmentPriceType] `json:"price_type"`
-	Tiers         param.Field[interface{}]                                            `json:"tiers"`
-	UsageDiscount param.Field[float64]                                                `json:"usage_discount"`
+	PriceType param.Field[SubscriptionNewParamsAddAdjustmentsAdjustmentPriceType] `json:"price_type"`
+	// If true, the minimum amount is prorated for partial billing periods. If false,
+	// the full minimum amount is enforced in every billing period it applies to.
+	// Defaults to true.
+	Prorated      param.Field[bool]        `json:"prorated"`
+	Tiers         param.Field[interface{}] `json:"tiers"`
+	UsageDiscount param.Field[float64]     `json:"usage_discount"`
 }
 
 func (r SubscriptionNewParamsAddAdjustmentsAdjustment) MarshalJSON() (data []byte, err error) {
@@ -8741,9 +8745,13 @@ type SubscriptionNewParamsReplaceAdjustmentsAdjustment struct {
 	MinimumAmount      param.Field[string]  `json:"minimum_amount"`
 	PercentageDiscount param.Field[float64] `json:"percentage_discount"`
 	// If set, only prices of the specified type will have the adjustment applied.
-	PriceType     param.Field[SubscriptionNewParamsReplaceAdjustmentsAdjustmentPriceType] `json:"price_type"`
-	Tiers         param.Field[interface{}]                                                `json:"tiers"`
-	UsageDiscount param.Field[float64]                                                    `json:"usage_discount"`
+	PriceType param.Field[SubscriptionNewParamsReplaceAdjustmentsAdjustmentPriceType] `json:"price_type"`
+	// If true, the minimum amount is prorated for partial billing periods. If false,
+	// the full minimum amount is enforced in every billing period it applies to.
+	// Defaults to true.
+	Prorated      param.Field[bool]        `json:"prorated"`
+	Tiers         param.Field[interface{}] `json:"tiers"`
+	UsageDiscount param.Field[float64]     `json:"usage_discount"`
 }
 
 func (r SubscriptionNewParamsReplaceAdjustmentsAdjustment) MarshalJSON() (data []byte, err error) {
@@ -13577,9 +13585,13 @@ type SubscriptionPriceIntervalsParamsAddAdjustmentsAdjustment struct {
 	MinimumAmount      param.Field[string]  `json:"minimum_amount"`
 	PercentageDiscount param.Field[float64] `json:"percentage_discount"`
 	// If set, only prices of the specified type will have the adjustment applied.
-	PriceType     param.Field[SubscriptionPriceIntervalsParamsAddAdjustmentsAdjustmentPriceType] `json:"price_type"`
-	Tiers         param.Field[interface{}]                                                       `json:"tiers"`
-	UsageDiscount param.Field[float64]                                                           `json:"usage_discount"`
+	PriceType param.Field[SubscriptionPriceIntervalsParamsAddAdjustmentsAdjustmentPriceType] `json:"price_type"`
+	// If true, the minimum amount is prorated for partial billing periods. If false,
+	// the full minimum amount is enforced in every billing period it applies to.
+	// Defaults to true.
+	Prorated      param.Field[bool]        `json:"prorated"`
+	Tiers         param.Field[interface{}] `json:"tiers"`
+	UsageDiscount param.Field[float64]     `json:"usage_discount"`
 }
 
 func (r SubscriptionPriceIntervalsParamsAddAdjustmentsAdjustment) MarshalJSON() (data []byte, err error) {
@@ -14085,9 +14097,13 @@ type SubscriptionSchedulePlanChangeParamsAddAdjustmentsAdjustment struct {
 	MinimumAmount      param.Field[string]  `json:"minimum_amount"`
 	PercentageDiscount param.Field[float64] `json:"percentage_discount"`
 	// If set, only prices of the specified type will have the adjustment applied.
-	PriceType     param.Field[SubscriptionSchedulePlanChangeParamsAddAdjustmentsAdjustmentPriceType] `json:"price_type"`
-	Tiers         param.Field[interface{}]                                                           `json:"tiers"`
-	UsageDiscount param.Field[float64]                                                               `json:"usage_discount"`
+	PriceType param.Field[SubscriptionSchedulePlanChangeParamsAddAdjustmentsAdjustmentPriceType] `json:"price_type"`
+	// If true, the minimum amount is prorated for partial billing periods. If false,
+	// the full minimum amount is enforced in every billing period it applies to.
+	// Defaults to true.
+	Prorated      param.Field[bool]        `json:"prorated"`
+	Tiers         param.Field[interface{}] `json:"tiers"`
+	UsageDiscount param.Field[float64]     `json:"usage_discount"`
 }
 
 func (r SubscriptionSchedulePlanChangeParamsAddAdjustmentsAdjustment) MarshalJSON() (data []byte, err error) {
@@ -16507,9 +16523,13 @@ type SubscriptionSchedulePlanChangeParamsReplaceAdjustmentsAdjustment struct {
 	MinimumAmount      param.Field[string]  `json:"minimum_amount"`
 	PercentageDiscount param.Field[float64] `json:"percentage_discount"`
 	// If set, only prices of the specified type will have the adjustment applied.
-	PriceType     param.Field[SubscriptionSchedulePlanChangeParamsReplaceAdjustmentsAdjustmentPriceType] `json:"price_type"`
-	Tiers         param.Field[interface{}]                                                               `json:"tiers"`
-	UsageDiscount param.Field[float64]                                                                   `json:"usage_discount"`
+	PriceType param.Field[SubscriptionSchedulePlanChangeParamsReplaceAdjustmentsAdjustmentPriceType] `json:"price_type"`
+	// If true, the minimum amount is prorated for partial billing periods. If false,
+	// the full minimum amount is enforced in every billing period it applies to.
+	// Defaults to true.
+	Prorated      param.Field[bool]        `json:"prorated"`
+	Tiers         param.Field[interface{}] `json:"tiers"`
+	UsageDiscount param.Field[float64]     `json:"usage_discount"`
 }
 
 func (r SubscriptionSchedulePlanChangeParamsReplaceAdjustmentsAdjustment) MarshalJSON() (data []byte, err error) {

@@ -109,6 +109,9 @@ type AdjustmentIntervalAdjustment struct {
 	// The percentage (as a value between 0 and 1) by which to discount the price
 	// intervals this adjustment applies to in a given billing period.
 	PercentageDiscount float64 `json:"percentage_discount"`
+	// If true, the minimum amount is prorated for partial billing periods. If false,
+	// the full minimum amount is enforced in every billing period it applies to.
+	Prorated bool `json:"prorated"`
 	// This field can have the runtime type of
 	// [[]AdjustmentIntervalAdjustmentPlanPhaseTieredPercentageDiscountAdjustmentTier].
 	Tiers interface{} `json:"tiers"`
@@ -135,6 +138,7 @@ type adjustmentIntervalAdjustmentJSON struct {
 	MaximumAmount        apijson.Field
 	MinimumAmount        apijson.Field
 	PercentageDiscount   apijson.Field
+	Prorated             apijson.Field
 	Tiers                apijson.Field
 	UsageDiscount        apijson.Field
 	raw                  string
@@ -1669,6 +1673,9 @@ type ChangedSubscriptionResourcesCreatedInvoicesLineItemsAdjustment struct {
 	// The percentage (as a value between 0 and 1) by which to discount the price
 	// intervals this adjustment applies to in a given billing period.
 	PercentageDiscount float64 `json:"percentage_discount"`
+	// If true, the minimum amount is prorated for partial billing periods. If false,
+	// the full minimum amount is enforced in every billing period it applies to.
+	Prorated bool `json:"prorated"`
 	// This field can have the runtime type of
 	// [[]ChangedSubscriptionResourcesCreatedInvoicesLineItemsAdjustmentsMonetaryTieredPercentageDiscountAdjustmentTier].
 	Tiers interface{} `json:"tiers"`
@@ -1696,6 +1703,7 @@ type changedSubscriptionResourcesCreatedInvoicesLineItemsAdjustmentJSON struct {
 	MaximumAmount        apijson.Field
 	MinimumAmount        apijson.Field
 	PercentageDiscount   apijson.Field
+	Prorated             apijson.Field
 	Tiers                apijson.Field
 	UsageDiscount        apijson.Field
 	raw                  string
@@ -4343,6 +4351,9 @@ type InvoiceLineItemsAdjustment struct {
 	// The percentage (as a value between 0 and 1) by which to discount the price
 	// intervals this adjustment applies to in a given billing period.
 	PercentageDiscount float64 `json:"percentage_discount"`
+	// If true, the minimum amount is prorated for partial billing periods. If false,
+	// the full minimum amount is enforced in every billing period it applies to.
+	Prorated bool `json:"prorated"`
 	// This field can have the runtime type of
 	// [[]InvoiceLineItemsAdjustmentsMonetaryTieredPercentageDiscountAdjustmentTier].
 	Tiers interface{} `json:"tiers"`
@@ -4369,6 +4380,7 @@ type invoiceLineItemsAdjustmentJSON struct {
 	MaximumAmount        apijson.Field
 	MinimumAmount        apijson.Field
 	PercentageDiscount   apijson.Field
+	Prorated             apijson.Field
 	Tiers                apijson.Field
 	UsageDiscount        apijson.Field
 	raw                  string
@@ -6066,8 +6078,11 @@ type MonetaryMinimumAdjustment struct {
 	Reason string `json:"reason" api:"required,nullable"`
 	// The adjustment id this adjustment replaces. This adjustment will take the place
 	// of the replaced adjustment in plan version migrations.
-	ReplacesAdjustmentID string                        `json:"replaces_adjustment_id" api:"required,nullable"`
-	JSON                 monetaryMinimumAdjustmentJSON `json:"-"`
+	ReplacesAdjustmentID string `json:"replaces_adjustment_id" api:"required,nullable"`
+	// If true, the minimum amount is prorated for partial billing periods. If false,
+	// the full minimum amount is enforced in every billing period it applies to.
+	Prorated bool                          `json:"prorated"`
+	JSON     monetaryMinimumAdjustmentJSON `json:"-"`
 }
 
 // monetaryMinimumAdjustmentJSON contains the JSON metadata for the struct
@@ -6083,6 +6098,7 @@ type monetaryMinimumAdjustmentJSON struct {
 	MinimumAmount        apijson.Field
 	Reason               apijson.Field
 	ReplacesAdjustmentID apijson.Field
+	Prorated             apijson.Field
 	raw                  string
 	ExtraFields          map[string]apijson.Field
 }
@@ -10844,6 +10860,10 @@ type NewMinimumParam struct {
 	IsInvoiceLevel param.Field[bool] `json:"is_invoice_level"`
 	// If set, only prices of the specified type will have the adjustment applied.
 	PriceType param.Field[NewMinimumPriceType] `json:"price_type"`
+	// If true, the minimum amount is prorated for partial billing periods. If false,
+	// the full minimum amount is enforced in every billing period it applies to.
+	// Defaults to true.
+	Prorated param.Field[bool] `json:"prorated"`
 }
 
 func (r NewMinimumParam) MarshalJSON() (data []byte, err error) {
@@ -16224,8 +16244,11 @@ type PlanPhaseMinimumAdjustment struct {
 	Reason string `json:"reason" api:"required,nullable"`
 	// The adjustment id this adjustment replaces. This adjustment will take the place
 	// of the replaced adjustment in plan version migrations.
-	ReplacesAdjustmentID string                         `json:"replaces_adjustment_id" api:"required,nullable"`
-	JSON                 planPhaseMinimumAdjustmentJSON `json:"-"`
+	ReplacesAdjustmentID string `json:"replaces_adjustment_id" api:"required,nullable"`
+	// If true, the minimum amount is prorated for partial billing periods. If false,
+	// the full minimum amount is enforced in every billing period it applies to.
+	Prorated bool                           `json:"prorated"`
+	JSON     planPhaseMinimumAdjustmentJSON `json:"-"`
 }
 
 // planPhaseMinimumAdjustmentJSON contains the JSON metadata for the struct
@@ -16241,6 +16264,7 @@ type planPhaseMinimumAdjustmentJSON struct {
 	PlanPhaseOrder       apijson.Field
 	Reason               apijson.Field
 	ReplacesAdjustmentID apijson.Field
+	Prorated             apijson.Field
 	raw                  string
 	ExtraFields          map[string]apijson.Field
 }

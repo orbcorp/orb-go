@@ -1055,6 +1055,9 @@ type InvoiceFetchUpcomingResponseLineItemsAdjustment struct {
 	// The percentage (as a value between 0 and 1) by which to discount the price
 	// intervals this adjustment applies to in a given billing period.
 	PercentageDiscount float64 `json:"percentage_discount"`
+	// If true, the minimum amount is prorated for partial billing periods. If false,
+	// the full minimum amount is enforced in every billing period it applies to.
+	Prorated bool `json:"prorated"`
 	// This field can have the runtime type of
 	// [[]InvoiceFetchUpcomingResponseLineItemsAdjustmentsMonetaryTieredPercentageDiscountAdjustmentTier].
 	Tiers interface{} `json:"tiers"`
@@ -1081,6 +1084,7 @@ type invoiceFetchUpcomingResponseLineItemsAdjustmentJSON struct {
 	MaximumAmount        apijson.Field
 	MinimumAmount        apijson.Field
 	PercentageDiscount   apijson.Field
+	Prorated             apijson.Field
 	Tiers                apijson.Field
 	UsageDiscount        apijson.Field
 	raw                  string
