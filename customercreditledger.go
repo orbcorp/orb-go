@@ -842,7 +842,11 @@ func (r AffectedBlockFiltersOperator) IsKnown() bool {
 }
 
 type AmendmentLedgerEntry struct {
-	ID                   string                          `json:"id" api:"required"`
+	ID string `json:"id" api:"required"`
+	// The dashboard user or API key that performed the ledger operation, discriminated
+	// by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+	// usage deduction, expiration, top-up, or commitment true-up.
+	Actor                AmendmentLedgerEntryActor       `json:"actor" api:"required,nullable"`
 	Amount               float64                         `json:"amount" api:"required"`
 	CreatedAt            time.Time                       `json:"created_at" api:"required" format:"date-time"`
 	CreditBlock          AffectedBlock                   `json:"credit_block" api:"required"`
@@ -866,6 +870,7 @@ type AmendmentLedgerEntry struct {
 // [AmendmentLedgerEntry]
 type amendmentLedgerEntryJSON struct {
 	ID                   apijson.Field
+	Actor                apijson.Field
 	Amount               apijson.Field
 	CreatedAt            apijson.Field
 	CreditBlock          apijson.Field
@@ -898,6 +903,186 @@ func (r AmendmentLedgerEntry) implementsCustomerCreditLedgerNewEntryByExternalID
 
 func (r AmendmentLedgerEntry) implementsCustomerCreditLedgerListByExternalIDResponse() {}
 
+// The dashboard user or API key that performed the ledger operation, discriminated
+// by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+// usage deduction, expiration, top-up, or commitment true-up.
+type AmendmentLedgerEntryActor struct {
+	// The ID of the dashboard user.
+	ID string `json:"id" api:"required"`
+	// The user's name, or `Orb Support` when the action was taken by Orb support.
+	Name string                        `json:"name" api:"required,nullable"`
+	Type AmendmentLedgerEntryActorType `json:"type" api:"required"`
+	// The user's email address. Null when the action was taken by Orb support or no
+	// email is on record.
+	Email string                        `json:"email" api:"nullable"`
+	JSON  amendmentLedgerEntryActorJSON `json:"-"`
+	union AmendmentLedgerEntryActorUnion
+}
+
+// amendmentLedgerEntryActorJSON contains the JSON metadata for the struct
+// [AmendmentLedgerEntryActor]
+type amendmentLedgerEntryActorJSON struct {
+	ID          apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	Email       apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r amendmentLedgerEntryActorJSON) RawJSON() string {
+	return r.raw
+}
+
+func (r *AmendmentLedgerEntryActor) UnmarshalJSON(data []byte) (err error) {
+	*r = AmendmentLedgerEntryActor{}
+	err = apijson.UnmarshalRoot(data, &r.union)
+	if err != nil {
+		return err
+	}
+	return apijson.Port(r.union, &r)
+}
+
+// AsUnion returns a [AmendmentLedgerEntryActorUnion] interface which you can cast
+// to the specific types for more type safety.
+//
+// Possible runtime types of the union are
+// [AmendmentLedgerEntryActorLedgerEntryUserActor],
+// [AmendmentLedgerEntryActorLedgerEntryAPIKeyActor].
+func (r AmendmentLedgerEntryActor) AsUnion() AmendmentLedgerEntryActorUnion {
+	return r.union
+}
+
+// The dashboard user or API key that performed the ledger operation, discriminated
+// by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+// usage deduction, expiration, top-up, or commitment true-up.
+//
+// Union satisfied by [AmendmentLedgerEntryActorLedgerEntryUserActor] or
+// [AmendmentLedgerEntryActorLedgerEntryAPIKeyActor].
+type AmendmentLedgerEntryActorUnion interface {
+	implementsAmendmentLedgerEntryActor()
+}
+
+func init() {
+	apijson.RegisterUnion(
+		reflect.TypeOf((*AmendmentLedgerEntryActorUnion)(nil)).Elem(),
+		"",
+		apijson.UnionVariant{
+			TypeFilter: gjson.JSON,
+			Type:       reflect.TypeOf(AmendmentLedgerEntryActorLedgerEntryUserActor{}),
+		},
+		apijson.UnionVariant{
+			TypeFilter: gjson.JSON,
+			Type:       reflect.TypeOf(AmendmentLedgerEntryActorLedgerEntryAPIKeyActor{}),
+		},
+	)
+}
+
+type AmendmentLedgerEntryActorLedgerEntryUserActor struct {
+	// The ID of the dashboard user.
+	ID string `json:"id" api:"required"`
+	// The user's email address. Null when the action was taken by Orb support or no
+	// email is on record.
+	Email string `json:"email" api:"required,nullable"`
+	// The user's name, or `Orb Support` when the action was taken by Orb support.
+	Name string                                            `json:"name" api:"required,nullable"`
+	Type AmendmentLedgerEntryActorLedgerEntryUserActorType `json:"type" api:"required"`
+	JSON amendmentLedgerEntryActorLedgerEntryUserActorJSON `json:"-"`
+}
+
+// amendmentLedgerEntryActorLedgerEntryUserActorJSON contains the JSON metadata for
+// the struct [AmendmentLedgerEntryActorLedgerEntryUserActor]
+type amendmentLedgerEntryActorLedgerEntryUserActorJSON struct {
+	ID          apijson.Field
+	Email       apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *AmendmentLedgerEntryActorLedgerEntryUserActor) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r amendmentLedgerEntryActorLedgerEntryUserActorJSON) RawJSON() string {
+	return r.raw
+}
+
+func (r AmendmentLedgerEntryActorLedgerEntryUserActor) implementsAmendmentLedgerEntryActor() {}
+
+type AmendmentLedgerEntryActorLedgerEntryUserActorType string
+
+const (
+	AmendmentLedgerEntryActorLedgerEntryUserActorTypeUser AmendmentLedgerEntryActorLedgerEntryUserActorType = "user"
+)
+
+func (r AmendmentLedgerEntryActorLedgerEntryUserActorType) IsKnown() bool {
+	switch r {
+	case AmendmentLedgerEntryActorLedgerEntryUserActorTypeUser:
+		return true
+	}
+	return false
+}
+
+type AmendmentLedgerEntryActorLedgerEntryAPIKeyActor struct {
+	// The ID of the API key.
+	ID string `json:"id" api:"required"`
+	// The name given to the API key. Unchanged if the key has since been revoked.
+	Name string                                              `json:"name" api:"required,nullable"`
+	Type AmendmentLedgerEntryActorLedgerEntryAPIKeyActorType `json:"type" api:"required"`
+	JSON amendmentLedgerEntryActorLedgerEntryAPIKeyActorJSON `json:"-"`
+}
+
+// amendmentLedgerEntryActorLedgerEntryAPIKeyActorJSON contains the JSON metadata
+// for the struct [AmendmentLedgerEntryActorLedgerEntryAPIKeyActor]
+type amendmentLedgerEntryActorLedgerEntryAPIKeyActorJSON struct {
+	ID          apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *AmendmentLedgerEntryActorLedgerEntryAPIKeyActor) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r amendmentLedgerEntryActorLedgerEntryAPIKeyActorJSON) RawJSON() string {
+	return r.raw
+}
+
+func (r AmendmentLedgerEntryActorLedgerEntryAPIKeyActor) implementsAmendmentLedgerEntryActor() {}
+
+type AmendmentLedgerEntryActorLedgerEntryAPIKeyActorType string
+
+const (
+	AmendmentLedgerEntryActorLedgerEntryAPIKeyActorTypeAPIKey AmendmentLedgerEntryActorLedgerEntryAPIKeyActorType = "api_key"
+)
+
+func (r AmendmentLedgerEntryActorLedgerEntryAPIKeyActorType) IsKnown() bool {
+	switch r {
+	case AmendmentLedgerEntryActorLedgerEntryAPIKeyActorTypeAPIKey:
+		return true
+	}
+	return false
+}
+
+type AmendmentLedgerEntryActorType string
+
+const (
+	AmendmentLedgerEntryActorTypeUser   AmendmentLedgerEntryActorType = "user"
+	AmendmentLedgerEntryActorTypeAPIKey AmendmentLedgerEntryActorType = "api_key"
+)
+
+func (r AmendmentLedgerEntryActorType) IsKnown() bool {
+	switch r {
+	case AmendmentLedgerEntryActorTypeUser, AmendmentLedgerEntryActorTypeAPIKey:
+		return true
+	}
+	return false
+}
+
 type AmendmentLedgerEntryEntryStatus string
 
 const (
@@ -928,7 +1113,11 @@ func (r AmendmentLedgerEntryEntryType) IsKnown() bool {
 }
 
 type CreditBlockExpiryLedgerEntry struct {
-	ID                   string                                  `json:"id" api:"required"`
+	ID string `json:"id" api:"required"`
+	// The dashboard user or API key that performed the ledger operation, discriminated
+	// by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+	// usage deduction, expiration, top-up, or commitment true-up.
+	Actor                CreditBlockExpiryLedgerEntryActor       `json:"actor" api:"required,nullable"`
 	Amount               float64                                 `json:"amount" api:"required"`
 	CreatedAt            time.Time                               `json:"created_at" api:"required" format:"date-time"`
 	CreditBlock          AffectedBlock                           `json:"credit_block" api:"required"`
@@ -952,6 +1141,7 @@ type CreditBlockExpiryLedgerEntry struct {
 // [CreditBlockExpiryLedgerEntry]
 type creditBlockExpiryLedgerEntryJSON struct {
 	ID                   apijson.Field
+	Actor                apijson.Field
 	Amount               apijson.Field
 	CreatedAt            apijson.Field
 	CreditBlock          apijson.Field
@@ -984,6 +1174,189 @@ func (r CreditBlockExpiryLedgerEntry) implementsCustomerCreditLedgerNewEntryByEx
 
 func (r CreditBlockExpiryLedgerEntry) implementsCustomerCreditLedgerListByExternalIDResponse() {}
 
+// The dashboard user or API key that performed the ledger operation, discriminated
+// by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+// usage deduction, expiration, top-up, or commitment true-up.
+type CreditBlockExpiryLedgerEntryActor struct {
+	// The ID of the dashboard user.
+	ID string `json:"id" api:"required"`
+	// The user's name, or `Orb Support` when the action was taken by Orb support.
+	Name string                                `json:"name" api:"required,nullable"`
+	Type CreditBlockExpiryLedgerEntryActorType `json:"type" api:"required"`
+	// The user's email address. Null when the action was taken by Orb support or no
+	// email is on record.
+	Email string                                `json:"email" api:"nullable"`
+	JSON  creditBlockExpiryLedgerEntryActorJSON `json:"-"`
+	union CreditBlockExpiryLedgerEntryActorUnion
+}
+
+// creditBlockExpiryLedgerEntryActorJSON contains the JSON metadata for the struct
+// [CreditBlockExpiryLedgerEntryActor]
+type creditBlockExpiryLedgerEntryActorJSON struct {
+	ID          apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	Email       apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r creditBlockExpiryLedgerEntryActorJSON) RawJSON() string {
+	return r.raw
+}
+
+func (r *CreditBlockExpiryLedgerEntryActor) UnmarshalJSON(data []byte) (err error) {
+	*r = CreditBlockExpiryLedgerEntryActor{}
+	err = apijson.UnmarshalRoot(data, &r.union)
+	if err != nil {
+		return err
+	}
+	return apijson.Port(r.union, &r)
+}
+
+// AsUnion returns a [CreditBlockExpiryLedgerEntryActorUnion] interface which you
+// can cast to the specific types for more type safety.
+//
+// Possible runtime types of the union are
+// [CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor],
+// [CreditBlockExpiryLedgerEntryActorLedgerEntryAPIKeyActor].
+func (r CreditBlockExpiryLedgerEntryActor) AsUnion() CreditBlockExpiryLedgerEntryActorUnion {
+	return r.union
+}
+
+// The dashboard user or API key that performed the ledger operation, discriminated
+// by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+// usage deduction, expiration, top-up, or commitment true-up.
+//
+// Union satisfied by [CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor] or
+// [CreditBlockExpiryLedgerEntryActorLedgerEntryAPIKeyActor].
+type CreditBlockExpiryLedgerEntryActorUnion interface {
+	implementsCreditBlockExpiryLedgerEntryActor()
+}
+
+func init() {
+	apijson.RegisterUnion(
+		reflect.TypeOf((*CreditBlockExpiryLedgerEntryActorUnion)(nil)).Elem(),
+		"",
+		apijson.UnionVariant{
+			TypeFilter: gjson.JSON,
+			Type:       reflect.TypeOf(CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor{}),
+		},
+		apijson.UnionVariant{
+			TypeFilter: gjson.JSON,
+			Type:       reflect.TypeOf(CreditBlockExpiryLedgerEntryActorLedgerEntryAPIKeyActor{}),
+		},
+	)
+}
+
+type CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor struct {
+	// The ID of the dashboard user.
+	ID string `json:"id" api:"required"`
+	// The user's email address. Null when the action was taken by Orb support or no
+	// email is on record.
+	Email string `json:"email" api:"required,nullable"`
+	// The user's name, or `Orb Support` when the action was taken by Orb support.
+	Name string                                                    `json:"name" api:"required,nullable"`
+	Type CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType `json:"type" api:"required"`
+	JSON creditBlockExpiryLedgerEntryActorLedgerEntryUserActorJSON `json:"-"`
+}
+
+// creditBlockExpiryLedgerEntryActorLedgerEntryUserActorJSON contains the JSON
+// metadata for the struct [CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor]
+type creditBlockExpiryLedgerEntryActorLedgerEntryUserActorJSON struct {
+	ID          apijson.Field
+	Email       apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r creditBlockExpiryLedgerEntryActorLedgerEntryUserActorJSON) RawJSON() string {
+	return r.raw
+}
+
+func (r CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor) implementsCreditBlockExpiryLedgerEntryActor() {
+}
+
+type CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType string
+
+const (
+	CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorTypeUser CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType = "user"
+)
+
+func (r CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType) IsKnown() bool {
+	switch r {
+	case CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorTypeUser:
+		return true
+	}
+	return false
+}
+
+type CreditBlockExpiryLedgerEntryActorLedgerEntryAPIKeyActor struct {
+	// The ID of the API key.
+	ID string `json:"id" api:"required"`
+	// The name given to the API key. Unchanged if the key has since been revoked.
+	Name string                                                      `json:"name" api:"required,nullable"`
+	Type CreditBlockExpiryLedgerEntryActorLedgerEntryAPIKeyActorType `json:"type" api:"required"`
+	JSON creditBlockExpiryLedgerEntryActorLedgerEntryAPIKeyActorJSON `json:"-"`
+}
+
+// creditBlockExpiryLedgerEntryActorLedgerEntryAPIKeyActorJSON contains the JSON
+// metadata for the struct
+// [CreditBlockExpiryLedgerEntryActorLedgerEntryAPIKeyActor]
+type creditBlockExpiryLedgerEntryActorLedgerEntryAPIKeyActorJSON struct {
+	ID          apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *CreditBlockExpiryLedgerEntryActorLedgerEntryAPIKeyActor) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r creditBlockExpiryLedgerEntryActorLedgerEntryAPIKeyActorJSON) RawJSON() string {
+	return r.raw
+}
+
+func (r CreditBlockExpiryLedgerEntryActorLedgerEntryAPIKeyActor) implementsCreditBlockExpiryLedgerEntryActor() {
+}
+
+type CreditBlockExpiryLedgerEntryActorLedgerEntryAPIKeyActorType string
+
+const (
+	CreditBlockExpiryLedgerEntryActorLedgerEntryAPIKeyActorTypeAPIKey CreditBlockExpiryLedgerEntryActorLedgerEntryAPIKeyActorType = "api_key"
+)
+
+func (r CreditBlockExpiryLedgerEntryActorLedgerEntryAPIKeyActorType) IsKnown() bool {
+	switch r {
+	case CreditBlockExpiryLedgerEntryActorLedgerEntryAPIKeyActorTypeAPIKey:
+		return true
+	}
+	return false
+}
+
+type CreditBlockExpiryLedgerEntryActorType string
+
+const (
+	CreditBlockExpiryLedgerEntryActorTypeUser   CreditBlockExpiryLedgerEntryActorType = "user"
+	CreditBlockExpiryLedgerEntryActorTypeAPIKey CreditBlockExpiryLedgerEntryActorType = "api_key"
+)
+
+func (r CreditBlockExpiryLedgerEntryActorType) IsKnown() bool {
+	switch r {
+	case CreditBlockExpiryLedgerEntryActorTypeUser, CreditBlockExpiryLedgerEntryActorTypeAPIKey:
+		return true
+	}
+	return false
+}
+
 type CreditBlockExpiryLedgerEntryEntryStatus string
 
 const (
@@ -1014,7 +1387,11 @@ func (r CreditBlockExpiryLedgerEntryEntryType) IsKnown() bool {
 }
 
 type DecrementLedgerEntry struct {
-	ID                   string                          `json:"id" api:"required"`
+	ID string `json:"id" api:"required"`
+	// The dashboard user or API key that performed the ledger operation, discriminated
+	// by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+	// usage deduction, expiration, top-up, or commitment true-up.
+	Actor                DecrementLedgerEntryActor       `json:"actor" api:"required,nullable"`
 	Amount               float64                         `json:"amount" api:"required"`
 	CreatedAt            time.Time                       `json:"created_at" api:"required" format:"date-time"`
 	CreditBlock          AffectedBlock                   `json:"credit_block" api:"required"`
@@ -1045,6 +1422,7 @@ type DecrementLedgerEntry struct {
 // [DecrementLedgerEntry]
 type decrementLedgerEntryJSON struct {
 	ID                   apijson.Field
+	Actor                apijson.Field
 	Amount               apijson.Field
 	CreatedAt            apijson.Field
 	CreditBlock          apijson.Field
@@ -1080,6 +1458,186 @@ func (r DecrementLedgerEntry) implementsCustomerCreditLedgerNewEntryByExternalID
 
 func (r DecrementLedgerEntry) implementsCustomerCreditLedgerListByExternalIDResponse() {}
 
+// The dashboard user or API key that performed the ledger operation, discriminated
+// by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+// usage deduction, expiration, top-up, or commitment true-up.
+type DecrementLedgerEntryActor struct {
+	// The ID of the dashboard user.
+	ID string `json:"id" api:"required"`
+	// The user's name, or `Orb Support` when the action was taken by Orb support.
+	Name string                        `json:"name" api:"required,nullable"`
+	Type DecrementLedgerEntryActorType `json:"type" api:"required"`
+	// The user's email address. Null when the action was taken by Orb support or no
+	// email is on record.
+	Email string                        `json:"email" api:"nullable"`
+	JSON  decrementLedgerEntryActorJSON `json:"-"`
+	union DecrementLedgerEntryActorUnion
+}
+
+// decrementLedgerEntryActorJSON contains the JSON metadata for the struct
+// [DecrementLedgerEntryActor]
+type decrementLedgerEntryActorJSON struct {
+	ID          apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	Email       apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r decrementLedgerEntryActorJSON) RawJSON() string {
+	return r.raw
+}
+
+func (r *DecrementLedgerEntryActor) UnmarshalJSON(data []byte) (err error) {
+	*r = DecrementLedgerEntryActor{}
+	err = apijson.UnmarshalRoot(data, &r.union)
+	if err != nil {
+		return err
+	}
+	return apijson.Port(r.union, &r)
+}
+
+// AsUnion returns a [DecrementLedgerEntryActorUnion] interface which you can cast
+// to the specific types for more type safety.
+//
+// Possible runtime types of the union are
+// [DecrementLedgerEntryActorLedgerEntryUserActor],
+// [DecrementLedgerEntryActorLedgerEntryAPIKeyActor].
+func (r DecrementLedgerEntryActor) AsUnion() DecrementLedgerEntryActorUnion {
+	return r.union
+}
+
+// The dashboard user or API key that performed the ledger operation, discriminated
+// by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+// usage deduction, expiration, top-up, or commitment true-up.
+//
+// Union satisfied by [DecrementLedgerEntryActorLedgerEntryUserActor] or
+// [DecrementLedgerEntryActorLedgerEntryAPIKeyActor].
+type DecrementLedgerEntryActorUnion interface {
+	implementsDecrementLedgerEntryActor()
+}
+
+func init() {
+	apijson.RegisterUnion(
+		reflect.TypeOf((*DecrementLedgerEntryActorUnion)(nil)).Elem(),
+		"",
+		apijson.UnionVariant{
+			TypeFilter: gjson.JSON,
+			Type:       reflect.TypeOf(DecrementLedgerEntryActorLedgerEntryUserActor{}),
+		},
+		apijson.UnionVariant{
+			TypeFilter: gjson.JSON,
+			Type:       reflect.TypeOf(DecrementLedgerEntryActorLedgerEntryAPIKeyActor{}),
+		},
+	)
+}
+
+type DecrementLedgerEntryActorLedgerEntryUserActor struct {
+	// The ID of the dashboard user.
+	ID string `json:"id" api:"required"`
+	// The user's email address. Null when the action was taken by Orb support or no
+	// email is on record.
+	Email string `json:"email" api:"required,nullable"`
+	// The user's name, or `Orb Support` when the action was taken by Orb support.
+	Name string                                            `json:"name" api:"required,nullable"`
+	Type DecrementLedgerEntryActorLedgerEntryUserActorType `json:"type" api:"required"`
+	JSON decrementLedgerEntryActorLedgerEntryUserActorJSON `json:"-"`
+}
+
+// decrementLedgerEntryActorLedgerEntryUserActorJSON contains the JSON metadata for
+// the struct [DecrementLedgerEntryActorLedgerEntryUserActor]
+type decrementLedgerEntryActorLedgerEntryUserActorJSON struct {
+	ID          apijson.Field
+	Email       apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *DecrementLedgerEntryActorLedgerEntryUserActor) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r decrementLedgerEntryActorLedgerEntryUserActorJSON) RawJSON() string {
+	return r.raw
+}
+
+func (r DecrementLedgerEntryActorLedgerEntryUserActor) implementsDecrementLedgerEntryActor() {}
+
+type DecrementLedgerEntryActorLedgerEntryUserActorType string
+
+const (
+	DecrementLedgerEntryActorLedgerEntryUserActorTypeUser DecrementLedgerEntryActorLedgerEntryUserActorType = "user"
+)
+
+func (r DecrementLedgerEntryActorLedgerEntryUserActorType) IsKnown() bool {
+	switch r {
+	case DecrementLedgerEntryActorLedgerEntryUserActorTypeUser:
+		return true
+	}
+	return false
+}
+
+type DecrementLedgerEntryActorLedgerEntryAPIKeyActor struct {
+	// The ID of the API key.
+	ID string `json:"id" api:"required"`
+	// The name given to the API key. Unchanged if the key has since been revoked.
+	Name string                                              `json:"name" api:"required,nullable"`
+	Type DecrementLedgerEntryActorLedgerEntryAPIKeyActorType `json:"type" api:"required"`
+	JSON decrementLedgerEntryActorLedgerEntryAPIKeyActorJSON `json:"-"`
+}
+
+// decrementLedgerEntryActorLedgerEntryAPIKeyActorJSON contains the JSON metadata
+// for the struct [DecrementLedgerEntryActorLedgerEntryAPIKeyActor]
+type decrementLedgerEntryActorLedgerEntryAPIKeyActorJSON struct {
+	ID          apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *DecrementLedgerEntryActorLedgerEntryAPIKeyActor) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r decrementLedgerEntryActorLedgerEntryAPIKeyActorJSON) RawJSON() string {
+	return r.raw
+}
+
+func (r DecrementLedgerEntryActorLedgerEntryAPIKeyActor) implementsDecrementLedgerEntryActor() {}
+
+type DecrementLedgerEntryActorLedgerEntryAPIKeyActorType string
+
+const (
+	DecrementLedgerEntryActorLedgerEntryAPIKeyActorTypeAPIKey DecrementLedgerEntryActorLedgerEntryAPIKeyActorType = "api_key"
+)
+
+func (r DecrementLedgerEntryActorLedgerEntryAPIKeyActorType) IsKnown() bool {
+	switch r {
+	case DecrementLedgerEntryActorLedgerEntryAPIKeyActorTypeAPIKey:
+		return true
+	}
+	return false
+}
+
+type DecrementLedgerEntryActorType string
+
+const (
+	DecrementLedgerEntryActorTypeUser   DecrementLedgerEntryActorType = "user"
+	DecrementLedgerEntryActorTypeAPIKey DecrementLedgerEntryActorType = "api_key"
+)
+
+func (r DecrementLedgerEntryActorType) IsKnown() bool {
+	switch r {
+	case DecrementLedgerEntryActorTypeUser, DecrementLedgerEntryActorTypeAPIKey:
+		return true
+	}
+	return false
+}
+
 type DecrementLedgerEntryEntryStatus string
 
 const (
@@ -1110,7 +1668,11 @@ func (r DecrementLedgerEntryEntryType) IsKnown() bool {
 }
 
 type ExpirationChangeLedgerEntry struct {
-	ID                   string                                 `json:"id" api:"required"`
+	ID string `json:"id" api:"required"`
+	// The dashboard user or API key that performed the ledger operation, discriminated
+	// by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+	// usage deduction, expiration, top-up, or commitment true-up.
+	Actor                ExpirationChangeLedgerEntryActor       `json:"actor" api:"required,nullable"`
 	Amount               float64                                `json:"amount" api:"required"`
 	CreatedAt            time.Time                              `json:"created_at" api:"required" format:"date-time"`
 	CreditBlock          AffectedBlock                          `json:"credit_block" api:"required"`
@@ -1135,6 +1697,7 @@ type ExpirationChangeLedgerEntry struct {
 // [ExpirationChangeLedgerEntry]
 type expirationChangeLedgerEntryJSON struct {
 	ID                   apijson.Field
+	Actor                apijson.Field
 	Amount               apijson.Field
 	CreatedAt            apijson.Field
 	CreditBlock          apijson.Field
@@ -1168,6 +1731,188 @@ func (r ExpirationChangeLedgerEntry) implementsCustomerCreditLedgerNewEntryByExt
 
 func (r ExpirationChangeLedgerEntry) implementsCustomerCreditLedgerListByExternalIDResponse() {}
 
+// The dashboard user or API key that performed the ledger operation, discriminated
+// by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+// usage deduction, expiration, top-up, or commitment true-up.
+type ExpirationChangeLedgerEntryActor struct {
+	// The ID of the dashboard user.
+	ID string `json:"id" api:"required"`
+	// The user's name, or `Orb Support` when the action was taken by Orb support.
+	Name string                               `json:"name" api:"required,nullable"`
+	Type ExpirationChangeLedgerEntryActorType `json:"type" api:"required"`
+	// The user's email address. Null when the action was taken by Orb support or no
+	// email is on record.
+	Email string                               `json:"email" api:"nullable"`
+	JSON  expirationChangeLedgerEntryActorJSON `json:"-"`
+	union ExpirationChangeLedgerEntryActorUnion
+}
+
+// expirationChangeLedgerEntryActorJSON contains the JSON metadata for the struct
+// [ExpirationChangeLedgerEntryActor]
+type expirationChangeLedgerEntryActorJSON struct {
+	ID          apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	Email       apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r expirationChangeLedgerEntryActorJSON) RawJSON() string {
+	return r.raw
+}
+
+func (r *ExpirationChangeLedgerEntryActor) UnmarshalJSON(data []byte) (err error) {
+	*r = ExpirationChangeLedgerEntryActor{}
+	err = apijson.UnmarshalRoot(data, &r.union)
+	if err != nil {
+		return err
+	}
+	return apijson.Port(r.union, &r)
+}
+
+// AsUnion returns a [ExpirationChangeLedgerEntryActorUnion] interface which you
+// can cast to the specific types for more type safety.
+//
+// Possible runtime types of the union are
+// [ExpirationChangeLedgerEntryActorLedgerEntryUserActor],
+// [ExpirationChangeLedgerEntryActorLedgerEntryAPIKeyActor].
+func (r ExpirationChangeLedgerEntryActor) AsUnion() ExpirationChangeLedgerEntryActorUnion {
+	return r.union
+}
+
+// The dashboard user or API key that performed the ledger operation, discriminated
+// by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+// usage deduction, expiration, top-up, or commitment true-up.
+//
+// Union satisfied by [ExpirationChangeLedgerEntryActorLedgerEntryUserActor] or
+// [ExpirationChangeLedgerEntryActorLedgerEntryAPIKeyActor].
+type ExpirationChangeLedgerEntryActorUnion interface {
+	implementsExpirationChangeLedgerEntryActor()
+}
+
+func init() {
+	apijson.RegisterUnion(
+		reflect.TypeOf((*ExpirationChangeLedgerEntryActorUnion)(nil)).Elem(),
+		"",
+		apijson.UnionVariant{
+			TypeFilter: gjson.JSON,
+			Type:       reflect.TypeOf(ExpirationChangeLedgerEntryActorLedgerEntryUserActor{}),
+		},
+		apijson.UnionVariant{
+			TypeFilter: gjson.JSON,
+			Type:       reflect.TypeOf(ExpirationChangeLedgerEntryActorLedgerEntryAPIKeyActor{}),
+		},
+	)
+}
+
+type ExpirationChangeLedgerEntryActorLedgerEntryUserActor struct {
+	// The ID of the dashboard user.
+	ID string `json:"id" api:"required"`
+	// The user's email address. Null when the action was taken by Orb support or no
+	// email is on record.
+	Email string `json:"email" api:"required,nullable"`
+	// The user's name, or `Orb Support` when the action was taken by Orb support.
+	Name string                                                   `json:"name" api:"required,nullable"`
+	Type ExpirationChangeLedgerEntryActorLedgerEntryUserActorType `json:"type" api:"required"`
+	JSON expirationChangeLedgerEntryActorLedgerEntryUserActorJSON `json:"-"`
+}
+
+// expirationChangeLedgerEntryActorLedgerEntryUserActorJSON contains the JSON
+// metadata for the struct [ExpirationChangeLedgerEntryActorLedgerEntryUserActor]
+type expirationChangeLedgerEntryActorLedgerEntryUserActorJSON struct {
+	ID          apijson.Field
+	Email       apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *ExpirationChangeLedgerEntryActorLedgerEntryUserActor) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r expirationChangeLedgerEntryActorLedgerEntryUserActorJSON) RawJSON() string {
+	return r.raw
+}
+
+func (r ExpirationChangeLedgerEntryActorLedgerEntryUserActor) implementsExpirationChangeLedgerEntryActor() {
+}
+
+type ExpirationChangeLedgerEntryActorLedgerEntryUserActorType string
+
+const (
+	ExpirationChangeLedgerEntryActorLedgerEntryUserActorTypeUser ExpirationChangeLedgerEntryActorLedgerEntryUserActorType = "user"
+)
+
+func (r ExpirationChangeLedgerEntryActorLedgerEntryUserActorType) IsKnown() bool {
+	switch r {
+	case ExpirationChangeLedgerEntryActorLedgerEntryUserActorTypeUser:
+		return true
+	}
+	return false
+}
+
+type ExpirationChangeLedgerEntryActorLedgerEntryAPIKeyActor struct {
+	// The ID of the API key.
+	ID string `json:"id" api:"required"`
+	// The name given to the API key. Unchanged if the key has since been revoked.
+	Name string                                                     `json:"name" api:"required,nullable"`
+	Type ExpirationChangeLedgerEntryActorLedgerEntryAPIKeyActorType `json:"type" api:"required"`
+	JSON expirationChangeLedgerEntryActorLedgerEntryAPIKeyActorJSON `json:"-"`
+}
+
+// expirationChangeLedgerEntryActorLedgerEntryAPIKeyActorJSON contains the JSON
+// metadata for the struct [ExpirationChangeLedgerEntryActorLedgerEntryAPIKeyActor]
+type expirationChangeLedgerEntryActorLedgerEntryAPIKeyActorJSON struct {
+	ID          apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *ExpirationChangeLedgerEntryActorLedgerEntryAPIKeyActor) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r expirationChangeLedgerEntryActorLedgerEntryAPIKeyActorJSON) RawJSON() string {
+	return r.raw
+}
+
+func (r ExpirationChangeLedgerEntryActorLedgerEntryAPIKeyActor) implementsExpirationChangeLedgerEntryActor() {
+}
+
+type ExpirationChangeLedgerEntryActorLedgerEntryAPIKeyActorType string
+
+const (
+	ExpirationChangeLedgerEntryActorLedgerEntryAPIKeyActorTypeAPIKey ExpirationChangeLedgerEntryActorLedgerEntryAPIKeyActorType = "api_key"
+)
+
+func (r ExpirationChangeLedgerEntryActorLedgerEntryAPIKeyActorType) IsKnown() bool {
+	switch r {
+	case ExpirationChangeLedgerEntryActorLedgerEntryAPIKeyActorTypeAPIKey:
+		return true
+	}
+	return false
+}
+
+type ExpirationChangeLedgerEntryActorType string
+
+const (
+	ExpirationChangeLedgerEntryActorTypeUser   ExpirationChangeLedgerEntryActorType = "user"
+	ExpirationChangeLedgerEntryActorTypeAPIKey ExpirationChangeLedgerEntryActorType = "api_key"
+)
+
+func (r ExpirationChangeLedgerEntryActorType) IsKnown() bool {
+	switch r {
+	case ExpirationChangeLedgerEntryActorTypeUser, ExpirationChangeLedgerEntryActorTypeAPIKey:
+		return true
+	}
+	return false
+}
+
 type ExpirationChangeLedgerEntryEntryStatus string
 
 const (
@@ -1198,7 +1943,11 @@ func (r ExpirationChangeLedgerEntryEntryType) IsKnown() bool {
 }
 
 type IncrementLedgerEntry struct {
-	ID                   string                          `json:"id" api:"required"`
+	ID string `json:"id" api:"required"`
+	// The dashboard user or API key that performed the ledger operation, discriminated
+	// by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+	// usage deduction, expiration, top-up, or commitment true-up.
+	Actor                IncrementLedgerEntryActor       `json:"actor" api:"required,nullable"`
 	Amount               float64                         `json:"amount" api:"required"`
 	CreatedAt            time.Time                       `json:"created_at" api:"required" format:"date-time"`
 	CreditBlock          AffectedBlock                   `json:"credit_block" api:"required"`
@@ -1224,6 +1973,7 @@ type IncrementLedgerEntry struct {
 // [IncrementLedgerEntry]
 type incrementLedgerEntryJSON struct {
 	ID                   apijson.Field
+	Actor                apijson.Field
 	Amount               apijson.Field
 	CreatedAt            apijson.Field
 	CreditBlock          apijson.Field
@@ -1257,6 +2007,186 @@ func (r IncrementLedgerEntry) implementsCustomerCreditLedgerNewEntryByExternalID
 
 func (r IncrementLedgerEntry) implementsCustomerCreditLedgerListByExternalIDResponse() {}
 
+// The dashboard user or API key that performed the ledger operation, discriminated
+// by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+// usage deduction, expiration, top-up, or commitment true-up.
+type IncrementLedgerEntryActor struct {
+	// The ID of the dashboard user.
+	ID string `json:"id" api:"required"`
+	// The user's name, or `Orb Support` when the action was taken by Orb support.
+	Name string                        `json:"name" api:"required,nullable"`
+	Type IncrementLedgerEntryActorType `json:"type" api:"required"`
+	// The user's email address. Null when the action was taken by Orb support or no
+	// email is on record.
+	Email string                        `json:"email" api:"nullable"`
+	JSON  incrementLedgerEntryActorJSON `json:"-"`
+	union IncrementLedgerEntryActorUnion
+}
+
+// incrementLedgerEntryActorJSON contains the JSON metadata for the struct
+// [IncrementLedgerEntryActor]
+type incrementLedgerEntryActorJSON struct {
+	ID          apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	Email       apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r incrementLedgerEntryActorJSON) RawJSON() string {
+	return r.raw
+}
+
+func (r *IncrementLedgerEntryActor) UnmarshalJSON(data []byte) (err error) {
+	*r = IncrementLedgerEntryActor{}
+	err = apijson.UnmarshalRoot(data, &r.union)
+	if err != nil {
+		return err
+	}
+	return apijson.Port(r.union, &r)
+}
+
+// AsUnion returns a [IncrementLedgerEntryActorUnion] interface which you can cast
+// to the specific types for more type safety.
+//
+// Possible runtime types of the union are
+// [IncrementLedgerEntryActorLedgerEntryUserActor],
+// [IncrementLedgerEntryActorLedgerEntryAPIKeyActor].
+func (r IncrementLedgerEntryActor) AsUnion() IncrementLedgerEntryActorUnion {
+	return r.union
+}
+
+// The dashboard user or API key that performed the ledger operation, discriminated
+// by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+// usage deduction, expiration, top-up, or commitment true-up.
+//
+// Union satisfied by [IncrementLedgerEntryActorLedgerEntryUserActor] or
+// [IncrementLedgerEntryActorLedgerEntryAPIKeyActor].
+type IncrementLedgerEntryActorUnion interface {
+	implementsIncrementLedgerEntryActor()
+}
+
+func init() {
+	apijson.RegisterUnion(
+		reflect.TypeOf((*IncrementLedgerEntryActorUnion)(nil)).Elem(),
+		"",
+		apijson.UnionVariant{
+			TypeFilter: gjson.JSON,
+			Type:       reflect.TypeOf(IncrementLedgerEntryActorLedgerEntryUserActor{}),
+		},
+		apijson.UnionVariant{
+			TypeFilter: gjson.JSON,
+			Type:       reflect.TypeOf(IncrementLedgerEntryActorLedgerEntryAPIKeyActor{}),
+		},
+	)
+}
+
+type IncrementLedgerEntryActorLedgerEntryUserActor struct {
+	// The ID of the dashboard user.
+	ID string `json:"id" api:"required"`
+	// The user's email address. Null when the action was taken by Orb support or no
+	// email is on record.
+	Email string `json:"email" api:"required,nullable"`
+	// The user's name, or `Orb Support` when the action was taken by Orb support.
+	Name string                                            `json:"name" api:"required,nullable"`
+	Type IncrementLedgerEntryActorLedgerEntryUserActorType `json:"type" api:"required"`
+	JSON incrementLedgerEntryActorLedgerEntryUserActorJSON `json:"-"`
+}
+
+// incrementLedgerEntryActorLedgerEntryUserActorJSON contains the JSON metadata for
+// the struct [IncrementLedgerEntryActorLedgerEntryUserActor]
+type incrementLedgerEntryActorLedgerEntryUserActorJSON struct {
+	ID          apijson.Field
+	Email       apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *IncrementLedgerEntryActorLedgerEntryUserActor) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r incrementLedgerEntryActorLedgerEntryUserActorJSON) RawJSON() string {
+	return r.raw
+}
+
+func (r IncrementLedgerEntryActorLedgerEntryUserActor) implementsIncrementLedgerEntryActor() {}
+
+type IncrementLedgerEntryActorLedgerEntryUserActorType string
+
+const (
+	IncrementLedgerEntryActorLedgerEntryUserActorTypeUser IncrementLedgerEntryActorLedgerEntryUserActorType = "user"
+)
+
+func (r IncrementLedgerEntryActorLedgerEntryUserActorType) IsKnown() bool {
+	switch r {
+	case IncrementLedgerEntryActorLedgerEntryUserActorTypeUser:
+		return true
+	}
+	return false
+}
+
+type IncrementLedgerEntryActorLedgerEntryAPIKeyActor struct {
+	// The ID of the API key.
+	ID string `json:"id" api:"required"`
+	// The name given to the API key. Unchanged if the key has since been revoked.
+	Name string                                              `json:"name" api:"required,nullable"`
+	Type IncrementLedgerEntryActorLedgerEntryAPIKeyActorType `json:"type" api:"required"`
+	JSON incrementLedgerEntryActorLedgerEntryAPIKeyActorJSON `json:"-"`
+}
+
+// incrementLedgerEntryActorLedgerEntryAPIKeyActorJSON contains the JSON metadata
+// for the struct [IncrementLedgerEntryActorLedgerEntryAPIKeyActor]
+type incrementLedgerEntryActorLedgerEntryAPIKeyActorJSON struct {
+	ID          apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *IncrementLedgerEntryActorLedgerEntryAPIKeyActor) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r incrementLedgerEntryActorLedgerEntryAPIKeyActorJSON) RawJSON() string {
+	return r.raw
+}
+
+func (r IncrementLedgerEntryActorLedgerEntryAPIKeyActor) implementsIncrementLedgerEntryActor() {}
+
+type IncrementLedgerEntryActorLedgerEntryAPIKeyActorType string
+
+const (
+	IncrementLedgerEntryActorLedgerEntryAPIKeyActorTypeAPIKey IncrementLedgerEntryActorLedgerEntryAPIKeyActorType = "api_key"
+)
+
+func (r IncrementLedgerEntryActorLedgerEntryAPIKeyActorType) IsKnown() bool {
+	switch r {
+	case IncrementLedgerEntryActorLedgerEntryAPIKeyActorTypeAPIKey:
+		return true
+	}
+	return false
+}
+
+type IncrementLedgerEntryActorType string
+
+const (
+	IncrementLedgerEntryActorTypeUser   IncrementLedgerEntryActorType = "user"
+	IncrementLedgerEntryActorTypeAPIKey IncrementLedgerEntryActorType = "api_key"
+)
+
+func (r IncrementLedgerEntryActorType) IsKnown() bool {
+	switch r {
+	case IncrementLedgerEntryActorTypeUser, IncrementLedgerEntryActorTypeAPIKey:
+		return true
+	}
+	return false
+}
+
 type IncrementLedgerEntryEntryStatus string
 
 const (
@@ -1287,7 +2217,11 @@ func (r IncrementLedgerEntryEntryType) IsKnown() bool {
 }
 
 type VoidInitiatedLedgerEntry struct {
-	ID                   string                              `json:"id" api:"required"`
+	ID string `json:"id" api:"required"`
+	// The dashboard user or API key that performed the ledger operation, discriminated
+	// by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+	// usage deduction, expiration, top-up, or commitment true-up.
+	Actor                VoidInitiatedLedgerEntryActor       `json:"actor" api:"required,nullable"`
 	Amount               float64                             `json:"amount" api:"required"`
 	CreatedAt            time.Time                           `json:"created_at" api:"required" format:"date-time"`
 	CreditBlock          AffectedBlock                       `json:"credit_block" api:"required"`
@@ -1314,6 +2248,7 @@ type VoidInitiatedLedgerEntry struct {
 // [VoidInitiatedLedgerEntry]
 type voidInitiatedLedgerEntryJSON struct {
 	ID                   apijson.Field
+	Actor                apijson.Field
 	Amount               apijson.Field
 	CreatedAt            apijson.Field
 	CreditBlock          apijson.Field
@@ -1349,6 +2284,188 @@ func (r VoidInitiatedLedgerEntry) implementsCustomerCreditLedgerNewEntryByExtern
 
 func (r VoidInitiatedLedgerEntry) implementsCustomerCreditLedgerListByExternalIDResponse() {}
 
+// The dashboard user or API key that performed the ledger operation, discriminated
+// by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+// usage deduction, expiration, top-up, or commitment true-up.
+type VoidInitiatedLedgerEntryActor struct {
+	// The ID of the dashboard user.
+	ID string `json:"id" api:"required"`
+	// The user's name, or `Orb Support` when the action was taken by Orb support.
+	Name string                            `json:"name" api:"required,nullable"`
+	Type VoidInitiatedLedgerEntryActorType `json:"type" api:"required"`
+	// The user's email address. Null when the action was taken by Orb support or no
+	// email is on record.
+	Email string                            `json:"email" api:"nullable"`
+	JSON  voidInitiatedLedgerEntryActorJSON `json:"-"`
+	union VoidInitiatedLedgerEntryActorUnion
+}
+
+// voidInitiatedLedgerEntryActorJSON contains the JSON metadata for the struct
+// [VoidInitiatedLedgerEntryActor]
+type voidInitiatedLedgerEntryActorJSON struct {
+	ID          apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	Email       apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r voidInitiatedLedgerEntryActorJSON) RawJSON() string {
+	return r.raw
+}
+
+func (r *VoidInitiatedLedgerEntryActor) UnmarshalJSON(data []byte) (err error) {
+	*r = VoidInitiatedLedgerEntryActor{}
+	err = apijson.UnmarshalRoot(data, &r.union)
+	if err != nil {
+		return err
+	}
+	return apijson.Port(r.union, &r)
+}
+
+// AsUnion returns a [VoidInitiatedLedgerEntryActorUnion] interface which you can
+// cast to the specific types for more type safety.
+//
+// Possible runtime types of the union are
+// [VoidInitiatedLedgerEntryActorLedgerEntryUserActor],
+// [VoidInitiatedLedgerEntryActorLedgerEntryAPIKeyActor].
+func (r VoidInitiatedLedgerEntryActor) AsUnion() VoidInitiatedLedgerEntryActorUnion {
+	return r.union
+}
+
+// The dashboard user or API key that performed the ledger operation, discriminated
+// by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+// usage deduction, expiration, top-up, or commitment true-up.
+//
+// Union satisfied by [VoidInitiatedLedgerEntryActorLedgerEntryUserActor] or
+// [VoidInitiatedLedgerEntryActorLedgerEntryAPIKeyActor].
+type VoidInitiatedLedgerEntryActorUnion interface {
+	implementsVoidInitiatedLedgerEntryActor()
+}
+
+func init() {
+	apijson.RegisterUnion(
+		reflect.TypeOf((*VoidInitiatedLedgerEntryActorUnion)(nil)).Elem(),
+		"",
+		apijson.UnionVariant{
+			TypeFilter: gjson.JSON,
+			Type:       reflect.TypeOf(VoidInitiatedLedgerEntryActorLedgerEntryUserActor{}),
+		},
+		apijson.UnionVariant{
+			TypeFilter: gjson.JSON,
+			Type:       reflect.TypeOf(VoidInitiatedLedgerEntryActorLedgerEntryAPIKeyActor{}),
+		},
+	)
+}
+
+type VoidInitiatedLedgerEntryActorLedgerEntryUserActor struct {
+	// The ID of the dashboard user.
+	ID string `json:"id" api:"required"`
+	// The user's email address. Null when the action was taken by Orb support or no
+	// email is on record.
+	Email string `json:"email" api:"required,nullable"`
+	// The user's name, or `Orb Support` when the action was taken by Orb support.
+	Name string                                                `json:"name" api:"required,nullable"`
+	Type VoidInitiatedLedgerEntryActorLedgerEntryUserActorType `json:"type" api:"required"`
+	JSON voidInitiatedLedgerEntryActorLedgerEntryUserActorJSON `json:"-"`
+}
+
+// voidInitiatedLedgerEntryActorLedgerEntryUserActorJSON contains the JSON metadata
+// for the struct [VoidInitiatedLedgerEntryActorLedgerEntryUserActor]
+type voidInitiatedLedgerEntryActorLedgerEntryUserActorJSON struct {
+	ID          apijson.Field
+	Email       apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *VoidInitiatedLedgerEntryActorLedgerEntryUserActor) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r voidInitiatedLedgerEntryActorLedgerEntryUserActorJSON) RawJSON() string {
+	return r.raw
+}
+
+func (r VoidInitiatedLedgerEntryActorLedgerEntryUserActor) implementsVoidInitiatedLedgerEntryActor() {
+}
+
+type VoidInitiatedLedgerEntryActorLedgerEntryUserActorType string
+
+const (
+	VoidInitiatedLedgerEntryActorLedgerEntryUserActorTypeUser VoidInitiatedLedgerEntryActorLedgerEntryUserActorType = "user"
+)
+
+func (r VoidInitiatedLedgerEntryActorLedgerEntryUserActorType) IsKnown() bool {
+	switch r {
+	case VoidInitiatedLedgerEntryActorLedgerEntryUserActorTypeUser:
+		return true
+	}
+	return false
+}
+
+type VoidInitiatedLedgerEntryActorLedgerEntryAPIKeyActor struct {
+	// The ID of the API key.
+	ID string `json:"id" api:"required"`
+	// The name given to the API key. Unchanged if the key has since been revoked.
+	Name string                                                  `json:"name" api:"required,nullable"`
+	Type VoidInitiatedLedgerEntryActorLedgerEntryAPIKeyActorType `json:"type" api:"required"`
+	JSON voidInitiatedLedgerEntryActorLedgerEntryAPIKeyActorJSON `json:"-"`
+}
+
+// voidInitiatedLedgerEntryActorLedgerEntryAPIKeyActorJSON contains the JSON
+// metadata for the struct [VoidInitiatedLedgerEntryActorLedgerEntryAPIKeyActor]
+type voidInitiatedLedgerEntryActorLedgerEntryAPIKeyActorJSON struct {
+	ID          apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *VoidInitiatedLedgerEntryActorLedgerEntryAPIKeyActor) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r voidInitiatedLedgerEntryActorLedgerEntryAPIKeyActorJSON) RawJSON() string {
+	return r.raw
+}
+
+func (r VoidInitiatedLedgerEntryActorLedgerEntryAPIKeyActor) implementsVoidInitiatedLedgerEntryActor() {
+}
+
+type VoidInitiatedLedgerEntryActorLedgerEntryAPIKeyActorType string
+
+const (
+	VoidInitiatedLedgerEntryActorLedgerEntryAPIKeyActorTypeAPIKey VoidInitiatedLedgerEntryActorLedgerEntryAPIKeyActorType = "api_key"
+)
+
+func (r VoidInitiatedLedgerEntryActorLedgerEntryAPIKeyActorType) IsKnown() bool {
+	switch r {
+	case VoidInitiatedLedgerEntryActorLedgerEntryAPIKeyActorTypeAPIKey:
+		return true
+	}
+	return false
+}
+
+type VoidInitiatedLedgerEntryActorType string
+
+const (
+	VoidInitiatedLedgerEntryActorTypeUser   VoidInitiatedLedgerEntryActorType = "user"
+	VoidInitiatedLedgerEntryActorTypeAPIKey VoidInitiatedLedgerEntryActorType = "api_key"
+)
+
+func (r VoidInitiatedLedgerEntryActorType) IsKnown() bool {
+	switch r {
+	case VoidInitiatedLedgerEntryActorTypeUser, VoidInitiatedLedgerEntryActorTypeAPIKey:
+		return true
+	}
+	return false
+}
+
 type VoidInitiatedLedgerEntryEntryStatus string
 
 const (
@@ -1379,7 +2496,11 @@ func (r VoidInitiatedLedgerEntryEntryType) IsKnown() bool {
 }
 
 type VoidLedgerEntry struct {
-	ID                   string                     `json:"id" api:"required"`
+	ID string `json:"id" api:"required"`
+	// The dashboard user or API key that performed the ledger operation, discriminated
+	// by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+	// usage deduction, expiration, top-up, or commitment true-up.
+	Actor                VoidLedgerEntryActor       `json:"actor" api:"required,nullable"`
 	Amount               float64                    `json:"amount" api:"required"`
 	CreatedAt            time.Time                  `json:"created_at" api:"required" format:"date-time"`
 	CreditBlock          AffectedBlock              `json:"credit_block" api:"required"`
@@ -1404,6 +2525,7 @@ type VoidLedgerEntry struct {
 // voidLedgerEntryJSON contains the JSON metadata for the struct [VoidLedgerEntry]
 type voidLedgerEntryJSON struct {
 	ID                   apijson.Field
+	Actor                apijson.Field
 	Amount               apijson.Field
 	CreatedAt            apijson.Field
 	CreditBlock          apijson.Field
@@ -1438,6 +2560,186 @@ func (r VoidLedgerEntry) implementsCustomerCreditLedgerNewEntryByExternalIDRespo
 
 func (r VoidLedgerEntry) implementsCustomerCreditLedgerListByExternalIDResponse() {}
 
+// The dashboard user or API key that performed the ledger operation, discriminated
+// by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+// usage deduction, expiration, top-up, or commitment true-up.
+type VoidLedgerEntryActor struct {
+	// The ID of the dashboard user.
+	ID string `json:"id" api:"required"`
+	// The user's name, or `Orb Support` when the action was taken by Orb support.
+	Name string                   `json:"name" api:"required,nullable"`
+	Type VoidLedgerEntryActorType `json:"type" api:"required"`
+	// The user's email address. Null when the action was taken by Orb support or no
+	// email is on record.
+	Email string                   `json:"email" api:"nullable"`
+	JSON  voidLedgerEntryActorJSON `json:"-"`
+	union VoidLedgerEntryActorUnion
+}
+
+// voidLedgerEntryActorJSON contains the JSON metadata for the struct
+// [VoidLedgerEntryActor]
+type voidLedgerEntryActorJSON struct {
+	ID          apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	Email       apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r voidLedgerEntryActorJSON) RawJSON() string {
+	return r.raw
+}
+
+func (r *VoidLedgerEntryActor) UnmarshalJSON(data []byte) (err error) {
+	*r = VoidLedgerEntryActor{}
+	err = apijson.UnmarshalRoot(data, &r.union)
+	if err != nil {
+		return err
+	}
+	return apijson.Port(r.union, &r)
+}
+
+// AsUnion returns a [VoidLedgerEntryActorUnion] interface which you can cast to
+// the specific types for more type safety.
+//
+// Possible runtime types of the union are
+// [VoidLedgerEntryActorLedgerEntryUserActor],
+// [VoidLedgerEntryActorLedgerEntryAPIKeyActor].
+func (r VoidLedgerEntryActor) AsUnion() VoidLedgerEntryActorUnion {
+	return r.union
+}
+
+// The dashboard user or API key that performed the ledger operation, discriminated
+// by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+// usage deduction, expiration, top-up, or commitment true-up.
+//
+// Union satisfied by [VoidLedgerEntryActorLedgerEntryUserActor] or
+// [VoidLedgerEntryActorLedgerEntryAPIKeyActor].
+type VoidLedgerEntryActorUnion interface {
+	implementsVoidLedgerEntryActor()
+}
+
+func init() {
+	apijson.RegisterUnion(
+		reflect.TypeOf((*VoidLedgerEntryActorUnion)(nil)).Elem(),
+		"",
+		apijson.UnionVariant{
+			TypeFilter: gjson.JSON,
+			Type:       reflect.TypeOf(VoidLedgerEntryActorLedgerEntryUserActor{}),
+		},
+		apijson.UnionVariant{
+			TypeFilter: gjson.JSON,
+			Type:       reflect.TypeOf(VoidLedgerEntryActorLedgerEntryAPIKeyActor{}),
+		},
+	)
+}
+
+type VoidLedgerEntryActorLedgerEntryUserActor struct {
+	// The ID of the dashboard user.
+	ID string `json:"id" api:"required"`
+	// The user's email address. Null when the action was taken by Orb support or no
+	// email is on record.
+	Email string `json:"email" api:"required,nullable"`
+	// The user's name, or `Orb Support` when the action was taken by Orb support.
+	Name string                                       `json:"name" api:"required,nullable"`
+	Type VoidLedgerEntryActorLedgerEntryUserActorType `json:"type" api:"required"`
+	JSON voidLedgerEntryActorLedgerEntryUserActorJSON `json:"-"`
+}
+
+// voidLedgerEntryActorLedgerEntryUserActorJSON contains the JSON metadata for the
+// struct [VoidLedgerEntryActorLedgerEntryUserActor]
+type voidLedgerEntryActorLedgerEntryUserActorJSON struct {
+	ID          apijson.Field
+	Email       apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *VoidLedgerEntryActorLedgerEntryUserActor) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r voidLedgerEntryActorLedgerEntryUserActorJSON) RawJSON() string {
+	return r.raw
+}
+
+func (r VoidLedgerEntryActorLedgerEntryUserActor) implementsVoidLedgerEntryActor() {}
+
+type VoidLedgerEntryActorLedgerEntryUserActorType string
+
+const (
+	VoidLedgerEntryActorLedgerEntryUserActorTypeUser VoidLedgerEntryActorLedgerEntryUserActorType = "user"
+)
+
+func (r VoidLedgerEntryActorLedgerEntryUserActorType) IsKnown() bool {
+	switch r {
+	case VoidLedgerEntryActorLedgerEntryUserActorTypeUser:
+		return true
+	}
+	return false
+}
+
+type VoidLedgerEntryActorLedgerEntryAPIKeyActor struct {
+	// The ID of the API key.
+	ID string `json:"id" api:"required"`
+	// The name given to the API key. Unchanged if the key has since been revoked.
+	Name string                                         `json:"name" api:"required,nullable"`
+	Type VoidLedgerEntryActorLedgerEntryAPIKeyActorType `json:"type" api:"required"`
+	JSON voidLedgerEntryActorLedgerEntryAPIKeyActorJSON `json:"-"`
+}
+
+// voidLedgerEntryActorLedgerEntryAPIKeyActorJSON contains the JSON metadata for
+// the struct [VoidLedgerEntryActorLedgerEntryAPIKeyActor]
+type voidLedgerEntryActorLedgerEntryAPIKeyActorJSON struct {
+	ID          apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *VoidLedgerEntryActorLedgerEntryAPIKeyActor) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r voidLedgerEntryActorLedgerEntryAPIKeyActorJSON) RawJSON() string {
+	return r.raw
+}
+
+func (r VoidLedgerEntryActorLedgerEntryAPIKeyActor) implementsVoidLedgerEntryActor() {}
+
+type VoidLedgerEntryActorLedgerEntryAPIKeyActorType string
+
+const (
+	VoidLedgerEntryActorLedgerEntryAPIKeyActorTypeAPIKey VoidLedgerEntryActorLedgerEntryAPIKeyActorType = "api_key"
+)
+
+func (r VoidLedgerEntryActorLedgerEntryAPIKeyActorType) IsKnown() bool {
+	switch r {
+	case VoidLedgerEntryActorLedgerEntryAPIKeyActorTypeAPIKey:
+		return true
+	}
+	return false
+}
+
+type VoidLedgerEntryActorType string
+
+const (
+	VoidLedgerEntryActorTypeUser   VoidLedgerEntryActorType = "user"
+	VoidLedgerEntryActorTypeAPIKey VoidLedgerEntryActorType = "api_key"
+)
+
+func (r VoidLedgerEntryActorType) IsKnown() bool {
+	switch r {
+	case VoidLedgerEntryActorTypeUser, VoidLedgerEntryActorTypeAPIKey:
+		return true
+	}
+	return false
+}
+
 type VoidLedgerEntryEntryStatus string
 
 const (
@@ -1470,7 +2772,12 @@ func (r VoidLedgerEntryEntryType) IsKnown() bool {
 // The [Credit Ledger Entry resource](/product-catalog/prepurchase) models prepaid
 // credits within Orb.
 type CustomerCreditLedgerListResponse struct {
-	ID                   string                                      `json:"id" api:"required"`
+	ID string `json:"id" api:"required"`
+	// This field can have the runtime type of [IncrementLedgerEntryActor],
+	// [DecrementLedgerEntryActor], [ExpirationChangeLedgerEntryActor],
+	// [CreditBlockExpiryLedgerEntryActor], [VoidLedgerEntryActor],
+	// [VoidInitiatedLedgerEntryActor], [AmendmentLedgerEntryActor].
+	Actor                interface{}                                 `json:"actor" api:"required"`
 	Amount               float64                                     `json:"amount" api:"required"`
 	CreatedAt            time.Time                                   `json:"created_at" api:"required" format:"date-time"`
 	CreditBlock          AffectedBlock                               `json:"credit_block" api:"required"`
@@ -1504,6 +2811,7 @@ type CustomerCreditLedgerListResponse struct {
 // [CustomerCreditLedgerListResponse]
 type customerCreditLedgerListResponseJSON struct {
 	ID                   apijson.Field
+	Actor                apijson.Field
 	Amount               apijson.Field
 	CreatedAt            apijson.Field
 	CreditBlock          apijson.Field
@@ -1641,7 +2949,12 @@ func (r CustomerCreditLedgerListResponseEntryType) IsKnown() bool {
 // The [Credit Ledger Entry resource](/product-catalog/prepurchase) models prepaid
 // credits within Orb.
 type CustomerCreditLedgerNewEntryResponse struct {
-	ID                   string                                          `json:"id" api:"required"`
+	ID string `json:"id" api:"required"`
+	// This field can have the runtime type of [IncrementLedgerEntryActor],
+	// [DecrementLedgerEntryActor], [ExpirationChangeLedgerEntryActor],
+	// [CreditBlockExpiryLedgerEntryActor], [VoidLedgerEntryActor],
+	// [VoidInitiatedLedgerEntryActor], [AmendmentLedgerEntryActor].
+	Actor                interface{}                                     `json:"actor" api:"required"`
 	Amount               float64                                         `json:"amount" api:"required"`
 	CreatedAt            time.Time                                       `json:"created_at" api:"required" format:"date-time"`
 	CreditBlock          AffectedBlock                                   `json:"credit_block" api:"required"`
@@ -1675,6 +2988,7 @@ type CustomerCreditLedgerNewEntryResponse struct {
 // struct [CustomerCreditLedgerNewEntryResponse]
 type customerCreditLedgerNewEntryResponseJSON struct {
 	ID                   apijson.Field
+	Actor                apijson.Field
 	Amount               apijson.Field
 	CreatedAt            apijson.Field
 	CreditBlock          apijson.Field
@@ -1812,7 +3126,12 @@ func (r CustomerCreditLedgerNewEntryResponseEntryType) IsKnown() bool {
 // The [Credit Ledger Entry resource](/product-catalog/prepurchase) models prepaid
 // credits within Orb.
 type CustomerCreditLedgerNewEntryByExternalIDResponse struct {
-	ID                   string                                                      `json:"id" api:"required"`
+	ID string `json:"id" api:"required"`
+	// This field can have the runtime type of [IncrementLedgerEntryActor],
+	// [DecrementLedgerEntryActor], [ExpirationChangeLedgerEntryActor],
+	// [CreditBlockExpiryLedgerEntryActor], [VoidLedgerEntryActor],
+	// [VoidInitiatedLedgerEntryActor], [AmendmentLedgerEntryActor].
+	Actor                interface{}                                                 `json:"actor" api:"required"`
 	Amount               float64                                                     `json:"amount" api:"required"`
 	CreatedAt            time.Time                                                   `json:"created_at" api:"required" format:"date-time"`
 	CreditBlock          AffectedBlock                                               `json:"credit_block" api:"required"`
@@ -1846,6 +3165,7 @@ type CustomerCreditLedgerNewEntryByExternalIDResponse struct {
 // for the struct [CustomerCreditLedgerNewEntryByExternalIDResponse]
 type customerCreditLedgerNewEntryByExternalIDResponseJSON struct {
 	ID                   apijson.Field
+	Actor                apijson.Field
 	Amount               apijson.Field
 	CreatedAt            apijson.Field
 	CreditBlock          apijson.Field
@@ -1983,7 +3303,12 @@ func (r CustomerCreditLedgerNewEntryByExternalIDResponseEntryType) IsKnown() boo
 // The [Credit Ledger Entry resource](/product-catalog/prepurchase) models prepaid
 // credits within Orb.
 type CustomerCreditLedgerListByExternalIDResponse struct {
-	ID                   string                                                  `json:"id" api:"required"`
+	ID string `json:"id" api:"required"`
+	// This field can have the runtime type of [IncrementLedgerEntryActor],
+	// [DecrementLedgerEntryActor], [ExpirationChangeLedgerEntryActor],
+	// [CreditBlockExpiryLedgerEntryActor], [VoidLedgerEntryActor],
+	// [VoidInitiatedLedgerEntryActor], [AmendmentLedgerEntryActor].
+	Actor                interface{}                                             `json:"actor" api:"required"`
 	Amount               float64                                                 `json:"amount" api:"required"`
 	CreatedAt            time.Time                                               `json:"created_at" api:"required" format:"date-time"`
 	CreditBlock          AffectedBlock                                           `json:"credit_block" api:"required"`
@@ -2017,6 +3342,7 @@ type CustomerCreditLedgerListByExternalIDResponse struct {
 // the struct [CustomerCreditLedgerListByExternalIDResponse]
 type customerCreditLedgerListByExternalIDResponseJSON struct {
 	ID                   apijson.Field
+	Actor                apijson.Field
 	Amount               apijson.Field
 	CreatedAt            apijson.Field
 	CreditBlock          apijson.Field
