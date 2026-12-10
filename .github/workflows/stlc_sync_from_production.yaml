@@ -1,9 +1,10 @@
 name: Sync from production
 
 # Brings production's commits (release-please version bumps, community
-# contributions) back onto staging `main` by fast-forwarding, keeping the two
-# trunks identical and linear so the next `stlc build` reseals against the
-# released state.
+# contributions) back onto staging `main`, so the next `stlc build` reseals
+# against the released state and the next promote can fast-forward. Staging is
+# fast-forwarded when it has nothing production lacks; otherwise production is
+# merged in, and a conflicting merge fails the run.
 #
 # Triggered by the production-side release dispatch, a periodic poll, and
 # manual dispatch. Sealed into every two-repo staging SDK repo as custom code;
@@ -28,8 +29,7 @@ jobs:
     runs-on: runs-on=${{ github.run_id }}/image=ubuntu24-full-x64/runner=2cpu-linux-x64/spot=false/tag=sdk-back-sync
     if: >-
       endsWith(github.repository, '-staging') &&
-      github.repository != 'orbcorp/orb-csharp-staging' &&
-      github.repository != 'orbcorp/orb-typescript-staging'
+      github.repository != 'orbcorp/orb-csharp-staging'
     steps:
       - name: Derive repo names
         id: repos
@@ -79,20 +79,19 @@ jobs:
             echo "behind=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Sync production to staging (fast-forward)
+      - name: Sync production to staging
         if: steps.diff.outputs.behind == 'true'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
-          # Refuse unless staging/main is an ancestor of production/main. If it
-          # is not, the trunks have forked (staging advanced out of band while
-          # a production change was unsynced) and a fast-forward is unsafe. The
-          # trunk-sync lock normally prevents this by freezing staging merges
-          # until the back-sync lands.
-          if ! git merge-base --is-ancestor origin/main production/main; then
-            echo "::error title=Back-sync blocked::staging main is not an ancestor of production/main."
+          # Fast-forwards when staging has nothing production lacks. Otherwise
+          # the trunks have forked, and the merge commit makes production main
+          # an ancestor again so the next promote can fast-forward.
+          git checkout --detach origin/main
+          if ! git -c user.name=stlc-bot -c user.email=stlc-bot@users.noreply.github.com \
+              merge -m "Merge production main into main" production/main; then
+            echo "::error title=Back-sync blocked::staging main and production/main have forked and conflict. Merge production main into staging main by hand."
             exit 1
           fi
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
-            production/main:refs/heads/main
-          echo "Fast-forwarded staging/main to production/main."
+            HEAD:refs/heads/main
