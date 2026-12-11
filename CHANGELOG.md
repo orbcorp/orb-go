@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.151.0](https://github.com/orbcorp/orb-go/compare/v1.150.0...v1.151.0) (2026-12-11)
+
+
+### Features
+
+* **api:** add actor field to credit ledger entries ([2613e3d](https://github.com/orbcorp/orb-go/commit/2613e3d4f3eb2b3a077676cbcb3ea2a696002a5a))
+
 ## [1.150.0](https://github.com/orbcorp/orb-go/compare/v1.149.0...v1.150.0) (2026-12-09)
 
 
