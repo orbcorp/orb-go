@@ -143,6 +143,16 @@ func (r *AlertService) Delete(ctx context.Context, alertConfigurationID string, 
 // `credit_balance_dropped` alerts require a list of thresholds to be provided
 // while `credit_balance_depleted` and `credit_balance_recovered` alerts do not
 // require thresholds.
+//
+// The first credit balance alert for a customer and currency records the
+// customer's current balance, which later evaluations compare against to detect a
+// drop, depletion or recovery. By default Orb computes that balance from live
+// usage, which adds latency proportional to the customer's usage queries. Pass the
+// `Orb-Cache-Control: cache` header to use the usage Orb has already processed
+// instead. This is most useful when creating alerts for a customer you just
+// created: they have no processed usage yet, so their starting balance is their
+// credit grants, and Orb skips the usage queries. See
+// [cached usage responses](/api-reference/cached-responses).
 func (r *AlertService) NewForCustomer(ctx context.Context, customerID string, body AlertNewForCustomerParams, opts ...option.RequestOption) (res *Alert, err error) {
 	opts = slices.Concat(r.Options, opts)
 	if customerID == "" {
@@ -162,6 +172,16 @@ func (r *AlertService) NewForCustomer(ctx context.Context, customerID string, bo
 // `credit_balance_dropped` alerts require a list of thresholds to be provided
 // while `credit_balance_depleted` and `credit_balance_recovered` alerts do not
 // require thresholds.
+//
+// The first credit balance alert for a customer and currency records the
+// customer's current balance, which later evaluations compare against to detect a
+// drop, depletion or recovery. By default Orb computes that balance from live
+// usage, which adds latency proportional to the customer's usage queries. Pass the
+// `Orb-Cache-Control: cache` header to use the usage Orb has already processed
+// instead. This is most useful when creating alerts for a customer you just
+// created: they have no processed usage yet, so their starting balance is their
+// credit grants, and Orb skips the usage queries. See
+// [cached usage responses](/api-reference/cached-responses).
 func (r *AlertService) NewForExternalCustomer(ctx context.Context, externalCustomerID string, body AlertNewForExternalCustomerParams, opts ...option.RequestOption) (res *Alert, err error) {
 	opts = slices.Concat(r.Options, opts)
 	if externalCustomerID == "" {

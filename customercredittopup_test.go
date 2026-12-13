@@ -70,8 +70,9 @@ func TestCustomerCreditTopUpListWithOptionalParams(t *testing.T) {
 		context.TODO(),
 		"customer_id",
 		orb.CustomerCreditTopUpListParams{
-			Cursor: orb.F("cursor"),
-			Limit:  orb.F(int64(1)),
+			Cursor:          orb.F("cursor"),
+			IncludeInactive: orb.F(true),
+			Limit:           orb.F(int64(1)),
 		},
 	)
 	if err != nil {
@@ -191,8 +192,9 @@ func TestCustomerCreditTopUpListByExternalIDWithOptionalParams(t *testing.T) {
 		context.TODO(),
 		"external_customer_id",
 		orb.CustomerCreditTopUpListByExternalIDParams{
-			Cursor: orb.F("cursor"),
-			Limit:  orb.F(int64(1)),
+			Cursor:          orb.F("cursor"),
+			IncludeInactive: orb.F(true),
+			Limit:           orb.F(int64(1)),
 		},
 	)
 	if err != nil {

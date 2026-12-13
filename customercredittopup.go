@@ -59,10 +59,13 @@ func (r *CustomerCreditTopUpService) New(ctx context.Context, customerID string,
 	return res, err
 }
 
-// This endpoint returns a list of a customer's active top-ups; a top-up that has
-// been deactivated is not included. While a top-up is active, the customer's
-// balance is increased by the top-up amount whenever it falls to the top-up's
-// threshold.
+// This endpoint returns a list of a customer's active top-ups. While a top-up is
+// active, the customer's balance is increased by the top-up amount whenever it
+// falls to the top-up's threshold.
+//
+// Top-ups that were deactivated or replaced by a newer top-up are only included
+// when `include_inactive` is true. Results are ordered by creation time, newest
+// first.
 //
 // The response also includes pagination_metadata, which lets the caller retrieve
 // the next page of results if they exist.
@@ -87,10 +90,13 @@ func (r *CustomerCreditTopUpService) List(ctx context.Context, customerID string
 	return res, nil
 }
 
-// This endpoint returns a list of a customer's active top-ups; a top-up that has
-// been deactivated is not included. While a top-up is active, the customer's
-// balance is increased by the top-up amount whenever it falls to the top-up's
-// threshold.
+// This endpoint returns a list of a customer's active top-ups. While a top-up is
+// active, the customer's balance is increased by the top-up amount whenever it
+// falls to the top-up's threshold.
+//
+// Top-ups that were deactivated or replaced by a newer top-up are only included
+// when `include_inactive` is true. Results are ordered by creation time, newest
+// first.
 //
 // The response also includes pagination_metadata, which lets the caller retrieve
 // the next page of results if they exist.
@@ -152,10 +158,13 @@ func (r *CustomerCreditTopUpService) DeleteByExternalID(ctx context.Context, ext
 	return err
 }
 
-// This endpoint returns a list of a customer's active top-ups; a top-up that has
-// been deactivated is not included. While a top-up is active, the customer's
-// balance is increased by the top-up amount whenever it falls to the top-up's
-// threshold.
+// This endpoint returns a list of a customer's active top-ups. While a top-up is
+// active, the customer's balance is increased by the top-up amount whenever it
+// falls to the top-up's threshold.
+//
+// Top-ups that were deactivated or replaced by a newer top-up are only included
+// when `include_inactive` is true. Results are ordered by creation time, newest
+// first.
 //
 // The response also includes pagination_metadata, which lets the caller retrieve
 // the next page of results if they exist.
@@ -180,10 +189,13 @@ func (r *CustomerCreditTopUpService) ListByExternalID(ctx context.Context, exter
 	return res, nil
 }
 
-// This endpoint returns a list of a customer's active top-ups; a top-up that has
-// been deactivated is not included. While a top-up is active, the customer's
-// balance is increased by the top-up amount whenever it falls to the top-up's
-// threshold.
+// This endpoint returns a list of a customer's active top-ups. While a top-up is
+// active, the customer's balance is increased by the top-up amount whenever it
+// falls to the top-up's threshold.
+//
+// Top-ups that were deactivated or replaced by a newer top-up are only included
+// when `include_inactive` is true. Results are ordered by creation time, newest
+// first.
 //
 // The response also includes pagination_metadata, which lets the caller retrieve
 // the next page of results if they exist.
@@ -232,8 +244,13 @@ func (r topUpInvoiceSettingsJSON) RawJSON() string {
 
 type CustomerCreditTopUpNewResponse struct {
 	ID string `json:"id" api:"required"`
+	// Whether the top-up is active. A top-up stops being active when it is deactivated
+	// or replaced by a new top-up in the same currency.
+	Active bool `json:"active" api:"required"`
 	// The amount to increment when the threshold is reached.
 	Amount string `json:"amount" api:"required"`
+	// The creation time of the top-up in Orb.
+	CreatedAt time.Time `json:"created_at" api:"required" format:"date-time"`
 	// The currency or custom pricing unit to use for this top-up. If this is a
 	// real-world currency, it must match the customer's invoicing currency.
 	Currency string `json:"currency" api:"required"`
@@ -256,7 +273,9 @@ type CustomerCreditTopUpNewResponse struct {
 // [CustomerCreditTopUpNewResponse]
 type customerCreditTopUpNewResponseJSON struct {
 	ID               apijson.Field
+	Active           apijson.Field
 	Amount           apijson.Field
+	CreatedAt        apijson.Field
 	Currency         apijson.Field
 	InvoiceSettings  apijson.Field
 	PerUnitCostBasis apijson.Field
@@ -293,8 +312,13 @@ func (r CustomerCreditTopUpNewResponseExpiresAfterUnit) IsKnown() bool {
 
 type CustomerCreditTopUpListResponse struct {
 	ID string `json:"id" api:"required"`
+	// Whether the top-up is active. A top-up stops being active when it is deactivated
+	// or replaced by a new top-up in the same currency.
+	Active bool `json:"active" api:"required"`
 	// The amount to increment when the threshold is reached.
 	Amount string `json:"amount" api:"required"`
+	// The creation time of the top-up in Orb.
+	CreatedAt time.Time `json:"created_at" api:"required" format:"date-time"`
 	// The currency or custom pricing unit to use for this top-up. If this is a
 	// real-world currency, it must match the customer's invoicing currency.
 	Currency string `json:"currency" api:"required"`
@@ -317,7 +341,9 @@ type CustomerCreditTopUpListResponse struct {
 // [CustomerCreditTopUpListResponse]
 type customerCreditTopUpListResponseJSON struct {
 	ID               apijson.Field
+	Active           apijson.Field
 	Amount           apijson.Field
+	CreatedAt        apijson.Field
 	Currency         apijson.Field
 	InvoiceSettings  apijson.Field
 	PerUnitCostBasis apijson.Field
@@ -354,8 +380,13 @@ func (r CustomerCreditTopUpListResponseExpiresAfterUnit) IsKnown() bool {
 
 type CustomerCreditTopUpNewByExternalIDResponse struct {
 	ID string `json:"id" api:"required"`
+	// Whether the top-up is active. A top-up stops being active when it is deactivated
+	// or replaced by a new top-up in the same currency.
+	Active bool `json:"active" api:"required"`
 	// The amount to increment when the threshold is reached.
 	Amount string `json:"amount" api:"required"`
+	// The creation time of the top-up in Orb.
+	CreatedAt time.Time `json:"created_at" api:"required" format:"date-time"`
 	// The currency or custom pricing unit to use for this top-up. If this is a
 	// real-world currency, it must match the customer's invoicing currency.
 	Currency string `json:"currency" api:"required"`
@@ -378,7 +409,9 @@ type CustomerCreditTopUpNewByExternalIDResponse struct {
 // the struct [CustomerCreditTopUpNewByExternalIDResponse]
 type customerCreditTopUpNewByExternalIDResponseJSON struct {
 	ID               apijson.Field
+	Active           apijson.Field
 	Amount           apijson.Field
+	CreatedAt        apijson.Field
 	Currency         apijson.Field
 	InvoiceSettings  apijson.Field
 	PerUnitCostBasis apijson.Field
@@ -415,8 +448,13 @@ func (r CustomerCreditTopUpNewByExternalIDResponseExpiresAfterUnit) IsKnown() bo
 
 type CustomerCreditTopUpListByExternalIDResponse struct {
 	ID string `json:"id" api:"required"`
+	// Whether the top-up is active. A top-up stops being active when it is deactivated
+	// or replaced by a new top-up in the same currency.
+	Active bool `json:"active" api:"required"`
 	// The amount to increment when the threshold is reached.
 	Amount string `json:"amount" api:"required"`
+	// The creation time of the top-up in Orb.
+	CreatedAt time.Time `json:"created_at" api:"required" format:"date-time"`
 	// The currency or custom pricing unit to use for this top-up. If this is a
 	// real-world currency, it must match the customer's invoicing currency.
 	Currency string `json:"currency" api:"required"`
@@ -439,7 +477,9 @@ type CustomerCreditTopUpListByExternalIDResponse struct {
 // the struct [CustomerCreditTopUpListByExternalIDResponse]
 type customerCreditTopUpListByExternalIDResponseJSON struct {
 	ID               apijson.Field
+	Active           apijson.Field
 	Amount           apijson.Field
+	CreatedAt        apijson.Field
 	Currency         apijson.Field
 	InvoiceSettings  apijson.Field
 	PerUnitCostBasis apijson.Field
@@ -545,6 +585,9 @@ type CustomerCreditTopUpListParams struct {
 	// Cursor for pagination. This can be populated by the `next_cursor` value returned
 	// from the initial request.
 	Cursor param.Field[string] `query:"cursor"`
+	// If true, also return top-ups that were deactivated or replaced by a newer
+	// top-up.
+	IncludeInactive param.Field[bool] `query:"include_inactive"`
 	// The number of items to fetch. Defaults to 20.
 	Limit param.Field[int64] `query:"limit"`
 }
@@ -629,6 +672,9 @@ type CustomerCreditTopUpListByExternalIDParams struct {
 	// Cursor for pagination. This can be populated by the `next_cursor` value returned
 	// from the initial request.
 	Cursor param.Field[string] `query:"cursor"`
+	// If true, also return top-ups that were deactivated or replaced by a newer
+	// top-up.
+	IncludeInactive param.Field[bool] `query:"include_inactive"`
 	// The number of items to fetch. Defaults to 20.
 	Limit param.Field[int64] `query:"limit"`
 }
