@@ -44,6 +44,10 @@ func NewWebhookEndpointService(opts ...option.RequestOption) (r *WebhookEndpoint
 // This endpoint creates a webhook endpoint and returns the secret used to sign its
 // webhook events. The secret isn't returned by any other endpoint. An account can
 // have at most 20 webhook endpoints by default.
+//
+// If `enabled_event_types` is omitted or null, the endpoint is subscribed to every
+// event type available to the account when it's created. Event types Orb adds
+// later aren't sent to it until you add them with the update endpoint.
 func (r *WebhookEndpointService) New(ctx context.Context, body WebhookEndpointNewParams, opts ...option.RequestOption) (res *WebhookEndpointWithSecret, err error) {
 	opts = slices.Concat(r.Options, opts)
 	path := "webhook_endpoints"
@@ -149,8 +153,10 @@ type WebhookEndpoint struct {
 	CreatedAt time.Time `json:"created_at" api:"required" format:"date-time"`
 	// Whether Orb sends webhook events to this endpoint.
 	Enabled bool `json:"enabled" api:"required"`
-	// The webhook event types sent to this endpoint. If null, all event types are
-	// sent.
+	// The webhook event types sent to this endpoint. An endpoint created without a
+	// list is subscribed to every event type available to the account when it's
+	// created. Event types Orb adds later aren't sent to it until you add them with
+	// the update endpoint.
 	EnabledEventTypes []string `json:"enabled_event_types" api:"required,nullable"`
 	// The payload style of the webhook events sent to this endpoint. `standard`
 	// payloads include each object's own fields and references to related objects,
@@ -210,8 +216,10 @@ type WebhookEndpointWithSecret struct {
 	CreatedAt time.Time `json:"created_at" api:"required" format:"date-time"`
 	// Whether Orb sends webhook events to this endpoint.
 	Enabled bool `json:"enabled" api:"required"`
-	// The webhook event types sent to this endpoint. If null, all event types are
-	// sent.
+	// The webhook event types sent to this endpoint. An endpoint created without a
+	// list is subscribed to every event type available to the account when it's
+	// created. Event types Orb adds later aren't sent to it until you add them with
+	// the update endpoint.
 	EnabledEventTypes []string `json:"enabled_event_types" api:"required,nullable"`
 	// The payload style of the webhook events sent to this endpoint. `standard`
 	// payloads include each object's own fields and references to related objects,
@@ -270,8 +278,8 @@ func (r WebhookEndpointWithSecretPayloadStyle) IsKnown() bool {
 type WebhookEndpointNewParams struct {
 	// The HTTPS URL that Orb sends webhook events to.
 	URL param.Field[string] `json:"url" api:"required"`
-	// The webhook event types to send to this endpoint. If omitted or null, all event
-	// types are sent.
+	// The webhook event types to send to this endpoint. If omitted or null, every
+	// event type currently available to the account is sent.
 	EnabledEventTypes param.Field[[]string] `json:"enabled_event_types"`
 	// The payload style of the webhook events sent to this endpoint. If omitted or
 	// null, the account's default style is used.
@@ -300,8 +308,8 @@ func (r WebhookEndpointNewParamsPayloadStyle) IsKnown() bool {
 }
 
 type WebhookEndpointUpdateParams struct {
-	// The webhook event types to send to this endpoint. Null sends all event types;
-	// omit to leave them unchanged.
+	// The webhook event types to send to this endpoint. Null sends every event type
+	// currently available to the account; omit to leave them unchanged.
 	EnabledEventTypes param.Field[[]string] `json:"enabled_event_types"`
 	// The payload style of the webhook events sent to this endpoint. Applies to events
 	// created after the change; omit to leave it unchanged.
