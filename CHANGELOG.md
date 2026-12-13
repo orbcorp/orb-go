@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.152.0](https://github.com/orbcorp/orb-go/compare/v1.151.0...v1.152.0) (2026-12-13)
+
+
+### Features
+
+* **api:** add endpoints to reset customer portal and hosted invoice URLs ([0ecf57c](https://github.com/orbcorp/orb-go/commit/0ecf57cf347311e05eb35be402f6842325eec4e1))
+
 ## [1.151.0](https://github.com/orbcorp/orb-go/compare/v1.150.0...v1.151.0) (2026-12-11)
 
 
