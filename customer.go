@@ -280,6 +280,36 @@ func (r *CustomerService) FetchByExternalID(ctx context.Context, externalCustome
 	return res, err
 }
 
+// Resets the customer's permanent portal URL. The existing `portal_url` stops
+// working immediately and the returned customer has a new `portal_url`.
+// Short-lived URLs created with
+// [Create portal session](create-customer-portal-session) are not affected.
+func (r *CustomerService) ResetPortalURL(ctx context.Context, customerID string, opts ...option.RequestOption) (res *Customer, err error) {
+	opts = slices.Concat(r.Options, opts)
+	if customerID == "" {
+		err = errors.New("missing required customer_id parameter")
+		return nil, err
+	}
+	path := fmt.Sprintf("customers/%s/reset_portal_url", customerID)
+	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
+	return res, err
+}
+
+// Resets the customer's permanent portal URL. The existing `portal_url` stops
+// working immediately and the returned customer has a new `portal_url`.
+// Short-lived URLs created with
+// [Create portal session](create-customer-portal-session) are not affected.
+func (r *CustomerService) ResetPortalURLByExternalID(ctx context.Context, externalCustomerID string, opts ...option.RequestOption) (res *Customer, err error) {
+	opts = slices.Concat(r.Options, opts)
+	if externalCustomerID == "" {
+		err = errors.New("missing required external_customer_id parameter")
+		return nil, err
+	}
+	path := fmt.Sprintf("customers/external_customer_id/%s/reset_portal_url", externalCustomerID)
+	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
+	return res, err
+}
+
 // Sync Orb's payment methods for the customer with their gateway.
 //
 // This method can be called before taking an action that may cause the customer to

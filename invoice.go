@@ -373,6 +373,19 @@ func (r *InvoiceService) RegenerateReceiptPdf(ctx context.Context, invoiceID str
 	return res, err
 }
 
+// Resets the invoice's `hosted_invoice_url`. The existing URL stops working
+// immediately and the returned invoice has a new `hosted_invoice_url`.
+func (r *InvoiceService) ResetHostedInvoiceURL(ctx context.Context, invoiceID string, opts ...option.RequestOption) (res *shared.Invoice, err error) {
+	opts = slices.Concat(r.Options, opts)
+	if invoiceID == "" {
+		err = errors.New("missing required invoice_id parameter")
+		return nil, err
+	}
+	path := fmt.Sprintf("invoices/%s/reset_hosted_invoice_url", invoiceID)
+	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
+	return res, err
+}
+
 // This endpoint allows an invoice's status to be set to the `void` status. This
 // can only be done to invoices that are in the `issued` status.
 //
