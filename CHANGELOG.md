@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.153.1](https://github.com/orbcorp/orb-go/compare/v1.153.0...v1.153.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **api:** Clarify customer deletion blocked by issued invoices in live mode only ([53de566](https://github.com/orbcorp/orb-go/commit/53de5667ffdba90d6068d5228a15829778ae1d41))
+
 ## [1.153.0](https://github.com/orbcorp/orb-go/compare/v1.152.0...v1.153.0) (2026-12-14)
 
 
