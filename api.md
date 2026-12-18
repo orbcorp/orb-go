@@ -192,7 +192,6 @@ Response Types:
 - <a href="https://pkg.go.dev/github.com/orbcorp/orb-go">orb</a>.<a href="https://pkg.go.dev/github.com/orbcorp/orb-go#InvoiceDunningScheduleResetWebhookEvent">InvoiceDunningScheduleResetWebhookEvent</a>
 - <a href="https://pkg.go.dev/github.com/orbcorp/orb-go">orb</a>.<a href="https://pkg.go.dev/github.com/orbcorp/orb-go#InvoiceDunningScheduleStepExecutedWebhookEvent">InvoiceDunningScheduleStepExecutedWebhookEvent</a>
 - <a href="https://pkg.go.dev/github.com/orbcorp/orb-go">orb</a>.<a href="https://pkg.go.dev/github.com/orbcorp/orb-go#InvoiceEditedWebhookEvent">InvoiceEditedWebhookEvent</a>
-- <a href="https://pkg.go.dev/github.com/orbcorp/orb-go">orb</a>.<a href="https://pkg.go.dev/github.com/orbcorp/orb-go#InvoiceInvoiceDateElapsedWebhookEvent">InvoiceInvoiceDateElapsedWebhookEvent</a>
 - <a href="https://pkg.go.dev/github.com/orbcorp/orb-go">orb</a>.<a href="https://pkg.go.dev/github.com/orbcorp/orb-go#InvoiceIssueFailedWebhookEvent">InvoiceIssueFailedWebhookEvent</a>
 - <a href="https://pkg.go.dev/github.com/orbcorp/orb-go">orb</a>.<a href="https://pkg.go.dev/github.com/orbcorp/orb-go#InvoiceIssuedWebhookEvent">InvoiceIssuedWebhookEvent</a>
 - <a href="https://pkg.go.dev/github.com/orbcorp/orb-go">orb</a>.<a href="https://pkg.go.dev/github.com/orbcorp/orb-go#InvoiceIssuedSummaryWebhookEvent">InvoiceIssuedSummaryWebhookEvent</a>
@@ -279,7 +278,6 @@ Response Types:
 - <a href="https://pkg.go.dev/github.com/orbcorp/orb-go">orb</a>.<a href="https://pkg.go.dev/github.com/orbcorp/orb-go#InvoiceDunningScheduleResetStandardWebhookEvent">InvoiceDunningScheduleResetStandardWebhookEvent</a>
 - <a href="https://pkg.go.dev/github.com/orbcorp/orb-go">orb</a>.<a href="https://pkg.go.dev/github.com/orbcorp/orb-go#InvoiceDunningScheduleStepExecutedStandardWebhookEvent">InvoiceDunningScheduleStepExecutedStandardWebhookEvent</a>
 - <a href="https://pkg.go.dev/github.com/orbcorp/orb-go">orb</a>.<a href="https://pkg.go.dev/github.com/orbcorp/orb-go#InvoiceEditedStandardWebhookEvent">InvoiceEditedStandardWebhookEvent</a>
-- <a href="https://pkg.go.dev/github.com/orbcorp/orb-go">orb</a>.<a href="https://pkg.go.dev/github.com/orbcorp/orb-go#InvoiceInvoiceDateElapsedStandardWebhookEvent">InvoiceInvoiceDateElapsedStandardWebhookEvent</a>
 - <a href="https://pkg.go.dev/github.com/orbcorp/orb-go">orb</a>.<a href="https://pkg.go.dev/github.com/orbcorp/orb-go#InvoiceIssueFailedStandardWebhookEvent">InvoiceIssueFailedStandardWebhookEvent</a>
 - <a href="https://pkg.go.dev/github.com/orbcorp/orb-go">orb</a>.<a href="https://pkg.go.dev/github.com/orbcorp/orb-go#InvoiceIssuedStandardWebhookEvent">InvoiceIssuedStandardWebhookEvent</a>
 - <a href="https://pkg.go.dev/github.com/orbcorp/orb-go">orb</a>.<a href="https://pkg.go.dev/github.com/orbcorp/orb-go#InvoiceIssuedSummaryStandardWebhookEvent">InvoiceIssuedSummaryStandardWebhookEvent</a>

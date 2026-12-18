@@ -11167,146 +11167,6 @@ func (r InvoiceEditedStandardWebhookEventType) IsKnown() bool {
 	return false
 }
 
-// Issued when an invoice's invoice date has elapsed.
-type InvoiceInvoiceDateElapsedStandardWebhookEvent struct {
-	// The ID of this webhook event.
-	ID string `json:"id" api:"required"`
-	// The time at which this event was created, to the second.
-	CreatedAt time.Time                                            `json:"created_at" api:"required" format:"date-time"`
-	Invoice   InvoiceInvoiceDateElapsedStandardWebhookEventInvoice `json:"invoice" api:"required"`
-	// The serialization style this payload was rendered in, as configured on the
-	// endpoint.
-	PayloadStyle InvoiceInvoiceDateElapsedStandardWebhookEventPayloadStyle `json:"payload_style" api:"required"`
-	Properties   InvoiceInvoiceDateElapsedStandardWebhookEventProperties   `json:"properties" api:"required"`
-	// The event this payload describes.
-	Type InvoiceInvoiceDateElapsedStandardWebhookEventType `json:"type" api:"required"`
-	JSON invoiceInvoiceDateElapsedStandardWebhookEventJSON `json:"-"`
-}
-
-// invoiceInvoiceDateElapsedStandardWebhookEventJSON contains the JSON metadata for
-// the struct [InvoiceInvoiceDateElapsedStandardWebhookEvent]
-type invoiceInvoiceDateElapsedStandardWebhookEventJSON struct {
-	ID           apijson.Field
-	CreatedAt    apijson.Field
-	Invoice      apijson.Field
-	PayloadStyle apijson.Field
-	Properties   apijson.Field
-	Type         apijson.Field
-	raw          string
-	ExtraFields  map[string]apijson.Field
-}
-
-func (r *InvoiceInvoiceDateElapsedStandardWebhookEvent) UnmarshalJSON(data []byte) (err error) {
-	return apijson.UnmarshalRoot(data, r)
-}
-
-func (r invoiceInvoiceDateElapsedStandardWebhookEventJSON) RawJSON() string {
-	return r.raw
-}
-
-func (r InvoiceInvoiceDateElapsedStandardWebhookEvent) implementsUnwrapStandardWebhookEvent() {}
-
-type InvoiceInvoiceDateElapsedStandardWebhookEventInvoice struct {
-	ID            string                                                     `json:"id" api:"required"`
-	Customer      shared.CustomerMinified                                    `json:"customer" api:"required"`
-	InvoiceNumber string                                                     `json:"invoice_number" api:"required"`
-	Status        InvoiceInvoiceDateElapsedStandardWebhookEventInvoiceStatus `json:"status" api:"required"`
-	Subscription  shared.SubscriptionMinified                                `json:"subscription" api:"required,nullable"`
-	JSON          invoiceInvoiceDateElapsedStandardWebhookEventInvoiceJSON   `json:"-"`
-}
-
-// invoiceInvoiceDateElapsedStandardWebhookEventInvoiceJSON contains the JSON
-// metadata for the struct [InvoiceInvoiceDateElapsedStandardWebhookEventInvoice]
-type invoiceInvoiceDateElapsedStandardWebhookEventInvoiceJSON struct {
-	ID            apijson.Field
-	Customer      apijson.Field
-	InvoiceNumber apijson.Field
-	Status        apijson.Field
-	Subscription  apijson.Field
-	raw           string
-	ExtraFields   map[string]apijson.Field
-}
-
-func (r *InvoiceInvoiceDateElapsedStandardWebhookEventInvoice) UnmarshalJSON(data []byte) (err error) {
-	return apijson.UnmarshalRoot(data, r)
-}
-
-func (r invoiceInvoiceDateElapsedStandardWebhookEventInvoiceJSON) RawJSON() string {
-	return r.raw
-}
-
-type InvoiceInvoiceDateElapsedStandardWebhookEventInvoiceStatus string
-
-const (
-	InvoiceInvoiceDateElapsedStandardWebhookEventInvoiceStatusIssued InvoiceInvoiceDateElapsedStandardWebhookEventInvoiceStatus = "issued"
-	InvoiceInvoiceDateElapsedStandardWebhookEventInvoiceStatusPaid   InvoiceInvoiceDateElapsedStandardWebhookEventInvoiceStatus = "paid"
-	InvoiceInvoiceDateElapsedStandardWebhookEventInvoiceStatusSynced InvoiceInvoiceDateElapsedStandardWebhookEventInvoiceStatus = "synced"
-	InvoiceInvoiceDateElapsedStandardWebhookEventInvoiceStatusVoid   InvoiceInvoiceDateElapsedStandardWebhookEventInvoiceStatus = "void"
-	InvoiceInvoiceDateElapsedStandardWebhookEventInvoiceStatusDraft  InvoiceInvoiceDateElapsedStandardWebhookEventInvoiceStatus = "draft"
-)
-
-func (r InvoiceInvoiceDateElapsedStandardWebhookEventInvoiceStatus) IsKnown() bool {
-	switch r {
-	case InvoiceInvoiceDateElapsedStandardWebhookEventInvoiceStatusIssued, InvoiceInvoiceDateElapsedStandardWebhookEventInvoiceStatusPaid, InvoiceInvoiceDateElapsedStandardWebhookEventInvoiceStatusSynced, InvoiceInvoiceDateElapsedStandardWebhookEventInvoiceStatusVoid, InvoiceInvoiceDateElapsedStandardWebhookEventInvoiceStatusDraft:
-		return true
-	}
-	return false
-}
-
-// The serialization style this payload was rendered in, as configured on the
-// endpoint.
-type InvoiceInvoiceDateElapsedStandardWebhookEventPayloadStyle string
-
-const (
-	InvoiceInvoiceDateElapsedStandardWebhookEventPayloadStyleExpanded InvoiceInvoiceDateElapsedStandardWebhookEventPayloadStyle = "expanded"
-	InvoiceInvoiceDateElapsedStandardWebhookEventPayloadStyleStandard InvoiceInvoiceDateElapsedStandardWebhookEventPayloadStyle = "standard"
-)
-
-func (r InvoiceInvoiceDateElapsedStandardWebhookEventPayloadStyle) IsKnown() bool {
-	switch r {
-	case InvoiceInvoiceDateElapsedStandardWebhookEventPayloadStyleExpanded, InvoiceInvoiceDateElapsedStandardWebhookEventPayloadStyleStandard:
-		return true
-	}
-	return false
-}
-
-type InvoiceInvoiceDateElapsedStandardWebhookEventProperties struct {
-	InvoiceDate time.Time                                                   `json:"invoice_date" api:"required" format:"date-time"`
-	JSON        invoiceInvoiceDateElapsedStandardWebhookEventPropertiesJSON `json:"-"`
-}
-
-// invoiceInvoiceDateElapsedStandardWebhookEventPropertiesJSON contains the JSON
-// metadata for the struct
-// [InvoiceInvoiceDateElapsedStandardWebhookEventProperties]
-type invoiceInvoiceDateElapsedStandardWebhookEventPropertiesJSON struct {
-	InvoiceDate apijson.Field
-	raw         string
-	ExtraFields map[string]apijson.Field
-}
-
-func (r *InvoiceInvoiceDateElapsedStandardWebhookEventProperties) UnmarshalJSON(data []byte) (err error) {
-	return apijson.UnmarshalRoot(data, r)
-}
-
-func (r invoiceInvoiceDateElapsedStandardWebhookEventPropertiesJSON) RawJSON() string {
-	return r.raw
-}
-
-// The event this payload describes.
-type InvoiceInvoiceDateElapsedStandardWebhookEventType string
-
-const (
-	InvoiceInvoiceDateElapsedStandardWebhookEventTypeInvoiceInvoiceDateElapsed InvoiceInvoiceDateElapsedStandardWebhookEventType = "invoice.invoice_date_elapsed"
-)
-
-func (r InvoiceInvoiceDateElapsedStandardWebhookEventType) IsKnown() bool {
-	switch r {
-	case InvoiceInvoiceDateElapsedStandardWebhookEventTypeInvoiceInvoiceDateElapsed:
-		return true
-	}
-	return false
-}
-
 // Issued when an invoice issue attempt fails.
 type InvoiceIssueFailedStandardWebhookEvent struct {
 	// The ID of this webhook event.
@@ -28407,7 +28267,6 @@ type UnwrapStandardWebhookEvent struct {
 	// [InvoiceDunningScheduleResetStandardWebhookEventProperties],
 	// [InvoiceDunningScheduleStepExecutedStandardWebhookEventProperties],
 	// [InvoiceEditedStandardWebhookEventProperties],
-	// [InvoiceInvoiceDateElapsedStandardWebhookEventProperties],
 	// [InvoiceIssueFailedStandardWebhookEventProperties],
 	// [InvoiceIssuedStandardWebhookEventProperties],
 	// [InvoiceIssuedSummaryStandardWebhookEventProperties],
@@ -28510,7 +28369,6 @@ type UnwrapStandardWebhookEvent struct {
 	// [InvoiceDunningScheduleResetStandardWebhookEventInvoice],
 	// [InvoiceDunningScheduleStepExecutedStandardWebhookEventInvoice],
 	// [InvoiceEditedStandardWebhookEventInvoice],
-	// [InvoiceInvoiceDateElapsedStandardWebhookEventInvoice],
 	// [InvoiceIssueFailedStandardWebhookEventInvoice],
 	// [InvoiceIssuedStandardWebhookEventInvoice],
 	// [InvoiceIssuedSummaryStandardWebhookEventInvoice],
@@ -28646,10 +28504,8 @@ func (r *UnwrapStandardWebhookEvent) UnmarshalJSON(data []byte) (err error) {
 // [InvoiceDunningScheduleEndedStandardWebhookEvent],
 // [InvoiceDunningScheduleResetStandardWebhookEvent],
 // [InvoiceDunningScheduleStepExecutedStandardWebhookEvent],
-// [InvoiceEditedStandardWebhookEvent],
-// [InvoiceInvoiceDateElapsedStandardWebhookEvent],
-// [InvoiceIssueFailedStandardWebhookEvent], [InvoiceIssuedStandardWebhookEvent],
-// [InvoiceIssuedSummaryStandardWebhookEvent],
+// [InvoiceEditedStandardWebhookEvent], [InvoiceIssueFailedStandardWebhookEvent],
+// [InvoiceIssuedStandardWebhookEvent], [InvoiceIssuedSummaryStandardWebhookEvent],
 // [InvoiceManuallyMarkedAsPaidStandardWebhookEvent],
 // [InvoiceManuallyMarkedAsVoidStandardWebhookEvent],
 // [InvoicePaymentFailedStandardWebhookEvent],
@@ -28729,10 +28585,8 @@ func (r UnwrapStandardWebhookEvent) AsUnion() UnwrapStandardWebhookEventUnion {
 // [InvoiceDunningScheduleEndedStandardWebhookEvent],
 // [InvoiceDunningScheduleResetStandardWebhookEvent],
 // [InvoiceDunningScheduleStepExecutedStandardWebhookEvent],
-// [InvoiceEditedStandardWebhookEvent],
-// [InvoiceInvoiceDateElapsedStandardWebhookEvent],
-// [InvoiceIssueFailedStandardWebhookEvent], [InvoiceIssuedStandardWebhookEvent],
-// [InvoiceIssuedSummaryStandardWebhookEvent],
+// [InvoiceEditedStandardWebhookEvent], [InvoiceIssueFailedStandardWebhookEvent],
+// [InvoiceIssuedStandardWebhookEvent], [InvoiceIssuedSummaryStandardWebhookEvent],
 // [InvoiceManuallyMarkedAsPaidStandardWebhookEvent],
 // [InvoiceManuallyMarkedAsVoidStandardWebhookEvent],
 // [InvoicePaymentFailedStandardWebhookEvent],
@@ -28907,10 +28761,6 @@ func init() {
 		apijson.UnionVariant{
 			TypeFilter: gjson.JSON,
 			Type:       reflect.TypeOf(InvoiceEditedStandardWebhookEvent{}),
-		},
-		apijson.UnionVariant{
-			TypeFilter: gjson.JSON,
-			Type:       reflect.TypeOf(InvoiceInvoiceDateElapsedStandardWebhookEvent{}),
 		},
 		apijson.UnionVariant{
 			TypeFilter: gjson.JSON,
@@ -29163,7 +29013,6 @@ const (
 	UnwrapStandardWebhookEventTypeInvoiceDunningScheduleReset                UnwrapStandardWebhookEventType = "invoice.dunning_schedule_reset"
 	UnwrapStandardWebhookEventTypeInvoiceDunningScheduleStepExecuted         UnwrapStandardWebhookEventType = "invoice.dunning_schedule_step_executed"
 	UnwrapStandardWebhookEventTypeInvoiceEdited                              UnwrapStandardWebhookEventType = "invoice.edited"
-	UnwrapStandardWebhookEventTypeInvoiceInvoiceDateElapsed                  UnwrapStandardWebhookEventType = "invoice.invoice_date_elapsed"
 	UnwrapStandardWebhookEventTypeInvoiceIssueFailed                         UnwrapStandardWebhookEventType = "invoice.issue_failed"
 	UnwrapStandardWebhookEventTypeInvoiceIssued                              UnwrapStandardWebhookEventType = "invoice.issued"
 	UnwrapStandardWebhookEventTypeInvoiceIssuedSummary                       UnwrapStandardWebhookEventType = "invoice.issued_summary"
@@ -29217,7 +29066,7 @@ const (
 
 func (r UnwrapStandardWebhookEventType) IsKnown() bool {
 	switch r {
-	case UnwrapStandardWebhookEventTypeBackfillReflected, UnwrapStandardWebhookEventTypeBackfillReverted, UnwrapStandardWebhookEventTypeBillableMetricEdited, UnwrapStandardWebhookEventTypeCreditBlockAccountingSyncFailed, UnwrapStandardWebhookEventTypeCreditBlockAccountingSyncSucceeded, UnwrapStandardWebhookEventTypeCreditNoteAccountingSyncFailed, UnwrapStandardWebhookEventTypeCreditNoteAccountingSyncSucceeded, UnwrapStandardWebhookEventTypeCreditNoteIssued, UnwrapStandardWebhookEventTypeCreditNoteMarkedAsVoid, UnwrapStandardWebhookEventTypeCustomerAccountingSyncFailed, UnwrapStandardWebhookEventTypeCustomerAccountingSyncSucceeded, UnwrapStandardWebhookEventTypeCustomerBalanceTransactionCreated, UnwrapStandardWebhookEventTypeCustomerCreated, UnwrapStandardWebhookEventTypeCustomerCreditBalanceDepleted, UnwrapStandardWebhookEventTypeCustomerCreditBalanceDropped, UnwrapStandardWebhookEventTypeCustomerCreditBalanceRecovered, UnwrapStandardWebhookEventTypeCustomerCreditLedgerIncremented, UnwrapStandardWebhookEventTypeCustomerEdited, UnwrapStandardWebhookEventTypeDataExportsTransferError, UnwrapStandardWebhookEventTypeDataExportsTransferSuccess, UnwrapStandardWebhookEventTypeEventUnmatchedEvent, UnwrapStandardWebhookEventTypeIngestionUnmatchedCustomerIDs, UnwrapStandardWebhookEventTypeInvoiceAccountingSyncFailed, UnwrapStandardWebhookEventTypeInvoiceAccountingSyncSucceeded, UnwrapStandardWebhookEventTypeInvoiceAutomationScheduleStepExecuted, UnwrapStandardWebhookEventTypeInvoiceCostDataExported, UnwrapStandardWebhookEventTypeInvoiceDunningScheduleCreated, UnwrapStandardWebhookEventTypeInvoiceDunningScheduleEnded, UnwrapStandardWebhookEventTypeInvoiceDunningScheduleReset, UnwrapStandardWebhookEventTypeInvoiceDunningScheduleStepExecuted, UnwrapStandardWebhookEventTypeInvoiceEdited, UnwrapStandardWebhookEventTypeInvoiceInvoiceDateElapsed, UnwrapStandardWebhookEventTypeInvoiceIssueFailed, UnwrapStandardWebhookEventTypeInvoiceIssued, UnwrapStandardWebhookEventTypeInvoiceIssuedSummary, UnwrapStandardWebhookEventTypeInvoiceManuallyMarkedAsPaid, UnwrapStandardWebhookEventTypeInvoiceManuallyMarkedAsVoid, UnwrapStandardWebhookEventTypeInvoicePaymentFailed, UnwrapStandardWebhookEventTypeInvoicePaymentProcessing, UnwrapStandardWebhookEventTypeInvoicePaymentSucceeded, UnwrapStandardWebhookEventTypeInvoiceSyncFailed, UnwrapStandardWebhookEventTypeInvoiceSyncSucceeded, UnwrapStandardWebhookEventTypeInvoiceUndoMarkAsPaid, UnwrapStandardWebhookEventTypeInvoiceDueDateRecalculationCanceled, UnwrapStandardWebhookEventTypeInvoiceDueDateRecalculationCompleted, UnwrapStandardWebhookEventTypeInvoiceDueDateRecalculationStarted, UnwrapStandardWebhookEventTypeMetricEventsDroppedByWatermark, UnwrapStandardWebhookEventTypePaymentMethodCreated, UnwrapStandardWebhookEventTypePaymentMethodDeleted, UnwrapStandardWebhookEventTypePlanCreated, UnwrapStandardWebhookEventTypePlanDefaultVersionSet, UnwrapStandardWebhookEventTypePlanEdited, UnwrapStandardWebhookEventTypePlanVersionCreated, UnwrapStandardWebhookEventTypePriceEdited, UnwrapStandardWebhookEventTypeResourceEventTest, UnwrapStandardWebhookEventTypeSalesOrderAccountingSyncFailed, UnwrapStandardWebhookEventTypeSalesOrderAccountingSyncSucceeded, UnwrapStandardWebhookEventTypeSubscriptionAccountingSyncFailed, UnwrapStandardWebhookEventTypeSubscriptionAccountingSyncSucceeded, UnwrapStandardWebhookEventTypeSubscriptionAlertDisabled, UnwrapStandardWebhookEventTypeSubscriptionCancellationScheduled, UnwrapStandardWebhookEventTypeSubscriptionCancellationUnscheduled, UnwrapStandardWebhookEventTypeSubscriptionCostExceeded, UnwrapStandardWebhookEventTypeSubscriptionCreated, UnwrapStandardWebhookEventTypeSubscriptionEdited, UnwrapStandardWebhookEventTypeSubscriptionEnded, UnwrapStandardWebhookEventTypeSubscriptionFixedFeeQuantityUpdated, UnwrapStandardWebhookEventTypeSubscriptionGroupedCostExceeded, UnwrapStandardWebhookEventTypeSubscriptionInvoicingThresholdExceeded, UnwrapStandardWebhookEventTypeSubscriptionLicenseAllocationReset, UnwrapStandardWebhookEventTypeSubscriptionLicenseBalanceThresholdReached, UnwrapStandardWebhookEventTypeSubscriptionPlanChangeScheduled, UnwrapStandardWebhookEventTypeSubscriptionPlanChanged, UnwrapStandardWebhookEventTypeSubscriptionPlanVersionChangeScheduled, UnwrapStandardWebhookEventTypeSubscriptionPlanVersionChanged, UnwrapStandardWebhookEventTypeSubscriptionSpendExceeded, UnwrapStandardWebhookEventTypeSubscriptionStarted, UnwrapStandardWebhookEventTypeSubscriptionTrialEnded, UnwrapStandardWebhookEventTypeSubscriptionUsageExceeded, UnwrapStandardWebhookEventTypeTransactionAccountingSyncFailed, UnwrapStandardWebhookEventTypeTransactionAccountingSyncSucceeded:
+	case UnwrapStandardWebhookEventTypeBackfillReflected, UnwrapStandardWebhookEventTypeBackfillReverted, UnwrapStandardWebhookEventTypeBillableMetricEdited, UnwrapStandardWebhookEventTypeCreditBlockAccountingSyncFailed, UnwrapStandardWebhookEventTypeCreditBlockAccountingSyncSucceeded, UnwrapStandardWebhookEventTypeCreditNoteAccountingSyncFailed, UnwrapStandardWebhookEventTypeCreditNoteAccountingSyncSucceeded, UnwrapStandardWebhookEventTypeCreditNoteIssued, UnwrapStandardWebhookEventTypeCreditNoteMarkedAsVoid, UnwrapStandardWebhookEventTypeCustomerAccountingSyncFailed, UnwrapStandardWebhookEventTypeCustomerAccountingSyncSucceeded, UnwrapStandardWebhookEventTypeCustomerBalanceTransactionCreated, UnwrapStandardWebhookEventTypeCustomerCreated, UnwrapStandardWebhookEventTypeCustomerCreditBalanceDepleted, UnwrapStandardWebhookEventTypeCustomerCreditBalanceDropped, UnwrapStandardWebhookEventTypeCustomerCreditBalanceRecovered, UnwrapStandardWebhookEventTypeCustomerCreditLedgerIncremented, UnwrapStandardWebhookEventTypeCustomerEdited, UnwrapStandardWebhookEventTypeDataExportsTransferError, UnwrapStandardWebhookEventTypeDataExportsTransferSuccess, UnwrapStandardWebhookEventTypeEventUnmatchedEvent, UnwrapStandardWebhookEventTypeIngestionUnmatchedCustomerIDs, UnwrapStandardWebhookEventTypeInvoiceAccountingSyncFailed, UnwrapStandardWebhookEventTypeInvoiceAccountingSyncSucceeded, UnwrapStandardWebhookEventTypeInvoiceAutomationScheduleStepExecuted, UnwrapStandardWebhookEventTypeInvoiceCostDataExported, UnwrapStandardWebhookEventTypeInvoiceDunningScheduleCreated, UnwrapStandardWebhookEventTypeInvoiceDunningScheduleEnded, UnwrapStandardWebhookEventTypeInvoiceDunningScheduleReset, UnwrapStandardWebhookEventTypeInvoiceDunningScheduleStepExecuted, UnwrapStandardWebhookEventTypeInvoiceEdited, UnwrapStandardWebhookEventTypeInvoiceIssueFailed, UnwrapStandardWebhookEventTypeInvoiceIssued, UnwrapStandardWebhookEventTypeInvoiceIssuedSummary, UnwrapStandardWebhookEventTypeInvoiceManuallyMarkedAsPaid, UnwrapStandardWebhookEventTypeInvoiceManuallyMarkedAsVoid, UnwrapStandardWebhookEventTypeInvoicePaymentFailed, UnwrapStandardWebhookEventTypeInvoicePaymentProcessing, UnwrapStandardWebhookEventTypeInvoicePaymentSucceeded, UnwrapStandardWebhookEventTypeInvoiceSyncFailed, UnwrapStandardWebhookEventTypeInvoiceSyncSucceeded, UnwrapStandardWebhookEventTypeInvoiceUndoMarkAsPaid, UnwrapStandardWebhookEventTypeInvoiceDueDateRecalculationCanceled, UnwrapStandardWebhookEventTypeInvoiceDueDateRecalculationCompleted, UnwrapStandardWebhookEventTypeInvoiceDueDateRecalculationStarted, UnwrapStandardWebhookEventTypeMetricEventsDroppedByWatermark, UnwrapStandardWebhookEventTypePaymentMethodCreated, UnwrapStandardWebhookEventTypePaymentMethodDeleted, UnwrapStandardWebhookEventTypePlanCreated, UnwrapStandardWebhookEventTypePlanDefaultVersionSet, UnwrapStandardWebhookEventTypePlanEdited, UnwrapStandardWebhookEventTypePlanVersionCreated, UnwrapStandardWebhookEventTypePriceEdited, UnwrapStandardWebhookEventTypeResourceEventTest, UnwrapStandardWebhookEventTypeSalesOrderAccountingSyncFailed, UnwrapStandardWebhookEventTypeSalesOrderAccountingSyncSucceeded, UnwrapStandardWebhookEventTypeSubscriptionAccountingSyncFailed, UnwrapStandardWebhookEventTypeSubscriptionAccountingSyncSucceeded, UnwrapStandardWebhookEventTypeSubscriptionAlertDisabled, UnwrapStandardWebhookEventTypeSubscriptionCancellationScheduled, UnwrapStandardWebhookEventTypeSubscriptionCancellationUnscheduled, UnwrapStandardWebhookEventTypeSubscriptionCostExceeded, UnwrapStandardWebhookEventTypeSubscriptionCreated, UnwrapStandardWebhookEventTypeSubscriptionEdited, UnwrapStandardWebhookEventTypeSubscriptionEnded, UnwrapStandardWebhookEventTypeSubscriptionFixedFeeQuantityUpdated, UnwrapStandardWebhookEventTypeSubscriptionGroupedCostExceeded, UnwrapStandardWebhookEventTypeSubscriptionInvoicingThresholdExceeded, UnwrapStandardWebhookEventTypeSubscriptionLicenseAllocationReset, UnwrapStandardWebhookEventTypeSubscriptionLicenseBalanceThresholdReached, UnwrapStandardWebhookEventTypeSubscriptionPlanChangeScheduled, UnwrapStandardWebhookEventTypeSubscriptionPlanChanged, UnwrapStandardWebhookEventTypeSubscriptionPlanVersionChangeScheduled, UnwrapStandardWebhookEventTypeSubscriptionPlanVersionChanged, UnwrapStandardWebhookEventTypeSubscriptionSpendExceeded, UnwrapStandardWebhookEventTypeSubscriptionStarted, UnwrapStandardWebhookEventTypeSubscriptionTrialEnded, UnwrapStandardWebhookEventTypeSubscriptionUsageExceeded, UnwrapStandardWebhookEventTypeTransactionAccountingSyncFailed, UnwrapStandardWebhookEventTypeTransactionAccountingSyncSucceeded:
 		return true
 	}
 	return false
