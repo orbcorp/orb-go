@@ -5497,8 +5497,11 @@ type InvoiceAccountingSyncFailedStandardWebhookEventInvoice struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                                                       `json:"will_auto_issue" api:"required"`
-	JSON          invoiceAccountingSyncFailedStandardWebhookEventInvoiceJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                                                  `json:"tax_date" api:"nullable" format:"date"`
+	JSON    invoiceAccountingSyncFailedStandardWebhookEventInvoiceJSON `json:"-"`
 }
 
 // invoiceAccountingSyncFailedStandardWebhookEventInvoiceJSON contains the JSON
@@ -5542,6 +5545,7 @@ type invoiceAccountingSyncFailedStandardWebhookEventInvoiceJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
@@ -6214,8 +6218,11 @@ type InvoiceAccountingSyncSucceededStandardWebhookEventInvoice struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                                                          `json:"will_auto_issue" api:"required"`
-	JSON          invoiceAccountingSyncSucceededStandardWebhookEventInvoiceJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                                                     `json:"tax_date" api:"nullable" format:"date"`
+	JSON    invoiceAccountingSyncSucceededStandardWebhookEventInvoiceJSON `json:"-"`
 }
 
 // invoiceAccountingSyncSucceededStandardWebhookEventInvoiceJSON contains the JSON
@@ -6260,6 +6267,7 @@ type invoiceAccountingSyncSucceededStandardWebhookEventInvoiceJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
@@ -7355,8 +7363,11 @@ type InvoiceDunningScheduleCreatedStandardWebhookEventInvoice struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                                                         `json:"will_auto_issue" api:"required"`
-	JSON          invoiceDunningScheduleCreatedStandardWebhookEventInvoiceJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                                                    `json:"tax_date" api:"nullable" format:"date"`
+	JSON    invoiceDunningScheduleCreatedStandardWebhookEventInvoiceJSON `json:"-"`
 }
 
 // invoiceDunningScheduleCreatedStandardWebhookEventInvoiceJSON contains the JSON
@@ -7401,6 +7412,7 @@ type invoiceDunningScheduleCreatedStandardWebhookEventInvoiceJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
@@ -8084,8 +8096,11 @@ type InvoiceDunningScheduleEndedStandardWebhookEventInvoice struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                                                       `json:"will_auto_issue" api:"required"`
-	JSON          invoiceDunningScheduleEndedStandardWebhookEventInvoiceJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                                                  `json:"tax_date" api:"nullable" format:"date"`
+	JSON    invoiceDunningScheduleEndedStandardWebhookEventInvoiceJSON `json:"-"`
 }
 
 // invoiceDunningScheduleEndedStandardWebhookEventInvoiceJSON contains the JSON
@@ -8129,6 +8144,7 @@ type invoiceDunningScheduleEndedStandardWebhookEventInvoiceJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
@@ -8810,8 +8826,11 @@ type InvoiceDunningScheduleResetStandardWebhookEventInvoice struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                                                       `json:"will_auto_issue" api:"required"`
-	JSON          invoiceDunningScheduleResetStandardWebhookEventInvoiceJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                                                  `json:"tax_date" api:"nullable" format:"date"`
+	JSON    invoiceDunningScheduleResetStandardWebhookEventInvoiceJSON `json:"-"`
 }
 
 // invoiceDunningScheduleResetStandardWebhookEventInvoiceJSON contains the JSON
@@ -8855,6 +8874,7 @@ type invoiceDunningScheduleResetStandardWebhookEventInvoiceJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
@@ -9541,8 +9561,11 @@ type InvoiceDunningScheduleStepExecutedStandardWebhookEventInvoice struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                                                              `json:"will_auto_issue" api:"required"`
-	JSON          invoiceDunningScheduleStepExecutedStandardWebhookEventInvoiceJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                                                         `json:"tax_date" api:"nullable" format:"date"`
+	JSON    invoiceDunningScheduleStepExecutedStandardWebhookEventInvoiceJSON `json:"-"`
 }
 
 // invoiceDunningScheduleStepExecutedStandardWebhookEventInvoiceJSON contains the
@@ -9587,6 +9610,7 @@ type invoiceDunningScheduleStepExecutedStandardWebhookEventInvoiceJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
@@ -10234,8 +10258,11 @@ type InvoiceEditedStandardWebhookEventInvoice struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                                         `json:"will_auto_issue" api:"required"`
-	JSON          invoiceEditedStandardWebhookEventInvoiceJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                                    `json:"tax_date" api:"nullable" format:"date"`
+	JSON    invoiceEditedStandardWebhookEventInvoiceJSON `json:"-"`
 }
 
 // invoiceEditedStandardWebhookEventInvoiceJSON contains the JSON metadata for the
@@ -10279,6 +10306,7 @@ type invoiceEditedStandardWebhookEventInvoiceJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
@@ -11457,8 +11485,11 @@ type InvoiceIssueFailedStandardWebhookEventInvoice struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                                              `json:"will_auto_issue" api:"required"`
-	JSON          invoiceIssueFailedStandardWebhookEventInvoiceJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                                         `json:"tax_date" api:"nullable" format:"date"`
+	JSON    invoiceIssueFailedStandardWebhookEventInvoiceJSON `json:"-"`
 }
 
 // invoiceIssueFailedStandardWebhookEventInvoiceJSON contains the JSON metadata for
@@ -11502,6 +11533,7 @@ type invoiceIssueFailedStandardWebhookEventInvoiceJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
@@ -12115,8 +12147,11 @@ type InvoiceIssuedStandardWebhookEventInvoice struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                                         `json:"will_auto_issue" api:"required"`
-	JSON          invoiceIssuedStandardWebhookEventInvoiceJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                                    `json:"tax_date" api:"nullable" format:"date"`
+	JSON    invoiceIssuedStandardWebhookEventInvoiceJSON `json:"-"`
 }
 
 // invoiceIssuedStandardWebhookEventInvoiceJSON contains the JSON metadata for the
@@ -12160,6 +12195,7 @@ type invoiceIssuedStandardWebhookEventInvoiceJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
@@ -12771,8 +12807,11 @@ type InvoiceIssuedSummaryStandardWebhookEventInvoice struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                                                `json:"will_auto_issue" api:"required"`
-	JSON          invoiceIssuedSummaryStandardWebhookEventInvoiceJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                                           `json:"tax_date" api:"nullable" format:"date"`
+	JSON    invoiceIssuedSummaryStandardWebhookEventInvoiceJSON `json:"-"`
 }
 
 // invoiceIssuedSummaryStandardWebhookEventInvoiceJSON contains the JSON metadata
@@ -12816,6 +12855,7 @@ type invoiceIssuedSummaryStandardWebhookEventInvoiceJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
@@ -13426,8 +13466,11 @@ type InvoiceManuallyMarkedAsPaidStandardWebhookEventInvoice struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                                                       `json:"will_auto_issue" api:"required"`
-	JSON          invoiceManuallyMarkedAsPaidStandardWebhookEventInvoiceJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                                                  `json:"tax_date" api:"nullable" format:"date"`
+	JSON    invoiceManuallyMarkedAsPaidStandardWebhookEventInvoiceJSON `json:"-"`
 }
 
 // invoiceManuallyMarkedAsPaidStandardWebhookEventInvoiceJSON contains the JSON
@@ -13471,6 +13514,7 @@ type invoiceManuallyMarkedAsPaidStandardWebhookEventInvoiceJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
@@ -14086,8 +14130,11 @@ type InvoiceManuallyMarkedAsVoidStandardWebhookEventInvoice struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                                                       `json:"will_auto_issue" api:"required"`
-	JSON          invoiceManuallyMarkedAsVoidStandardWebhookEventInvoiceJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                                                  `json:"tax_date" api:"nullable" format:"date"`
+	JSON    invoiceManuallyMarkedAsVoidStandardWebhookEventInvoiceJSON `json:"-"`
 }
 
 // invoiceManuallyMarkedAsVoidStandardWebhookEventInvoiceJSON contains the JSON
@@ -14131,6 +14178,7 @@ type invoiceManuallyMarkedAsVoidStandardWebhookEventInvoiceJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
@@ -14721,8 +14769,11 @@ type InvoicePaymentFailedStandardWebhookEventInvoice struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                                                `json:"will_auto_issue" api:"required"`
-	JSON          invoicePaymentFailedStandardWebhookEventInvoiceJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                                           `json:"tax_date" api:"nullable" format:"date"`
+	JSON    invoicePaymentFailedStandardWebhookEventInvoiceJSON `json:"-"`
 }
 
 // invoicePaymentFailedStandardWebhookEventInvoiceJSON contains the JSON metadata
@@ -14766,6 +14817,7 @@ type invoicePaymentFailedStandardWebhookEventInvoiceJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
@@ -15380,8 +15432,11 @@ type InvoicePaymentProcessingStandardWebhookEventInvoice struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                                                    `json:"will_auto_issue" api:"required"`
-	JSON          invoicePaymentProcessingStandardWebhookEventInvoiceJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                                               `json:"tax_date" api:"nullable" format:"date"`
+	JSON    invoicePaymentProcessingStandardWebhookEventInvoiceJSON `json:"-"`
 }
 
 // invoicePaymentProcessingStandardWebhookEventInvoiceJSON contains the JSON
@@ -15425,6 +15480,7 @@ type invoicePaymentProcessingStandardWebhookEventInvoiceJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
@@ -16039,8 +16095,11 @@ type InvoicePaymentSucceededStandardWebhookEventInvoice struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                                                   `json:"will_auto_issue" api:"required"`
-	JSON          invoicePaymentSucceededStandardWebhookEventInvoiceJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                                              `json:"tax_date" api:"nullable" format:"date"`
+	JSON    invoicePaymentSucceededStandardWebhookEventInvoiceJSON `json:"-"`
 }
 
 // invoicePaymentSucceededStandardWebhookEventInvoiceJSON contains the JSON
@@ -16084,6 +16143,7 @@ type invoicePaymentSucceededStandardWebhookEventInvoiceJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
@@ -16701,8 +16761,11 @@ type InvoiceSyncFailedStandardWebhookEventInvoice struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                                             `json:"will_auto_issue" api:"required"`
-	JSON          invoiceSyncFailedStandardWebhookEventInvoiceJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                                        `json:"tax_date" api:"nullable" format:"date"`
+	JSON    invoiceSyncFailedStandardWebhookEventInvoiceJSON `json:"-"`
 }
 
 // invoiceSyncFailedStandardWebhookEventInvoiceJSON contains the JSON metadata for
@@ -16746,6 +16809,7 @@ type invoiceSyncFailedStandardWebhookEventInvoiceJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
@@ -17357,8 +17421,11 @@ type InvoiceSyncSucceededStandardWebhookEventInvoice struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                                                `json:"will_auto_issue" api:"required"`
-	JSON          invoiceSyncSucceededStandardWebhookEventInvoiceJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                                           `json:"tax_date" api:"nullable" format:"date"`
+	JSON    invoiceSyncSucceededStandardWebhookEventInvoiceJSON `json:"-"`
 }
 
 // invoiceSyncSucceededStandardWebhookEventInvoiceJSON contains the JSON metadata
@@ -17402,6 +17469,7 @@ type invoiceSyncSucceededStandardWebhookEventInvoiceJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
@@ -18014,8 +18082,11 @@ type InvoiceUndoMarkAsPaidStandardWebhookEventInvoice struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                                                 `json:"will_auto_issue" api:"required"`
-	JSON          invoiceUndoMarkAsPaidStandardWebhookEventInvoiceJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                                            `json:"tax_date" api:"nullable" format:"date"`
+	JSON    invoiceUndoMarkAsPaidStandardWebhookEventInvoiceJSON `json:"-"`
 }
 
 // invoiceUndoMarkAsPaidStandardWebhookEventInvoiceJSON contains the JSON metadata
@@ -18059,6 +18130,7 @@ type invoiceUndoMarkAsPaidStandardWebhookEventInvoiceJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
@@ -20099,8 +20171,11 @@ type SalesOrderAccountingSyncFailedStandardWebhookEventInvoice struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                                                          `json:"will_auto_issue" api:"required"`
-	JSON          salesOrderAccountingSyncFailedStandardWebhookEventInvoiceJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                                                     `json:"tax_date" api:"nullable" format:"date"`
+	JSON    salesOrderAccountingSyncFailedStandardWebhookEventInvoiceJSON `json:"-"`
 }
 
 // salesOrderAccountingSyncFailedStandardWebhookEventInvoiceJSON contains the JSON
@@ -20145,6 +20220,7 @@ type salesOrderAccountingSyncFailedStandardWebhookEventInvoiceJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
@@ -20818,8 +20894,11 @@ type SalesOrderAccountingSyncSucceededStandardWebhookEventInvoice struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                                                             `json:"will_auto_issue" api:"required"`
-	JSON          salesOrderAccountingSyncSucceededStandardWebhookEventInvoiceJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                                                        `json:"tax_date" api:"nullable" format:"date"`
+	JSON    salesOrderAccountingSyncSucceededStandardWebhookEventInvoiceJSON `json:"-"`
 }
 
 // salesOrderAccountingSyncSucceededStandardWebhookEventInvoiceJSON contains the
@@ -20864,6 +20943,7 @@ type salesOrderAccountingSyncSucceededStandardWebhookEventInvoiceJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }

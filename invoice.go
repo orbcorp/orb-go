@@ -1783,8 +1783,11 @@ type InvoiceIssueSummaryResponse struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                            `json:"will_auto_issue" api:"required"`
-	JSON          invoiceIssueSummaryResponseJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                       `json:"tax_date" api:"nullable" format:"date"`
+	JSON    invoiceIssueSummaryResponseJSON `json:"-"`
 }
 
 // invoiceIssueSummaryResponseJSON contains the JSON metadata for the struct
@@ -1828,6 +1831,7 @@ type invoiceIssueSummaryResponseJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
@@ -2340,8 +2344,11 @@ type InvoiceListSummaryResponse struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                           `json:"will_auto_issue" api:"required"`
-	JSON          invoiceListSummaryResponseJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                      `json:"tax_date" api:"nullable" format:"date"`
+	JSON    invoiceListSummaryResponseJSON `json:"-"`
 }
 
 // invoiceListSummaryResponseJSON contains the JSON metadata for the struct
@@ -2385,6 +2392,7 @@ type invoiceListSummaryResponseJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
@@ -2692,6 +2700,9 @@ type InvoiceNewParams struct {
 	// '0' here represents that the invoice is due on issue. Do not set this field if
 	// you want to set a custom due date.
 	NetTerms param.Field[int64] `json:"net_terms"`
+	// The date tax is calculated as of, when it should differ from the invoice date.
+	// Only for customers whose tax provider accepts a tax date.
+	TaxDate param.Field[time.Time] `json:"tax_date" format:"date"`
 	// When true, auto-issues the invoice on the invoice date. If the invoice date is
 	// today's date or earlier, the invoice will be issued upon creation. When false,
 	// the resulting invoice will require manual review to issue. Defaults to false.
@@ -2756,6 +2767,10 @@ type InvoiceUpdateParams struct {
 	// '0' here represents that the invoice is due on issue. Do not set this field if
 	// you want to set a custom due date.
 	NetTerms param.Field[int64] `json:"net_terms"`
+	// The date tax is calculated as of, when it should differ from the invoice date.
+	// `null` clears it. Can only be modified on draft invoices whose tax provider
+	// accepts a tax date.
+	TaxDate param.Field[time.Time] `json:"tax_date" format:"date"`
 }
 
 func (r InvoiceUpdateParams) MarshalJSON() (data []byte, err error) {
@@ -2784,9 +2799,11 @@ type InvoiceListParams struct {
 	DueDateGt          param.Field[time.Time] `query:"due_date[gt]" format:"date"`
 	DueDateLt          param.Field[time.Time] `query:"due_date[lt]" format:"date"`
 	ExternalCustomerID param.Field[string]    `query:"external_customer_id"`
-	// Whether to return line items with a quantity of zero. When omitted, Orb returns
-	// every line item. A line item that is grouped as part of a line item minimum is
-	// always returned; an invoice-level minimum does not exempt it.
+	// Whether to return line items with a quantity of zero. When omitted, Orb follows
+	// the account's invoice setting for hiding zero-quantity line items, and returns
+	// every line item if that setting is off. A line item that is grouped as part of a
+	// line item minimum is always returned; an invoice-level minimum does not exempt
+	// it.
 	IncludeZeroQuantityLineItems param.Field[bool]      `query:"include_zero_quantity_line_items"`
 	InvoiceDateGt                param.Field[time.Time] `query:"invoice_date[gt]" format:"date-time"`
 	InvoiceDateGte               param.Field[time.Time] `query:"invoice_date[gte]" format:"date-time"`
@@ -2832,9 +2849,11 @@ type InvoiceListParamsStatusArray []InvoiceStatusFilter
 func (r InvoiceListParamsStatusArray) implementsInvoiceListParamsStatusUnion() {}
 
 type InvoiceFetchParams struct {
-	// Whether to return line items with a quantity of zero. When omitted, Orb returns
-	// every line item. A line item that is grouped as part of a line item minimum is
-	// always returned; an invoice-level minimum does not exempt it.
+	// Whether to return line items with a quantity of zero. When omitted, Orb follows
+	// the account's invoice setting for hiding zero-quantity line items, and returns
+	// every line item if that setting is off. A line item that is grouped as part of a
+	// line item minimum is always returned; an invoice-level minimum does not exempt
+	// it.
 	IncludeZeroQuantityLineItems param.Field[bool] `query:"include_zero_quantity_line_items"`
 }
 
@@ -2848,9 +2867,11 @@ func (r InvoiceFetchParams) URLQuery() (v url.Values) {
 
 type InvoiceFetchUpcomingParams struct {
 	SubscriptionID param.Field[string] `query:"subscription_id" api:"required"`
-	// Whether to return line items with a quantity of zero. When omitted, Orb returns
-	// every line item. A line item that is grouped as part of a line item minimum is
-	// always returned; an invoice-level minimum does not exempt it.
+	// Whether to return line items with a quantity of zero. When omitted, Orb follows
+	// the account's invoice setting for hiding zero-quantity line items, and returns
+	// every line item if that setting is off. A line item that is grouped as part of a
+	// line item minimum is always returned; an invoice-level minimum does not exempt
+	// it.
 	IncludeZeroQuantityLineItems param.Field[bool] `query:"include_zero_quantity_line_items"`
 }
 

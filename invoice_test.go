@@ -65,6 +65,7 @@ func TestInvoiceNewWithOptionalParams(t *testing.T) {
 			"foo": "string",
 		}),
 		NetTerms:      orb.F(int64(0)),
+		TaxDate:       orb.F(time.Now()),
 		WillAutoIssue: orb.F(false),
 	})
 	if err != nil {
@@ -99,6 +100,7 @@ func TestInvoiceUpdateWithOptionalParams(t *testing.T) {
 				"foo": "string",
 			}),
 			NetTerms: orb.F(int64(0)),
+			TaxDate:  orb.F(time.Now()),
 		},
 	)
 	if err != nil {

@@ -7759,8 +7759,11 @@ type InvoiceIssuedSummaryWebhookEventInvoice struct {
 	VoidedAt time.Time `json:"voided_at" api:"required,nullable" format:"date-time"`
 	// This is true if the invoice will be automatically issued in the future, and
 	// false otherwise.
-	WillAutoIssue bool                                        `json:"will_auto_issue" api:"required"`
-	JSON          invoiceIssuedSummaryWebhookEventInvoiceJSON `json:"-"`
+	WillAutoIssue bool `json:"will_auto_issue" api:"required"`
+	// The date tax is calculated as of, when it differs from the invoice date. `null`
+	// means the invoice date.
+	TaxDate time.Time                                   `json:"tax_date" api:"nullable" format:"date"`
+	JSON    invoiceIssuedSummaryWebhookEventInvoiceJSON `json:"-"`
 }
 
 // invoiceIssuedSummaryWebhookEventInvoiceJSON contains the JSON metadata for the
@@ -7804,6 +7807,7 @@ type invoiceIssuedSummaryWebhookEventInvoiceJSON struct {
 	Total                       apijson.Field
 	VoidedAt                    apijson.Field
 	WillAutoIssue               apijson.Field
+	TaxDate                     apijson.Field
 	raw                         string
 	ExtraFields                 map[string]apijson.Field
 }
