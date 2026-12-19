@@ -629,6 +629,13 @@ type Customer struct {
 	// The serialization is intentionally minimal for now; provider-pulled details
 	// (e.g. card display metadata) will be added over time.
 	DefaultPaymentMethod CustomerDefaultPaymentMethod `json:"default_payment_method" api:"nullable"`
+	// Settings Orb passes to a third-party invoicing provider (currently Stripe
+	// Invoicing) when it creates this customer's invoices there. Only used when the
+	// customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+	// issued through Orb Invoicing. Applies to invoices synced after it's set. To
+	// limit the payment methods Orb uses when it collects payment itself, use
+	// `payment_configuration`.
+	InvoicingProviderConfiguration CustomerInvoicingProviderConfiguration `json:"invoicing_provider_configuration" api:"nullable"`
 	// Payment configuration for the customer, applicable when using Orb Invoicing with
 	// a supported payment provider such as Stripe.
 	PaymentConfiguration   CustomerPaymentConfiguration   `json:"payment_configuration" api:"nullable"`
@@ -638,36 +645,37 @@ type Customer struct {
 
 // customerJSON contains the JSON metadata for the struct [Customer]
 type customerJSON struct {
-	ID                          apijson.Field
-	AdditionalEmails            apijson.Field
-	AutoCollection              apijson.Field
-	AutoIssuance                apijson.Field
-	Balance                     apijson.Field
-	BillingAddress              apijson.Field
-	CreatedAt                   apijson.Field
-	Currency                    apijson.Field
-	Email                       apijson.Field
-	EmailDelivery               apijson.Field
-	ExemptFromAutomatedTax      apijson.Field
-	ExternalCustomerID          apijson.Field
-	Hierarchy                   apijson.Field
-	Metadata                    apijson.Field
-	Name                        apijson.Field
-	PaymentProvider             apijson.Field
-	PaymentProviderID           apijson.Field
-	PortalURL                   apijson.Field
-	ShippingAddress             apijson.Field
-	TaxID                       apijson.Field
-	TaxIDs                      apijson.Field
-	Timezone                    apijson.Field
-	AccountingSyncConfiguration apijson.Field
-	AutomaticTaxEnabled         apijson.Field
-	BillingEntityID             apijson.Field
-	DefaultPaymentMethod        apijson.Field
-	PaymentConfiguration        apijson.Field
-	ReportingConfiguration      apijson.Field
-	raw                         string
-	ExtraFields                 map[string]apijson.Field
+	ID                             apijson.Field
+	AdditionalEmails               apijson.Field
+	AutoCollection                 apijson.Field
+	AutoIssuance                   apijson.Field
+	Balance                        apijson.Field
+	BillingAddress                 apijson.Field
+	CreatedAt                      apijson.Field
+	Currency                       apijson.Field
+	Email                          apijson.Field
+	EmailDelivery                  apijson.Field
+	ExemptFromAutomatedTax         apijson.Field
+	ExternalCustomerID             apijson.Field
+	Hierarchy                      apijson.Field
+	Metadata                       apijson.Field
+	Name                           apijson.Field
+	PaymentProvider                apijson.Field
+	PaymentProviderID              apijson.Field
+	PortalURL                      apijson.Field
+	ShippingAddress                apijson.Field
+	TaxID                          apijson.Field
+	TaxIDs                         apijson.Field
+	Timezone                       apijson.Field
+	AccountingSyncConfiguration    apijson.Field
+	AutomaticTaxEnabled            apijson.Field
+	BillingEntityID                apijson.Field
+	DefaultPaymentMethod           apijson.Field
+	InvoicingProviderConfiguration apijson.Field
+	PaymentConfiguration           apijson.Field
+	ReportingConfiguration         apijson.Field
+	raw                            string
+	ExtraFields                    map[string]apijson.Field
 }
 
 func (r *Customer) UnmarshalJSON(data []byte) (err error) {
@@ -850,6 +858,119 @@ func (r CustomerDefaultPaymentMethodPaymentMethodType) IsKnown() bool {
 		return true
 	}
 	return false
+}
+
+// Settings Orb passes to a third-party invoicing provider (currently Stripe
+// Invoicing) when it creates this customer's invoices there. Only used when the
+// customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+// issued through Orb Invoicing. Applies to invoices synced after it's set. To
+// limit the payment methods Orb uses when it collects payment itself, use
+// `payment_configuration`.
+type CustomerInvoicingProviderConfiguration struct {
+	// Settings for each third-party invoicing provider. Each provider can appear at
+	// most once.
+	InvoicingProviders []CustomerInvoicingProviderConfigurationInvoicingProvider `json:"invoicing_providers"`
+	JSON               customerInvoicingProviderConfigurationJSON                `json:"-"`
+}
+
+// customerInvoicingProviderConfigurationJSON contains the JSON metadata for the
+// struct [CustomerInvoicingProviderConfiguration]
+type customerInvoicingProviderConfigurationJSON struct {
+	InvoicingProviders apijson.Field
+	raw                string
+	ExtraFields        map[string]apijson.Field
+}
+
+func (r *CustomerInvoicingProviderConfiguration) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r customerInvoicingProviderConfigurationJSON) RawJSON() string {
+	return r.raw
+}
+
+// Settings for one third-party invoicing provider. A setting left null isn't sent,
+// so the provider's own default applies.
+type CustomerInvoicingProviderConfigurationInvoicingProvider struct {
+	// The third-party invoicing provider these settings are for. `stripe` is Stripe
+	// Invoicing.
+	ProviderType CustomerInvoicingProviderConfigurationInvoicingProvidersProviderType `json:"provider_type" api:"required"`
+	// Up to 4 name-value pairs shown on the Stripe invoice. When unset, Stripe adds
+	// the Stripe customer's default custom fields; an empty list sends none.
+	CustomFields []CustomerInvoicingProviderConfigurationInvoicingProvidersCustomField `json:"custom_fields" api:"nullable"`
+	// Footer text shown on the Stripe invoice.
+	Footer string `json:"footer" api:"nullable"`
+	// Stripe payment method types offered on the invoice, sent as
+	// `payment_settings.payment_method_types`. Not sent when Stripe charges the
+	// invoice automatically.
+	PaymentMethodTypes []string `json:"payment_method_types" api:"nullable"`
+	// ID of the Stripe invoice rendering template to use, sent as
+	// `rendering.template`.
+	RenderingTemplate string                                                      `json:"rendering_template" api:"nullable"`
+	JSON              customerInvoicingProviderConfigurationInvoicingProviderJSON `json:"-"`
+}
+
+// customerInvoicingProviderConfigurationInvoicingProviderJSON contains the JSON
+// metadata for the struct
+// [CustomerInvoicingProviderConfigurationInvoicingProvider]
+type customerInvoicingProviderConfigurationInvoicingProviderJSON struct {
+	ProviderType       apijson.Field
+	CustomFields       apijson.Field
+	Footer             apijson.Field
+	PaymentMethodTypes apijson.Field
+	RenderingTemplate  apijson.Field
+	raw                string
+	ExtraFields        map[string]apijson.Field
+}
+
+func (r *CustomerInvoicingProviderConfigurationInvoicingProvider) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r customerInvoicingProviderConfigurationInvoicingProviderJSON) RawJSON() string {
+	return r.raw
+}
+
+// The third-party invoicing provider these settings are for. `stripe` is Stripe
+// Invoicing.
+type CustomerInvoicingProviderConfigurationInvoicingProvidersProviderType string
+
+const (
+	CustomerInvoicingProviderConfigurationInvoicingProvidersProviderTypeStripe CustomerInvoicingProviderConfigurationInvoicingProvidersProviderType = "stripe"
+)
+
+func (r CustomerInvoicingProviderConfigurationInvoicingProvidersProviderType) IsKnown() bool {
+	switch r {
+	case CustomerInvoicingProviderConfigurationInvoicingProvidersProviderTypeStripe:
+		return true
+	}
+	return false
+}
+
+type CustomerInvoicingProviderConfigurationInvoicingProvidersCustomField struct {
+	// The custom field's label, up to 40 characters.
+	Name string `json:"name" api:"required"`
+	// The custom field's value, up to 140 characters.
+	Value string                                                                  `json:"value" api:"required"`
+	JSON  customerInvoicingProviderConfigurationInvoicingProvidersCustomFieldJSON `json:"-"`
+}
+
+// customerInvoicingProviderConfigurationInvoicingProvidersCustomFieldJSON contains
+// the JSON metadata for the struct
+// [CustomerInvoicingProviderConfigurationInvoicingProvidersCustomField]
+type customerInvoicingProviderConfigurationInvoicingProvidersCustomFieldJSON struct {
+	Name        apijson.Field
+	Value       apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *CustomerInvoicingProviderConfigurationInvoicingProvidersCustomField) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r customerInvoicingProviderConfigurationInvoicingProvidersCustomFieldJSON) RawJSON() string {
+	return r.raw
 }
 
 // Payment configuration for the customer, applicable when using Orb Invoicing with
@@ -1169,6 +1290,13 @@ type CustomerNewParams struct {
 	ExternalCustomerID param.Field[string] `json:"external_customer_id"`
 	// The hierarchical relationships for this customer.
 	Hierarchy param.Field[CustomerHierarchyConfigParam] `json:"hierarchy"`
+	// Settings Orb passes to a third-party invoicing provider (currently Stripe
+	// Invoicing) when it creates this customer's invoices there. Only used when the
+	// customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+	// issued through Orb Invoicing. Applies to invoices synced after it's set. To
+	// limit the payment methods Orb uses when it collects payment itself, use
+	// `payment_configuration`.
+	InvoicingProviderConfiguration param.Field[CustomerNewParamsInvoicingProviderConfiguration] `json:"invoicing_provider_configuration"`
 	// User-specified key/value pairs for the resource. Individual keys can be removed
 	// by setting the value to `null`, and the entire metadata mapping can be cleared
 	// by setting `metadata` to `null`.
@@ -1348,6 +1476,73 @@ type CustomerNewParams struct {
 }
 
 func (r CustomerNewParams) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+// Settings Orb passes to a third-party invoicing provider (currently Stripe
+// Invoicing) when it creates this customer's invoices there. Only used when the
+// customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+// issued through Orb Invoicing. Applies to invoices synced after it's set. To
+// limit the payment methods Orb uses when it collects payment itself, use
+// `payment_configuration`.
+type CustomerNewParamsInvoicingProviderConfiguration struct {
+	// Settings for each third-party invoicing provider. Each provider can appear at
+	// most once.
+	InvoicingProviders param.Field[[]CustomerNewParamsInvoicingProviderConfigurationInvoicingProvider] `json:"invoicing_providers"`
+}
+
+func (r CustomerNewParamsInvoicingProviderConfiguration) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+// Settings for one third-party invoicing provider. A setting left null isn't sent,
+// so the provider's own default applies.
+type CustomerNewParamsInvoicingProviderConfigurationInvoicingProvider struct {
+	// The third-party invoicing provider these settings are for. `stripe` is Stripe
+	// Invoicing.
+	ProviderType param.Field[CustomerNewParamsInvoicingProviderConfigurationInvoicingProvidersProviderType] `json:"provider_type" api:"required"`
+	// Up to 4 name-value pairs shown on the Stripe invoice. When unset, Stripe adds
+	// the Stripe customer's default custom fields; an empty list sends none.
+	CustomFields param.Field[[]CustomerNewParamsInvoicingProviderConfigurationInvoicingProvidersCustomField] `json:"custom_fields"`
+	// Footer text shown on the Stripe invoice.
+	Footer param.Field[string] `json:"footer"`
+	// Stripe payment method types offered on the invoice, sent as
+	// `payment_settings.payment_method_types`. Not sent when Stripe charges the
+	// invoice automatically.
+	PaymentMethodTypes param.Field[[]string] `json:"payment_method_types"`
+	// ID of the Stripe invoice rendering template to use, sent as
+	// `rendering.template`.
+	RenderingTemplate param.Field[string] `json:"rendering_template"`
+}
+
+func (r CustomerNewParamsInvoicingProviderConfigurationInvoicingProvider) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+// The third-party invoicing provider these settings are for. `stripe` is Stripe
+// Invoicing.
+type CustomerNewParamsInvoicingProviderConfigurationInvoicingProvidersProviderType string
+
+const (
+	CustomerNewParamsInvoicingProviderConfigurationInvoicingProvidersProviderTypeStripe CustomerNewParamsInvoicingProviderConfigurationInvoicingProvidersProviderType = "stripe"
+)
+
+func (r CustomerNewParamsInvoicingProviderConfigurationInvoicingProvidersProviderType) IsKnown() bool {
+	switch r {
+	case CustomerNewParamsInvoicingProviderConfigurationInvoicingProvidersProviderTypeStripe:
+		return true
+	}
+	return false
+}
+
+type CustomerNewParamsInvoicingProviderConfigurationInvoicingProvidersCustomField struct {
+	// The custom field's label, up to 40 characters.
+	Name param.Field[string] `json:"name" api:"required"`
+	// The custom field's value, up to 140 characters.
+	Value param.Field[string] `json:"value" api:"required"`
+}
+
+func (r CustomerNewParamsInvoicingProviderConfigurationInvoicingProvidersCustomField) MarshalJSON() (data []byte, err error) {
 	return apijson.MarshalRoot(r)
 }
 
@@ -1587,6 +1782,14 @@ type CustomerUpdateParams struct {
 	ExternalCustomerID param.Field[string] `json:"external_customer_id"`
 	// The hierarchical relationships for this customer.
 	Hierarchy param.Field[CustomerHierarchyConfigParam] `json:"hierarchy"`
+	// Settings Orb passes to a third-party invoicing provider (currently Stripe
+	// Invoicing) when it creates this customer's invoices there. Only used when the
+	// customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+	// issued through Orb Invoicing. Applies to invoices synced after it's set. To
+	// limit the payment methods Orb uses when it collects payment itself, use
+	// `payment_configuration`. Replaces the customer's current invoicing provider
+	// configuration; pass `null` to clear it.
+	InvoicingProviderConfiguration param.Field[CustomerUpdateParamsInvoicingProviderConfiguration] `json:"invoicing_provider_configuration"`
 	// User-specified key/value pairs for the resource. Individual keys can be removed
 	// by setting the value to `null`, and the entire metadata mapping can be cleared
 	// by setting `metadata` to `null`.
@@ -1768,6 +1971,74 @@ type CustomerUpdateParams struct {
 }
 
 func (r CustomerUpdateParams) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+// Settings Orb passes to a third-party invoicing provider (currently Stripe
+// Invoicing) when it creates this customer's invoices there. Only used when the
+// customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+// issued through Orb Invoicing. Applies to invoices synced after it's set. To
+// limit the payment methods Orb uses when it collects payment itself, use
+// `payment_configuration`. Replaces the customer's current invoicing provider
+// configuration; pass `null` to clear it.
+type CustomerUpdateParamsInvoicingProviderConfiguration struct {
+	// Settings for each third-party invoicing provider. Each provider can appear at
+	// most once.
+	InvoicingProviders param.Field[[]CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvider] `json:"invoicing_providers"`
+}
+
+func (r CustomerUpdateParamsInvoicingProviderConfiguration) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+// Settings for one third-party invoicing provider. A setting left null isn't sent,
+// so the provider's own default applies.
+type CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvider struct {
+	// The third-party invoicing provider these settings are for. `stripe` is Stripe
+	// Invoicing.
+	ProviderType param.Field[CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvidersProviderType] `json:"provider_type" api:"required"`
+	// Up to 4 name-value pairs shown on the Stripe invoice. When unset, Stripe adds
+	// the Stripe customer's default custom fields; an empty list sends none.
+	CustomFields param.Field[[]CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvidersCustomField] `json:"custom_fields"`
+	// Footer text shown on the Stripe invoice.
+	Footer param.Field[string] `json:"footer"`
+	// Stripe payment method types offered on the invoice, sent as
+	// `payment_settings.payment_method_types`. Not sent when Stripe charges the
+	// invoice automatically.
+	PaymentMethodTypes param.Field[[]string] `json:"payment_method_types"`
+	// ID of the Stripe invoice rendering template to use, sent as
+	// `rendering.template`.
+	RenderingTemplate param.Field[string] `json:"rendering_template"`
+}
+
+func (r CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvider) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+// The third-party invoicing provider these settings are for. `stripe` is Stripe
+// Invoicing.
+type CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvidersProviderType string
+
+const (
+	CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvidersProviderTypeStripe CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvidersProviderType = "stripe"
+)
+
+func (r CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvidersProviderType) IsKnown() bool {
+	switch r {
+	case CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvidersProviderTypeStripe:
+		return true
+	}
+	return false
+}
+
+type CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvidersCustomField struct {
+	// The custom field's label, up to 40 characters.
+	Name param.Field[string] `json:"name" api:"required"`
+	// The custom field's value, up to 140 characters.
+	Value param.Field[string] `json:"value" api:"required"`
+}
+
+func (r CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvidersCustomField) MarshalJSON() (data []byte, err error) {
 	return apijson.MarshalRoot(r)
 }
 
@@ -2061,6 +2332,14 @@ type CustomerUpdateByExternalIDParams struct {
 	ExternalCustomerID param.Field[string] `json:"external_customer_id"`
 	// The hierarchical relationships for this customer.
 	Hierarchy param.Field[CustomerHierarchyConfigParam] `json:"hierarchy"`
+	// Settings Orb passes to a third-party invoicing provider (currently Stripe
+	// Invoicing) when it creates this customer's invoices there. Only used when the
+	// customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+	// issued through Orb Invoicing. Applies to invoices synced after it's set. To
+	// limit the payment methods Orb uses when it collects payment itself, use
+	// `payment_configuration`. Replaces the customer's current invoicing provider
+	// configuration; pass `null` to clear it.
+	InvoicingProviderConfiguration param.Field[CustomerUpdateByExternalIDParamsInvoicingProviderConfiguration] `json:"invoicing_provider_configuration"`
 	// User-specified key/value pairs for the resource. Individual keys can be removed
 	// by setting the value to `null`, and the entire metadata mapping can be cleared
 	// by setting `metadata` to `null`.
@@ -2242,6 +2521,74 @@ type CustomerUpdateByExternalIDParams struct {
 }
 
 func (r CustomerUpdateByExternalIDParams) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+// Settings Orb passes to a third-party invoicing provider (currently Stripe
+// Invoicing) when it creates this customer's invoices there. Only used when the
+// customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+// issued through Orb Invoicing. Applies to invoices synced after it's set. To
+// limit the payment methods Orb uses when it collects payment itself, use
+// `payment_configuration`. Replaces the customer's current invoicing provider
+// configuration; pass `null` to clear it.
+type CustomerUpdateByExternalIDParamsInvoicingProviderConfiguration struct {
+	// Settings for each third-party invoicing provider. Each provider can appear at
+	// most once.
+	InvoicingProviders param.Field[[]CustomerUpdateByExternalIDParamsInvoicingProviderConfigurationInvoicingProvider] `json:"invoicing_providers"`
+}
+
+func (r CustomerUpdateByExternalIDParamsInvoicingProviderConfiguration) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+// Settings for one third-party invoicing provider. A setting left null isn't sent,
+// so the provider's own default applies.
+type CustomerUpdateByExternalIDParamsInvoicingProviderConfigurationInvoicingProvider struct {
+	// The third-party invoicing provider these settings are for. `stripe` is Stripe
+	// Invoicing.
+	ProviderType param.Field[CustomerUpdateByExternalIDParamsInvoicingProviderConfigurationInvoicingProvidersProviderType] `json:"provider_type" api:"required"`
+	// Up to 4 name-value pairs shown on the Stripe invoice. When unset, Stripe adds
+	// the Stripe customer's default custom fields; an empty list sends none.
+	CustomFields param.Field[[]CustomerUpdateByExternalIDParamsInvoicingProviderConfigurationInvoicingProvidersCustomField] `json:"custom_fields"`
+	// Footer text shown on the Stripe invoice.
+	Footer param.Field[string] `json:"footer"`
+	// Stripe payment method types offered on the invoice, sent as
+	// `payment_settings.payment_method_types`. Not sent when Stripe charges the
+	// invoice automatically.
+	PaymentMethodTypes param.Field[[]string] `json:"payment_method_types"`
+	// ID of the Stripe invoice rendering template to use, sent as
+	// `rendering.template`.
+	RenderingTemplate param.Field[string] `json:"rendering_template"`
+}
+
+func (r CustomerUpdateByExternalIDParamsInvoicingProviderConfigurationInvoicingProvider) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+// The third-party invoicing provider these settings are for. `stripe` is Stripe
+// Invoicing.
+type CustomerUpdateByExternalIDParamsInvoicingProviderConfigurationInvoicingProvidersProviderType string
+
+const (
+	CustomerUpdateByExternalIDParamsInvoicingProviderConfigurationInvoicingProvidersProviderTypeStripe CustomerUpdateByExternalIDParamsInvoicingProviderConfigurationInvoicingProvidersProviderType = "stripe"
+)
+
+func (r CustomerUpdateByExternalIDParamsInvoicingProviderConfigurationInvoicingProvidersProviderType) IsKnown() bool {
+	switch r {
+	case CustomerUpdateByExternalIDParamsInvoicingProviderConfigurationInvoicingProvidersProviderTypeStripe:
+		return true
+	}
+	return false
+}
+
+type CustomerUpdateByExternalIDParamsInvoicingProviderConfigurationInvoicingProvidersCustomField struct {
+	// The custom field's label, up to 40 characters.
+	Name param.Field[string] `json:"name" api:"required"`
+	// The custom field's value, up to 140 characters.
+	Value param.Field[string] `json:"value" api:"required"`
+}
+
+func (r CustomerUpdateByExternalIDParamsInvoicingProviderConfigurationInvoicingProvidersCustomField) MarshalJSON() (data []byte, err error) {
 	return apijson.MarshalRoot(r)
 }
 

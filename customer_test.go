@@ -56,6 +56,18 @@ func TestCustomerNewWithOptionalParams(t *testing.T) {
 			ChildCustomerIDs: orb.F([]string{"string"}),
 			ParentCustomerID: orb.F("parent_customer_id"),
 		}),
+		InvoicingProviderConfiguration: orb.F(orb.CustomerNewParamsInvoicingProviderConfiguration{
+			InvoicingProviders: orb.F([]orb.CustomerNewParamsInvoicingProviderConfigurationInvoicingProvider{{
+				ProviderType: orb.F(orb.CustomerNewParamsInvoicingProviderConfigurationInvoicingProvidersProviderTypeStripe),
+				CustomFields: orb.F([]orb.CustomerNewParamsInvoicingProviderConfigurationInvoicingProvidersCustomField{{
+					Name:  orb.F("x"),
+					Value: orb.F("x"),
+				}}),
+				Footer:             orb.F("x"),
+				PaymentMethodTypes: orb.F([]string{"string"}),
+				RenderingTemplate:  orb.F("x"),
+			}}),
+		}),
 		Metadata: orb.F(map[string]string{
 			"foo": "string",
 		}),
@@ -149,6 +161,18 @@ func TestCustomerUpdateWithOptionalParams(t *testing.T) {
 			Hierarchy: orb.F(orb.CustomerHierarchyConfigParam{
 				ChildCustomerIDs: orb.F([]string{"string"}),
 				ParentCustomerID: orb.F("parent_customer_id"),
+			}),
+			InvoicingProviderConfiguration: orb.F(orb.CustomerUpdateParamsInvoicingProviderConfiguration{
+				InvoicingProviders: orb.F([]orb.CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvider{{
+					ProviderType: orb.F(orb.CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvidersProviderTypeStripe),
+					CustomFields: orb.F([]orb.CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvidersCustomField{{
+						Name:  orb.F("x"),
+						Value: orb.F("x"),
+					}}),
+					Footer:             orb.F("x"),
+					PaymentMethodTypes: orb.F([]string{"string"}),
+					RenderingTemplate:  orb.F("x"),
+				}}),
 			}),
 			Metadata: orb.F(map[string]string{
 				"foo": "string",
@@ -485,6 +509,18 @@ func TestCustomerUpdateByExternalIDWithOptionalParams(t *testing.T) {
 			Hierarchy: orb.F(orb.CustomerHierarchyConfigParam{
 				ChildCustomerIDs: orb.F([]string{"string"}),
 				ParentCustomerID: orb.F("parent_customer_id"),
+			}),
+			InvoicingProviderConfiguration: orb.F(orb.CustomerUpdateByExternalIDParamsInvoicingProviderConfiguration{
+				InvoicingProviders: orb.F([]orb.CustomerUpdateByExternalIDParamsInvoicingProviderConfigurationInvoicingProvider{{
+					ProviderType: orb.F(orb.CustomerUpdateByExternalIDParamsInvoicingProviderConfigurationInvoicingProvidersProviderTypeStripe),
+					CustomFields: orb.F([]orb.CustomerUpdateByExternalIDParamsInvoicingProviderConfigurationInvoicingProvidersCustomField{{
+						Name:  orb.F("x"),
+						Value: orb.F("x"),
+					}}),
+					Footer:             orb.F("x"),
+					PaymentMethodTypes: orb.F([]string{"string"}),
+					RenderingTemplate:  orb.F("x"),
+				}}),
 			}),
 			Metadata: orb.F(map[string]string{
 				"foo": "string",
