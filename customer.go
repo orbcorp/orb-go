@@ -1627,6 +1627,7 @@ func (r CustomerNewParamsTaxConfiguration) implementsCustomerNewParamsTaxConfigu
 // [CustomerNewParamsTaxConfigurationNewNumeralConfiguration],
 // [CustomerNewParamsTaxConfigurationNewAnrokConfiguration],
 // [CustomerNewParamsTaxConfigurationNewStripeTaxConfiguration],
+// [CustomerNewParamsTaxConfigurationNewTaxwireConfiguration],
 // [CustomerNewParamsTaxConfiguration].
 type CustomerNewParamsTaxConfigurationUnion interface {
 	implementsCustomerNewParamsTaxConfigurationUnion()
@@ -1719,6 +1720,35 @@ func (r CustomerNewParamsTaxConfigurationNewStripeTaxConfigurationTaxProvider) I
 	return false
 }
 
+type CustomerNewParamsTaxConfigurationNewTaxwireConfiguration struct {
+	TaxExempt   param.Field[bool]                                                                `json:"tax_exempt" api:"required"`
+	TaxProvider param.Field[CustomerNewParamsTaxConfigurationNewTaxwireConfigurationTaxProvider] `json:"tax_provider" api:"required"`
+	// Whether to automatically calculate tax for this customer. When null, inherits
+	// from account-level setting. When true or false, overrides the account setting.
+	AutomaticTaxEnabled param.Field[bool] `json:"automatic_tax_enabled"`
+}
+
+func (r CustomerNewParamsTaxConfigurationNewTaxwireConfiguration) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+func (r CustomerNewParamsTaxConfigurationNewTaxwireConfiguration) implementsCustomerNewParamsTaxConfigurationUnion() {
+}
+
+type CustomerNewParamsTaxConfigurationNewTaxwireConfigurationTaxProvider string
+
+const (
+	CustomerNewParamsTaxConfigurationNewTaxwireConfigurationTaxProviderTaxwire CustomerNewParamsTaxConfigurationNewTaxwireConfigurationTaxProvider = "taxwire"
+)
+
+func (r CustomerNewParamsTaxConfigurationNewTaxwireConfigurationTaxProvider) IsKnown() bool {
+	switch r {
+	case CustomerNewParamsTaxConfigurationNewTaxwireConfigurationTaxProviderTaxwire:
+		return true
+	}
+	return false
+}
+
 type CustomerNewParamsTaxConfigurationTaxProvider string
 
 const (
@@ -1728,11 +1758,12 @@ const (
 	CustomerNewParamsTaxConfigurationTaxProviderNumeral CustomerNewParamsTaxConfigurationTaxProvider = "numeral"
 	CustomerNewParamsTaxConfigurationTaxProviderAnrok   CustomerNewParamsTaxConfigurationTaxProvider = "anrok"
 	CustomerNewParamsTaxConfigurationTaxProviderStripe  CustomerNewParamsTaxConfigurationTaxProvider = "stripe"
+	CustomerNewParamsTaxConfigurationTaxProviderTaxwire CustomerNewParamsTaxConfigurationTaxProvider = "taxwire"
 )
 
 func (r CustomerNewParamsTaxConfigurationTaxProvider) IsKnown() bool {
 	switch r {
-	case CustomerNewParamsTaxConfigurationTaxProviderAvalara, CustomerNewParamsTaxConfigurationTaxProviderTaxjar, CustomerNewParamsTaxConfigurationTaxProviderSphere, CustomerNewParamsTaxConfigurationTaxProviderNumeral, CustomerNewParamsTaxConfigurationTaxProviderAnrok, CustomerNewParamsTaxConfigurationTaxProviderStripe:
+	case CustomerNewParamsTaxConfigurationTaxProviderAvalara, CustomerNewParamsTaxConfigurationTaxProviderTaxjar, CustomerNewParamsTaxConfigurationTaxProviderSphere, CustomerNewParamsTaxConfigurationTaxProviderNumeral, CustomerNewParamsTaxConfigurationTaxProviderAnrok, CustomerNewParamsTaxConfigurationTaxProviderStripe, CustomerNewParamsTaxConfigurationTaxProviderTaxwire:
 		return true
 	}
 	return false
@@ -2127,6 +2158,7 @@ func (r CustomerUpdateParamsTaxConfiguration) implementsCustomerUpdateParamsTaxC
 // [CustomerUpdateParamsTaxConfigurationNewNumeralConfiguration],
 // [CustomerUpdateParamsTaxConfigurationNewAnrokConfiguration],
 // [CustomerUpdateParamsTaxConfigurationNewStripeTaxConfiguration],
+// [CustomerUpdateParamsTaxConfigurationNewTaxwireConfiguration],
 // [CustomerUpdateParamsTaxConfiguration].
 type CustomerUpdateParamsTaxConfigurationUnion interface {
 	implementsCustomerUpdateParamsTaxConfigurationUnion()
@@ -2219,6 +2251,35 @@ func (r CustomerUpdateParamsTaxConfigurationNewStripeTaxConfigurationTaxProvider
 	return false
 }
 
+type CustomerUpdateParamsTaxConfigurationNewTaxwireConfiguration struct {
+	TaxExempt   param.Field[bool]                                                                   `json:"tax_exempt" api:"required"`
+	TaxProvider param.Field[CustomerUpdateParamsTaxConfigurationNewTaxwireConfigurationTaxProvider] `json:"tax_provider" api:"required"`
+	// Whether to automatically calculate tax for this customer. When null, inherits
+	// from account-level setting. When true or false, overrides the account setting.
+	AutomaticTaxEnabled param.Field[bool] `json:"automatic_tax_enabled"`
+}
+
+func (r CustomerUpdateParamsTaxConfigurationNewTaxwireConfiguration) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+func (r CustomerUpdateParamsTaxConfigurationNewTaxwireConfiguration) implementsCustomerUpdateParamsTaxConfigurationUnion() {
+}
+
+type CustomerUpdateParamsTaxConfigurationNewTaxwireConfigurationTaxProvider string
+
+const (
+	CustomerUpdateParamsTaxConfigurationNewTaxwireConfigurationTaxProviderTaxwire CustomerUpdateParamsTaxConfigurationNewTaxwireConfigurationTaxProvider = "taxwire"
+)
+
+func (r CustomerUpdateParamsTaxConfigurationNewTaxwireConfigurationTaxProvider) IsKnown() bool {
+	switch r {
+	case CustomerUpdateParamsTaxConfigurationNewTaxwireConfigurationTaxProviderTaxwire:
+		return true
+	}
+	return false
+}
+
 type CustomerUpdateParamsTaxConfigurationTaxProvider string
 
 const (
@@ -2228,11 +2289,12 @@ const (
 	CustomerUpdateParamsTaxConfigurationTaxProviderNumeral CustomerUpdateParamsTaxConfigurationTaxProvider = "numeral"
 	CustomerUpdateParamsTaxConfigurationTaxProviderAnrok   CustomerUpdateParamsTaxConfigurationTaxProvider = "anrok"
 	CustomerUpdateParamsTaxConfigurationTaxProviderStripe  CustomerUpdateParamsTaxConfigurationTaxProvider = "stripe"
+	CustomerUpdateParamsTaxConfigurationTaxProviderTaxwire CustomerUpdateParamsTaxConfigurationTaxProvider = "taxwire"
 )
 
 func (r CustomerUpdateParamsTaxConfigurationTaxProvider) IsKnown() bool {
 	switch r {
-	case CustomerUpdateParamsTaxConfigurationTaxProviderAvalara, CustomerUpdateParamsTaxConfigurationTaxProviderTaxjar, CustomerUpdateParamsTaxConfigurationTaxProviderSphere, CustomerUpdateParamsTaxConfigurationTaxProviderNumeral, CustomerUpdateParamsTaxConfigurationTaxProviderAnrok, CustomerUpdateParamsTaxConfigurationTaxProviderStripe:
+	case CustomerUpdateParamsTaxConfigurationTaxProviderAvalara, CustomerUpdateParamsTaxConfigurationTaxProviderTaxjar, CustomerUpdateParamsTaxConfigurationTaxProviderSphere, CustomerUpdateParamsTaxConfigurationTaxProviderNumeral, CustomerUpdateParamsTaxConfigurationTaxProviderAnrok, CustomerUpdateParamsTaxConfigurationTaxProviderStripe, CustomerUpdateParamsTaxConfigurationTaxProviderTaxwire:
 		return true
 	}
 	return false
@@ -2678,6 +2740,7 @@ func (r CustomerUpdateByExternalIDParamsTaxConfiguration) implementsCustomerUpda
 // [CustomerUpdateByExternalIDParamsTaxConfigurationNewNumeralConfiguration],
 // [CustomerUpdateByExternalIDParamsTaxConfigurationNewAnrokConfiguration],
 // [CustomerUpdateByExternalIDParamsTaxConfigurationNewStripeTaxConfiguration],
+// [CustomerUpdateByExternalIDParamsTaxConfigurationNewTaxwireConfiguration],
 // [CustomerUpdateByExternalIDParamsTaxConfiguration].
 type CustomerUpdateByExternalIDParamsTaxConfigurationUnion interface {
 	implementsCustomerUpdateByExternalIDParamsTaxConfigurationUnion()
@@ -2770,6 +2833,35 @@ func (r CustomerUpdateByExternalIDParamsTaxConfigurationNewStripeTaxConfiguratio
 	return false
 }
 
+type CustomerUpdateByExternalIDParamsTaxConfigurationNewTaxwireConfiguration struct {
+	TaxExempt   param.Field[bool]                                                                               `json:"tax_exempt" api:"required"`
+	TaxProvider param.Field[CustomerUpdateByExternalIDParamsTaxConfigurationNewTaxwireConfigurationTaxProvider] `json:"tax_provider" api:"required"`
+	// Whether to automatically calculate tax for this customer. When null, inherits
+	// from account-level setting. When true or false, overrides the account setting.
+	AutomaticTaxEnabled param.Field[bool] `json:"automatic_tax_enabled"`
+}
+
+func (r CustomerUpdateByExternalIDParamsTaxConfigurationNewTaxwireConfiguration) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+func (r CustomerUpdateByExternalIDParamsTaxConfigurationNewTaxwireConfiguration) implementsCustomerUpdateByExternalIDParamsTaxConfigurationUnion() {
+}
+
+type CustomerUpdateByExternalIDParamsTaxConfigurationNewTaxwireConfigurationTaxProvider string
+
+const (
+	CustomerUpdateByExternalIDParamsTaxConfigurationNewTaxwireConfigurationTaxProviderTaxwire CustomerUpdateByExternalIDParamsTaxConfigurationNewTaxwireConfigurationTaxProvider = "taxwire"
+)
+
+func (r CustomerUpdateByExternalIDParamsTaxConfigurationNewTaxwireConfigurationTaxProvider) IsKnown() bool {
+	switch r {
+	case CustomerUpdateByExternalIDParamsTaxConfigurationNewTaxwireConfigurationTaxProviderTaxwire:
+		return true
+	}
+	return false
+}
+
 type CustomerUpdateByExternalIDParamsTaxConfigurationTaxProvider string
 
 const (
@@ -2779,11 +2871,12 @@ const (
 	CustomerUpdateByExternalIDParamsTaxConfigurationTaxProviderNumeral CustomerUpdateByExternalIDParamsTaxConfigurationTaxProvider = "numeral"
 	CustomerUpdateByExternalIDParamsTaxConfigurationTaxProviderAnrok   CustomerUpdateByExternalIDParamsTaxConfigurationTaxProvider = "anrok"
 	CustomerUpdateByExternalIDParamsTaxConfigurationTaxProviderStripe  CustomerUpdateByExternalIDParamsTaxConfigurationTaxProvider = "stripe"
+	CustomerUpdateByExternalIDParamsTaxConfigurationTaxProviderTaxwire CustomerUpdateByExternalIDParamsTaxConfigurationTaxProvider = "taxwire"
 )
 
 func (r CustomerUpdateByExternalIDParamsTaxConfigurationTaxProvider) IsKnown() bool {
 	switch r {
-	case CustomerUpdateByExternalIDParamsTaxConfigurationTaxProviderAvalara, CustomerUpdateByExternalIDParamsTaxConfigurationTaxProviderTaxjar, CustomerUpdateByExternalIDParamsTaxConfigurationTaxProviderSphere, CustomerUpdateByExternalIDParamsTaxConfigurationTaxProviderNumeral, CustomerUpdateByExternalIDParamsTaxConfigurationTaxProviderAnrok, CustomerUpdateByExternalIDParamsTaxConfigurationTaxProviderStripe:
+	case CustomerUpdateByExternalIDParamsTaxConfigurationTaxProviderAvalara, CustomerUpdateByExternalIDParamsTaxConfigurationTaxProviderTaxjar, CustomerUpdateByExternalIDParamsTaxConfigurationTaxProviderSphere, CustomerUpdateByExternalIDParamsTaxConfigurationTaxProviderNumeral, CustomerUpdateByExternalIDParamsTaxConfigurationTaxProviderAnrok, CustomerUpdateByExternalIDParamsTaxConfigurationTaxProviderStripe, CustomerUpdateByExternalIDParamsTaxConfigurationTaxProviderTaxwire:
 		return true
 	}
 	return false
