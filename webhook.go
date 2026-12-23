@@ -9275,9 +9275,6 @@ type PaymentMethodCreatedWebhookEvent struct {
 	PayloadStyle PaymentMethodCreatedWebhookEventPayloadStyle `json:"payload_style" api:"required"`
 	// A payment method represents a customer's stored payment instrument held with an
 	// external payment provider (such as Adyen or Stripe).
-	//
-	// The serialization is intentionally minimal for now; provider-pulled details
-	// (e.g. card display metadata) will be added over time.
 	PaymentMethod PaymentMethodCreatedWebhookEventPaymentMethod `json:"payment_method" api:"required"`
 	Properties    interface{}                                   `json:"properties" api:"required"`
 	// The event this payload describes.
@@ -9327,9 +9324,6 @@ func (r PaymentMethodCreatedWebhookEventPayloadStyle) IsKnown() bool {
 
 // A payment method represents a customer's stored payment instrument held with an
 // external payment provider (such as Adyen or Stripe).
-//
-// The serialization is intentionally minimal for now; provider-pulled details
-// (e.g. card display metadata) will be added over time.
 type PaymentMethodCreatedWebhookEventPaymentMethod struct {
 	// The Orb-assigned unique identifier for the payment method.
 	ID string `json:"id" api:"required"`
@@ -9418,9 +9412,6 @@ type PaymentMethodDeletedWebhookEvent struct {
 	PayloadStyle PaymentMethodDeletedWebhookEventPayloadStyle `json:"payload_style" api:"required"`
 	// A payment method represents a customer's stored payment instrument held with an
 	// external payment provider (such as Adyen or Stripe).
-	//
-	// The serialization is intentionally minimal for now; provider-pulled details
-	// (e.g. card display metadata) will be added over time.
 	PaymentMethod PaymentMethodDeletedWebhookEventPaymentMethod `json:"payment_method" api:"required"`
 	Properties    interface{}                                   `json:"properties" api:"required"`
 	// The event this payload describes.
@@ -9470,9 +9461,6 @@ func (r PaymentMethodDeletedWebhookEventPayloadStyle) IsKnown() bool {
 
 // A payment method represents a customer's stored payment instrument held with an
 // external payment provider (such as Adyen or Stripe).
-//
-// The serialization is intentionally minimal for now; provider-pulled details
-// (e.g. card display metadata) will be added over time.
 type PaymentMethodDeletedWebhookEventPaymentMethod struct {
 	// The Orb-assigned unique identifier for the payment method.
 	ID string `json:"id" api:"required"`

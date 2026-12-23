@@ -625,9 +625,6 @@ type Customer struct {
 	BillingEntityID string `json:"billing_entity_id" api:"nullable"`
 	// A payment method represents a customer's stored payment instrument held with an
 	// external payment provider (such as Adyen or Stripe).
-	//
-	// The serialization is intentionally minimal for now; provider-pulled details
-	// (e.g. card display metadata) will be added over time.
 	DefaultPaymentMethod CustomerDefaultPaymentMethod `json:"default_payment_method" api:"nullable"`
 	// Settings Orb passes to a third-party invoicing provider (currently Stripe
 	// Invoicing) when it creates this customer's invoices there. Only used when the
@@ -795,9 +792,6 @@ func (r CustomerAccountingSyncConfigurationAccountingProvidersProviderType) IsKn
 
 // A payment method represents a customer's stored payment instrument held with an
 // external payment provider (such as Adyen or Stripe).
-//
-// The serialization is intentionally minimal for now; provider-pulled details
-// (e.g. card display metadata) will be added over time.
 type CustomerDefaultPaymentMethod struct {
 	// The Orb-assigned unique identifier for the payment method.
 	ID string `json:"id" api:"required"`
