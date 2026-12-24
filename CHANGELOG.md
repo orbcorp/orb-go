@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.154.0](https://github.com/orbcorp/orb-go/compare/v1.153.1...v1.154.0) (2026-12-24)
+
+
+### Features
+
+* **api:** add payment method create, list, and delete endpoints ([70f998e](https://github.com/orbcorp/orb-go/commit/70f998eed90211b3713af7e20a88bf6b3c66f823))
+* **api:** api update ([db2f63d](https://github.com/orbcorp/orb-go/commit/db2f63d8b81cab57fbca35fbaaeb763963465a93))
+* **api:** api update ([334d276](https://github.com/orbcorp/orb-go/commit/334d2764d781fb980c0675600986d96af41fa61c))
+
 ## [1.153.1](https://github.com/orbcorp/orb-go/compare/v1.153.0...v1.153.1) (2026-12-16)
 
 

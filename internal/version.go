@@ -2,4 +2,4 @@
 
 package internal
 
-const PackageVersion = "1.153.1" // x-release-please-version
+const PackageVersion = "1.154.0" // x-release-please-version
