@@ -54,7 +54,7 @@ func (r *CustomerCreditTopUpService) New(ctx context.Context, customerID string,
 		err = errors.New("missing required customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/%s/credits/top_ups", customerID)
+	path := fmt.Sprintf("customers/%s/credits/top_ups", requestconfig.EscapePathParam(customerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -77,7 +77,7 @@ func (r *CustomerCreditTopUpService) List(ctx context.Context, customerID string
 		err = errors.New("missing required customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/%s/credits/top_ups", customerID)
+	path := fmt.Sprintf("customers/%s/credits/top_ups", requestconfig.EscapePathParam(customerID))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, query, &res, opts...)
 	if err != nil {
 		return nil, err
@@ -117,7 +117,7 @@ func (r *CustomerCreditTopUpService) Delete(ctx context.Context, customerID stri
 		err = errors.New("missing required top_up_id parameter")
 		return err
 	}
-	path := fmt.Sprintf("customers/%s/credits/top_ups/%s", customerID, topUpID)
+	path := fmt.Sprintf("customers/%s/credits/top_ups/%s", requestconfig.EscapePathParam(customerID), requestconfig.EscapePathParam(topUpID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, nil, nil, opts...)
 	return err
 }
@@ -135,7 +135,7 @@ func (r *CustomerCreditTopUpService) NewByExternalID(ctx context.Context, extern
 		err = errors.New("missing required external_customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/external_customer_id/%s/credits/top_ups", externalCustomerID)
+	path := fmt.Sprintf("customers/external_customer_id/%s/credits/top_ups", requestconfig.EscapePathParam(externalCustomerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -153,7 +153,7 @@ func (r *CustomerCreditTopUpService) DeleteByExternalID(ctx context.Context, ext
 		err = errors.New("missing required top_up_id parameter")
 		return err
 	}
-	path := fmt.Sprintf("customers/external_customer_id/%s/credits/top_ups/%s", externalCustomerID, topUpID)
+	path := fmt.Sprintf("customers/external_customer_id/%s/credits/top_ups/%s", requestconfig.EscapePathParam(externalCustomerID), requestconfig.EscapePathParam(topUpID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, nil, nil, opts...)
 	return err
 }
@@ -176,7 +176,7 @@ func (r *CustomerCreditTopUpService) ListByExternalID(ctx context.Context, exter
 		err = errors.New("missing required external_customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/external_customer_id/%s/credits/top_ups", externalCustomerID)
+	path := fmt.Sprintf("customers/external_customer_id/%s/credits/top_ups", requestconfig.EscapePathParam(externalCustomerID))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, query, &res, opts...)
 	if err != nil {
 		return nil, err

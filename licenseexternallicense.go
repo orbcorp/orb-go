@@ -55,7 +55,7 @@ func (r *LicenseExternalLicenseService) GetUsage(ctx context.Context, externalLi
 		err = errors.New("missing required external_license_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("licenses/external_licenses/%s/usage", externalLicenseID)
+	path := fmt.Sprintf("licenses/external_licenses/%s/usage", requestconfig.EscapePathParam(externalLicenseID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, query, &res, opts...)
 	return res, err
 }

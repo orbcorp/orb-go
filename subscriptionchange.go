@@ -56,7 +56,7 @@ func (r *SubscriptionChangeService) Get(ctx context.Context, subscriptionChangeI
 		err = errors.New("missing required subscription_change_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("subscription_changes/%s", subscriptionChangeID)
+	path := fmt.Sprintf("subscription_changes/%s", requestconfig.EscapePathParam(subscriptionChangeID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -97,7 +97,7 @@ func (r *SubscriptionChangeService) Apply(ctx context.Context, subscriptionChang
 		err = errors.New("missing required subscription_change_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("subscription_changes/%s/apply", subscriptionChangeID)
+	path := fmt.Sprintf("subscription_changes/%s/apply", requestconfig.EscapePathParam(subscriptionChangeID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -111,7 +111,7 @@ func (r *SubscriptionChangeService) Cancel(ctx context.Context, subscriptionChan
 		err = errors.New("missing required subscription_change_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("subscription_changes/%s/cancel", subscriptionChangeID)
+	path := fmt.Sprintf("subscription_changes/%s/cancel", requestconfig.EscapePathParam(subscriptionChangeID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }

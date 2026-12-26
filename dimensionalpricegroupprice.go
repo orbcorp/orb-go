@@ -47,7 +47,7 @@ func (r *DimensionalPriceGroupPriceService) New(ctx context.Context, dimensional
 		err = errors.New("missing required dimensional_price_group_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("dimensional_price_groups/%s/prices", dimensionalPriceGroupID)
+	path := fmt.Sprintf("dimensional_price_groups/%s/prices", requestconfig.EscapePathParam(dimensionalPriceGroupID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -63,7 +63,7 @@ func (r *DimensionalPriceGroupPriceService) List(ctx context.Context, dimensiona
 		err = errors.New("missing required dimensional_price_group_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("dimensional_price_groups/%s/prices", dimensionalPriceGroupID)
+	path := fmt.Sprintf("dimensional_price_groups/%s/prices", requestconfig.EscapePathParam(dimensionalPriceGroupID))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, query, &res, opts...)
 	if err != nil {
 		return nil, err

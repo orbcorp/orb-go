@@ -52,7 +52,7 @@ func (r *PlanDraftService) Discard(ctx context.Context, planID string, opts ...o
 		err = errors.New("missing required plan_id parameter")
 		return err
 	}
-	path := fmt.Sprintf("plans/%s/draft", planID)
+	path := fmt.Sprintf("plans/%s/draft", requestconfig.EscapePathParam(planID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, nil, nil, opts...)
 	return err
 }
@@ -66,7 +66,7 @@ func (r *PlanDraftService) Fetch(ctx context.Context, planID string, opts ...opt
 		err = errors.New("missing required plan_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("plans/%s/draft", planID)
+	path := fmt.Sprintf("plans/%s/draft", requestconfig.EscapePathParam(planID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -79,7 +79,7 @@ func (r *PlanDraftService) Publish(ctx context.Context, planID string, body Plan
 		err = errors.New("missing required plan_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("plans/%s/draft/publish", planID)
+	path := fmt.Sprintf("plans/%s/draft/publish", requestconfig.EscapePathParam(planID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -93,7 +93,7 @@ func (r *PlanDraftService) Save(ctx context.Context, planID string, body PlanDra
 		err = errors.New("missing required plan_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("plans/%s/draft", planID)
+	path := fmt.Sprintf("plans/%s/draft", requestconfig.EscapePathParam(planID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, body, &res, opts...)
 	return res, err
 }

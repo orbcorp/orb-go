@@ -71,7 +71,7 @@ func (r *AccountBillingEntityService) Update(ctx context.Context, billingEntityI
 		err = errors.New("missing required billing_entity_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("account/billing_entities/%s", billingEntityID)
+	path := fmt.Sprintf("account/billing_entities/%s", requestconfig.EscapePathParam(billingEntityID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, body, &res, opts...)
 	return res, err
 }
@@ -113,7 +113,7 @@ func (r *AccountBillingEntityService) Archive(ctx context.Context, billingEntity
 		err = errors.New("missing required billing_entity_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("account/billing_entities/%s/archive", billingEntityID)
+	path := fmt.Sprintf("account/billing_entities/%s/archive", requestconfig.EscapePathParam(billingEntityID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }
@@ -128,7 +128,7 @@ func (r *AccountBillingEntityService) ArchiveByExternalID(ctx context.Context, e
 		err = errors.New("missing required external_billing_entity_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("account/billing_entities/external_billing_entity_id/%s/archive", externalBillingEntityID)
+	path := fmt.Sprintf("account/billing_entities/external_billing_entity_id/%s/archive", requestconfig.EscapePathParam(externalBillingEntityID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }
@@ -141,7 +141,7 @@ func (r *AccountBillingEntityService) Fetch(ctx context.Context, billingEntityID
 		err = errors.New("missing required billing_entity_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("account/billing_entities/%s", billingEntityID)
+	path := fmt.Sprintf("account/billing_entities/%s", requestconfig.EscapePathParam(billingEntityID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -154,7 +154,7 @@ func (r *AccountBillingEntityService) FetchByExternalID(ctx context.Context, ext
 		err = errors.New("missing required external_billing_entity_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("account/billing_entities/external_billing_entity_id/%s", externalBillingEntityID)
+	path := fmt.Sprintf("account/billing_entities/external_billing_entity_id/%s", requestconfig.EscapePathParam(externalBillingEntityID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -168,7 +168,7 @@ func (r *AccountBillingEntityService) Unarchive(ctx context.Context, billingEnti
 		err = errors.New("missing required billing_entity_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("account/billing_entities/%s/unarchive", billingEntityID)
+	path := fmt.Sprintf("account/billing_entities/%s/unarchive", requestconfig.EscapePathParam(billingEntityID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }
@@ -182,7 +182,7 @@ func (r *AccountBillingEntityService) UnarchiveByExternalID(ctx context.Context,
 		err = errors.New("missing required external_billing_entity_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("account/billing_entities/external_billing_entity_id/%s/unarchive", externalBillingEntityID)
+	path := fmt.Sprintf("account/billing_entities/external_billing_entity_id/%s/unarchive", requestconfig.EscapePathParam(externalBillingEntityID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }
@@ -205,7 +205,7 @@ func (r *AccountBillingEntityService) UpdateByExternalID(ctx context.Context, ex
 		err = errors.New("missing required external_billing_entity_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("account/billing_entities/external_billing_entity_id/%s", externalBillingEntityID)
+	path := fmt.Sprintf("account/billing_entities/external_billing_entity_id/%s", requestconfig.EscapePathParam(externalBillingEntityID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, body, &res, opts...)
 	return res, err
 }

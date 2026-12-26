@@ -12,6 +12,7 @@ import (
 
 	"github.com/orbcorp/orb-go"
 	"github.com/orbcorp/orb-go/internal"
+	"github.com/orbcorp/orb-go/internal/requestconfig"
 	"github.com/orbcorp/orb-go/option"
 )
 
@@ -262,6 +263,20 @@ func TestContextDeadline(t *testing.T) {
 	case <-testDone:
 		if diff := time.Since(deadline); diff < -30*time.Millisecond || 30*time.Millisecond < diff {
 			t.Fatalf("client did not return within 30ms of context deadline, got %s", diff)
+		}
+	}
+}
+
+func TestPathParams(t *testing.T) {
+	for value, expected := range map[string]string{"a@b": "a@b", "a/b?c#d": "a%2Fb%3Fc%23d", "100%": "100%25", "a%2Fb c": "a%2Fb%20c"} {
+		if actual := requestconfig.EscapePathParam(value); actual != expected {
+			t.Errorf("expected %q to be escaped as %q, got %q", value, expected, actual)
+		}
+	}
+	for path, valid := range map[string]bool{"a/..b": true, "a/b?c=/../": true, "a/.": false, "a/../b": false, "a/%2e%2E": false} {
+		_, err := requestconfig.NewRequestConfig(context.Background(), "GET", path, nil, nil)
+		if (err == nil) != valid {
+			t.Errorf("path %q: expected valid=%t, got error %v", path, valid, err)
 		}
 	}
 }

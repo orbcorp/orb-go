@@ -70,7 +70,7 @@ func (r *CustomerCreditService) List(ctx context.Context, customerID string, que
 		err = errors.New("missing required customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/%s/credits", customerID)
+	path := fmt.Sprintf("customers/%s/credits", requestconfig.EscapePathParam(customerID))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, query, &res, opts...)
 	if err != nil {
 		return nil, err
@@ -119,7 +119,7 @@ func (r *CustomerCreditService) FetchBalance(ctx context.Context, customerID str
 		err = errors.New("missing required customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/%s/credits/balance", customerID)
+	path := fmt.Sprintf("customers/%s/credits/balance", requestconfig.EscapePathParam(customerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, query, &res, opts...)
 	return res, err
 }
@@ -144,7 +144,7 @@ func (r *CustomerCreditService) FetchBalanceByExternalID(ctx context.Context, ex
 		err = errors.New("missing required external_customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/external_customer_id/%s/credits/balance", externalCustomerID)
+	path := fmt.Sprintf("customers/external_customer_id/%s/credits/balance", requestconfig.EscapePathParam(externalCustomerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, query, &res, opts...)
 	return res, err
 }
@@ -169,7 +169,7 @@ func (r *CustomerCreditService) ListByExternalID(ctx context.Context, externalCu
 		err = errors.New("missing required external_customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/external_customer_id/%s/credits", externalCustomerID)
+	path := fmt.Sprintf("customers/external_customer_id/%s/credits", requestconfig.EscapePathParam(externalCustomerID))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, query, &res, opts...)
 	if err != nil {
 		return nil, err

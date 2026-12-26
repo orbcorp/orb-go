@@ -131,7 +131,7 @@ func (r *CustomerCreditLedgerService) List(ctx context.Context, customerID strin
 		err = errors.New("missing required customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/%s/credits/ledger", customerID)
+	path := fmt.Sprintf("customers/%s/credits/ledger", requestconfig.EscapePathParam(customerID))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, query, &res, opts...)
 	if err != nil {
 		return nil, err
@@ -393,7 +393,7 @@ func (r *CustomerCreditLedgerService) NewEntry(ctx context.Context, customerID s
 		err = errors.New("missing required customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/%s/credits/ledger_entry", customerID)
+	path := fmt.Sprintf("customers/%s/credits/ledger_entry", requestconfig.EscapePathParam(customerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -564,7 +564,7 @@ func (r *CustomerCreditLedgerService) NewEntryByExternalID(ctx context.Context, 
 		err = errors.New("missing required external_customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/external_customer_id/%s/credits/ledger_entry", externalCustomerID)
+	path := fmt.Sprintf("customers/external_customer_id/%s/credits/ledger_entry", requestconfig.EscapePathParam(externalCustomerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -656,7 +656,7 @@ func (r *CustomerCreditLedgerService) ListByExternalID(ctx context.Context, exte
 		err = errors.New("missing required external_customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/external_customer_id/%s/credits/ledger", externalCustomerID)
+	path := fmt.Sprintf("customers/external_customer_id/%s/credits/ledger", requestconfig.EscapePathParam(externalCustomerID))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, query, &res, opts...)
 	if err != nil {
 		return nil, err

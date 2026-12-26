@@ -83,7 +83,7 @@ func (r *PlanService) Update(ctx context.Context, planID string, body PlanUpdate
 		err = errors.New("missing required plan_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("plans/%s", planID)
+	path := fmt.Sprintf("plans/%s", requestconfig.EscapePathParam(planID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, body, &res, opts...)
 	return res, err
 }
@@ -126,7 +126,7 @@ func (r *PlanService) NewPlanVersion(ctx context.Context, planID string, body Pl
 		err = errors.New("missing required plan_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("plans/%s/versions", planID)
+	path := fmt.Sprintf("plans/%s/versions", requestconfig.EscapePathParam(planID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -154,7 +154,7 @@ func (r *PlanService) Fetch(ctx context.Context, planID string, opts ...option.R
 		err = errors.New("missing required plan_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("plans/%s", planID)
+	path := fmt.Sprintf("plans/%s", requestconfig.EscapePathParam(planID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -171,7 +171,7 @@ func (r *PlanService) FetchPlanVersion(ctx context.Context, planID string, versi
 		err = errors.New("missing required version parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("plans/%s/versions/%s", planID, version)
+	path := fmt.Sprintf("plans/%s/versions/%s", requestconfig.EscapePathParam(planID), requestconfig.EscapePathParam(version))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -183,7 +183,7 @@ func (r *PlanService) SetDefaultPlanVersion(ctx context.Context, planID string, 
 		err = errors.New("missing required plan_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("plans/%s/set_default_version", planID)
+	path := fmt.Sprintf("plans/%s/set_default_version", requestconfig.EscapePathParam(planID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }

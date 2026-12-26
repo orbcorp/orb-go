@@ -190,7 +190,7 @@ func (r *CustomerCostService) List(ctx context.Context, customerID string, query
 		err = errors.New("missing required customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/%s/costs", customerID)
+	path := fmt.Sprintf("customers/%s/costs", requestconfig.EscapePathParam(customerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, query, &res, opts...)
 	return res, err
 }
@@ -328,7 +328,7 @@ func (r *CustomerCostService) ListByExternalID(ctx context.Context, externalCust
 		err = errors.New("missing required external_customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/external_customer_id/%s/costs", externalCustomerID)
+	path := fmt.Sprintf("customers/external_customer_id/%s/costs", requestconfig.EscapePathParam(externalCustomerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, query, &res, opts...)
 	return res, err
 }

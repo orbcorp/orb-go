@@ -57,7 +57,7 @@ func (r *PlanExternalPlanIDService) Update(ctx context.Context, otherExternalPla
 		err = errors.New("missing required other_external_plan_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("plans/external_plan_id/%s", otherExternalPlanID)
+	path := fmt.Sprintf("plans/external_plan_id/%s", requestconfig.EscapePathParam(otherExternalPlanID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, body, &res, opts...)
 	return res, err
 }
@@ -69,7 +69,7 @@ func (r *PlanExternalPlanIDService) NewPlanVersion(ctx context.Context, external
 		err = errors.New("missing required external_plan_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("plans/external_plan_id/%s/versions", externalPlanID)
+	path := fmt.Sprintf("plans/external_plan_id/%s/versions", requestconfig.EscapePathParam(externalPlanID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -96,7 +96,7 @@ func (r *PlanExternalPlanIDService) Fetch(ctx context.Context, externalPlanID st
 		err = errors.New("missing required external_plan_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("plans/external_plan_id/%s", externalPlanID)
+	path := fmt.Sprintf("plans/external_plan_id/%s", requestconfig.EscapePathParam(externalPlanID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -113,7 +113,7 @@ func (r *PlanExternalPlanIDService) FetchPlanVersion(ctx context.Context, extern
 		err = errors.New("missing required version parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("plans/external_plan_id/%s/versions/%s", externalPlanID, version)
+	path := fmt.Sprintf("plans/external_plan_id/%s/versions/%s", requestconfig.EscapePathParam(externalPlanID), requestconfig.EscapePathParam(version))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -125,7 +125,7 @@ func (r *PlanExternalPlanIDService) SetDefaultPlanVersion(ctx context.Context, e
 		err = errors.New("missing required external_plan_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("plans/external_plan_id/%s/set_default_version", externalPlanID)
+	path := fmt.Sprintf("plans/external_plan_id/%s/set_default_version", requestconfig.EscapePathParam(externalPlanID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }

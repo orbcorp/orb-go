@@ -57,7 +57,7 @@ func (r *ItemService) Update(ctx context.Context, itemID string, body ItemUpdate
 		err = errors.New("missing required item_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("items/%s", itemID)
+	path := fmt.Sprintf("items/%s", requestconfig.EscapePathParam(itemID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, body, &res, opts...)
 	return res, err
 }
@@ -96,7 +96,7 @@ func (r *ItemService) Archive(ctx context.Context, itemID string, opts ...option
 		err = errors.New("missing required item_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("items/%s/archive", itemID)
+	path := fmt.Sprintf("items/%s/archive", requestconfig.EscapePathParam(itemID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }
@@ -108,7 +108,7 @@ func (r *ItemService) Fetch(ctx context.Context, itemID string, opts ...option.R
 		err = errors.New("missing required item_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("items/%s", itemID)
+	path := fmt.Sprintf("items/%s", requestconfig.EscapePathParam(itemID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }

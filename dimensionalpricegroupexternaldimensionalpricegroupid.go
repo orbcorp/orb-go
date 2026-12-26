@@ -46,7 +46,7 @@ func (r *DimensionalPriceGroupExternalDimensionalPriceGroupIDService) Get(ctx co
 		err = errors.New("missing required external_dimensional_price_group_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("dimensional_price_groups/external_dimensional_price_group_id/%s", externalDimensionalPriceGroupID)
+	path := fmt.Sprintf("dimensional_price_groups/external_dimensional_price_group_id/%s", requestconfig.EscapePathParam(externalDimensionalPriceGroupID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -60,7 +60,7 @@ func (r *DimensionalPriceGroupExternalDimensionalPriceGroupIDService) Update(ctx
 		err = errors.New("missing required external_dimensional_price_group_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("dimensional_price_groups/external_dimensional_price_group_id/%s", externalDimensionalPriceGroupID)
+	path := fmt.Sprintf("dimensional_price_groups/external_dimensional_price_group_id/%s", requestconfig.EscapePathParam(externalDimensionalPriceGroupID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, body, &res, opts...)
 	return res, err
 }

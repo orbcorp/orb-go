@@ -90,7 +90,7 @@ func (r *PriceService) Update(ctx context.Context, priceID string, body PriceUpd
 		err = errors.New("missing required price_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("prices/%s", priceID)
+	path := fmt.Sprintf("prices/%s", requestconfig.EscapePathParam(priceID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, body, &res, opts...)
 	return res, err
 }
@@ -151,7 +151,7 @@ func (r *PriceService) Evaluate(ctx context.Context, priceID string, body PriceE
 		err = errors.New("missing required price_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("prices/%s/evaluate", priceID)
+	path := fmt.Sprintf("prices/%s/evaluate", requestconfig.EscapePathParam(priceID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -224,7 +224,7 @@ func (r *PriceService) Fetch(ctx context.Context, priceID string, opts ...option
 		err = errors.New("missing required price_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("prices/%s", priceID)
+	path := fmt.Sprintf("prices/%s", requestconfig.EscapePathParam(priceID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }

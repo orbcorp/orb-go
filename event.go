@@ -102,7 +102,7 @@ func (r *EventService) Update(ctx context.Context, eventID string, body EventUpd
 		err = errors.New("missing required event_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("events/%s", eventID)
+	path := fmt.Sprintf("events/%s", requestconfig.EscapePathParam(eventID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, body, &res, opts...)
 	return res, err
 }
@@ -153,7 +153,7 @@ func (r *EventService) Deprecate(ctx context.Context, eventID string, opts ...op
 		err = errors.New("missing required event_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("events/%s/deprecate", eventID)
+	path := fmt.Sprintf("events/%s/deprecate", requestconfig.EscapePathParam(eventID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, nil, &res, opts...)
 	return res, err
 }

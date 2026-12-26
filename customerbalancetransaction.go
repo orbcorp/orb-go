@@ -66,7 +66,7 @@ func (r *CustomerBalanceTransactionService) New(ctx context.Context, customerID 
 		err = errors.New("missing required customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/%s/balance_transactions", customerID)
+	path := fmt.Sprintf("customers/%s/balance_transactions", requestconfig.EscapePathParam(customerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -100,7 +100,7 @@ func (r *CustomerBalanceTransactionService) List(ctx context.Context, customerID
 		err = errors.New("missing required customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/%s/balance_transactions", customerID)
+	path := fmt.Sprintf("customers/%s/balance_transactions", requestconfig.EscapePathParam(customerID))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, query, &res, opts...)
 	if err != nil {
 		return nil, err

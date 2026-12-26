@@ -103,7 +103,7 @@ func (r *CouponService) Archive(ctx context.Context, couponID string, opts ...op
 		err = errors.New("missing required coupon_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("coupons/%s/archive", couponID)
+	path := fmt.Sprintf("coupons/%s/archive", requestconfig.EscapePathParam(couponID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }
@@ -117,7 +117,7 @@ func (r *CouponService) Fetch(ctx context.Context, couponID string, opts ...opti
 		err = errors.New("missing required coupon_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("coupons/%s", couponID)
+	path := fmt.Sprintf("coupons/%s", requestconfig.EscapePathParam(couponID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }

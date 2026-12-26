@@ -63,7 +63,7 @@ func (r *LicenseTypeService) Get(ctx context.Context, licenseTypeID string, opts
 		err = errors.New("missing required license_type_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("license_types/%s", licenseTypeID)
+	path := fmt.Sprintf("license_types/%s", requestconfig.EscapePathParam(licenseTypeID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }

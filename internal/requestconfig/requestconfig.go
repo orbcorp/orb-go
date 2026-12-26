@@ -13,6 +13,7 @@ import (
 	"mime"
 	"net/http"
 	"net/url"
+	"regexp"
 	"runtime"
 	"strconv"
 	"strings"
@@ -89,7 +90,24 @@ type PreRequestOptionFunc func(*RequestConfig) error
 func (s RequestOptionFunc) Apply(r *RequestConfig) error    { return s(r) }
 func (s PreRequestOptionFunc) Apply(r *RequestConfig) error { return s(r) }
 
+var pathParamPart = regexp.MustCompile("%[0-9A-Fa-f]{2}|[^%]+|%")
+var dotSegment = regexp.MustCompile("^([^?#]*/)?([.]|%2[eE]){1,2}([/?#]|$)")
+
+// EscapePathParam escapes a path parameter, keeping any percent-encoding it already has.
+func EscapePathParam(value string) string {
+	return pathParamPart.ReplaceAllStringFunc(value, func(part string) string {
+		if len(part) == 3 && part[0] == '%' {
+			return part
+		}
+		return url.PathEscape(part)
+	})
+}
+
 func NewRequestConfig(ctx context.Context, method string, u string, body interface{}, dst interface{}, opts ...RequestOption) (*RequestConfig, error) {
+	if dotSegment.MatchString(u) {
+		return nil, fmt.Errorf("requestconfig: path %q can't contain '.' or '..' segments", u)
+	}
+
 	var reader io.Reader
 
 	contentType := "application/json"

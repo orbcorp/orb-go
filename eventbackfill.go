@@ -141,7 +141,7 @@ func (r *EventBackfillService) Close(ctx context.Context, backfillID string, opt
 		err = errors.New("missing required backfill_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("events/backfills/%s/close", backfillID)
+	path := fmt.Sprintf("events/backfills/%s/close", requestconfig.EscapePathParam(backfillID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }
@@ -153,7 +153,7 @@ func (r *EventBackfillService) Fetch(ctx context.Context, backfillID string, opt
 		err = errors.New("missing required backfill_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("events/backfills/%s", backfillID)
+	path := fmt.Sprintf("events/backfills/%s", requestconfig.EscapePathParam(backfillID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -171,7 +171,7 @@ func (r *EventBackfillService) Revert(ctx context.Context, backfillID string, op
 		err = errors.New("missing required backfill_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("events/backfills/%s/revert", backfillID)
+	path := fmt.Sprintf("events/backfills/%s/revert", requestconfig.EscapePathParam(backfillID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }

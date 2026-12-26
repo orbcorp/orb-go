@@ -69,7 +69,7 @@ func (r *InvoiceService) Update(ctx context.Context, invoiceID string, body Invo
 		err = errors.New("missing required invoice_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("invoices/%s", invoiceID)
+	path := fmt.Sprintf("invoices/%s", requestconfig.EscapePathParam(invoiceID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, body, &res, opts...)
 	return res, err
 }
@@ -145,7 +145,7 @@ func (r *InvoiceService) DeleteLineItem(ctx context.Context, invoiceID string, l
 		err = errors.New("missing required line_item_id parameter")
 		return err
 	}
-	path := fmt.Sprintf("invoices/%s/invoice_line_items/%s", invoiceID, lineItemID)
+	path := fmt.Sprintf("invoices/%s/invoice_line_items/%s", requestconfig.EscapePathParam(invoiceID), requestconfig.EscapePathParam(lineItemID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, nil, nil, opts...)
 	return err
 }
@@ -158,7 +158,7 @@ func (r *InvoiceService) Fetch(ctx context.Context, invoiceID string, query Invo
 		err = errors.New("missing required invoice_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("invoices/%s", invoiceID)
+	path := fmt.Sprintf("invoices/%s", requestconfig.EscapePathParam(invoiceID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, query, &res, opts...)
 	return res, err
 }
@@ -185,7 +185,7 @@ func (r *InvoiceService) Issue(ctx context.Context, invoiceID string, body Invoi
 		err = errors.New("missing required invoice_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("invoices/%s/issue", invoiceID)
+	path := fmt.Sprintf("invoices/%s/issue", requestconfig.EscapePathParam(invoiceID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -205,7 +205,7 @@ func (r *InvoiceService) IssueSummary(ctx context.Context, invoiceID string, bod
 		err = errors.New("missing required invoice_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("invoices/summary/%s/issue", invoiceID)
+	path := fmt.Sprintf("invoices/summary/%s/issue", requestconfig.EscapePathParam(invoiceID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -271,7 +271,7 @@ func (r *InvoiceService) MarkPaid(ctx context.Context, invoiceID string, body In
 		err = errors.New("missing required invoice_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("invoices/%s/mark_paid", invoiceID)
+	path := fmt.Sprintf("invoices/%s/mark_paid", requestconfig.EscapePathParam(invoiceID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -300,7 +300,7 @@ func (r *InvoiceService) Pay(ctx context.Context, invoiceID string, body Invoice
 		err = errors.New("missing required invoice_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("invoices/%s/pay", invoiceID)
+	path := fmt.Sprintf("invoices/%s/pay", requestconfig.EscapePathParam(invoiceID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -334,7 +334,7 @@ func (r *InvoiceService) RegenerateInvoicePdf(ctx context.Context, invoiceID str
 		err = errors.New("missing required invoice_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("invoices/%s/regenerate_invoice_pdf", invoiceID)
+	path := fmt.Sprintf("invoices/%s/regenerate_invoice_pdf", requestconfig.EscapePathParam(invoiceID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }
@@ -368,7 +368,7 @@ func (r *InvoiceService) RegenerateReceiptPdf(ctx context.Context, invoiceID str
 		err = errors.New("missing required invoice_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("invoices/%s/regenerate_receipt_pdf", invoiceID)
+	path := fmt.Sprintf("invoices/%s/regenerate_receipt_pdf", requestconfig.EscapePathParam(invoiceID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }
@@ -381,7 +381,7 @@ func (r *InvoiceService) ResetHostedInvoiceURL(ctx context.Context, invoiceID st
 		err = errors.New("missing required invoice_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("invoices/%s/reset_hosted_invoice_url", invoiceID)
+	path := fmt.Sprintf("invoices/%s/reset_hosted_invoice_url", requestconfig.EscapePathParam(invoiceID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }
@@ -403,7 +403,7 @@ func (r *InvoiceService) Void(ctx context.Context, invoiceID string, opts ...opt
 		err = errors.New("missing required invoice_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("invoices/%s/void", invoiceID)
+	path := fmt.Sprintf("invoices/%s/void", requestconfig.EscapePathParam(invoiceID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }

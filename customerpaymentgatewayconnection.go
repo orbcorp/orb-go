@@ -66,7 +66,7 @@ func (r *CustomerPaymentGatewayConnectionService) New(ctx context.Context, custo
 		err = errors.New("missing required customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/%s/payment_gateway_connections", customerID)
+	path := fmt.Sprintf("customers/%s/payment_gateway_connections", requestconfig.EscapePathParam(customerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -84,7 +84,7 @@ func (r *CustomerPaymentGatewayConnectionService) Update(ctx context.Context, cu
 		err = errors.New("missing required payment_gateway_connection_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/%s/payment_gateway_connections/%s", customerID, paymentGatewayConnectionID)
+	path := fmt.Sprintf("customers/%s/payment_gateway_connections/%s", requestconfig.EscapePathParam(customerID), requestconfig.EscapePathParam(paymentGatewayConnectionID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, body, &res, opts...)
 	return res, err
 }
@@ -98,7 +98,7 @@ func (r *CustomerPaymentGatewayConnectionService) List(ctx context.Context, cust
 		err = errors.New("missing required customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/%s/payment_gateway_connections", customerID)
+	path := fmt.Sprintf("customers/%s/payment_gateway_connections", requestconfig.EscapePathParam(customerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, query, &res, opts...)
 	return res, err
 }
@@ -118,7 +118,7 @@ func (r *CustomerPaymentGatewayConnectionService) Delete(ctx context.Context, cu
 		err = errors.New("missing required payment_gateway_connection_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/%s/payment_gateway_connections/%s", customerID, paymentGatewayConnectionID)
+	path := fmt.Sprintf("customers/%s/payment_gateway_connections/%s", requestconfig.EscapePathParam(customerID), requestconfig.EscapePathParam(paymentGatewayConnectionID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, nil, &res, opts...)
 	return res, err
 }
@@ -133,7 +133,7 @@ func (r *CustomerPaymentGatewayConnectionService) NewByExternalID(ctx context.Co
 		err = errors.New("missing required external_customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/external_customer_id/%s/payment_gateway_connections", externalCustomerID)
+	path := fmt.Sprintf("customers/external_customer_id/%s/payment_gateway_connections", requestconfig.EscapePathParam(externalCustomerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -153,7 +153,7 @@ func (r *CustomerPaymentGatewayConnectionService) DeleteByExternalID(ctx context
 		err = errors.New("missing required payment_gateway_connection_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/external_customer_id/%s/payment_gateway_connections/%s", externalCustomerID, paymentGatewayConnectionID)
+	path := fmt.Sprintf("customers/external_customer_id/%s/payment_gateway_connections/%s", requestconfig.EscapePathParam(externalCustomerID), requestconfig.EscapePathParam(paymentGatewayConnectionID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, nil, &res, opts...)
 	return res, err
 }
@@ -167,7 +167,7 @@ func (r *CustomerPaymentGatewayConnectionService) ListByExternalID(ctx context.C
 		err = errors.New("missing required external_customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/external_customer_id/%s/payment_gateway_connections", externalCustomerID)
+	path := fmt.Sprintf("customers/external_customer_id/%s/payment_gateway_connections", requestconfig.EscapePathParam(externalCustomerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, query, &res, opts...)
 	return res, err
 }
@@ -185,7 +185,7 @@ func (r *CustomerPaymentGatewayConnectionService) UpdateByExternalID(ctx context
 		err = errors.New("missing required payment_gateway_connection_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/external_customer_id/%s/payment_gateway_connections/%s", externalCustomerID, paymentGatewayConnectionID)
+	path := fmt.Sprintf("customers/external_customer_id/%s/payment_gateway_connections/%s", requestconfig.EscapePathParam(externalCustomerID), requestconfig.EscapePathParam(paymentGatewayConnectionID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, body, &res, opts...)
 	return res, err
 }

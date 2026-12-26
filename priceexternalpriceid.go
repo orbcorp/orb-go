@@ -55,7 +55,7 @@ func (r *PriceExternalPriceIDService) Update(ctx context.Context, externalPriceI
 		err = errors.New("missing required external_price_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("prices/external_price_id/%s", externalPriceID)
+	path := fmt.Sprintf("prices/external_price_id/%s", requestconfig.EscapePathParam(externalPriceID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, body, &res, opts...)
 	return res, err
 }
@@ -69,7 +69,7 @@ func (r *PriceExternalPriceIDService) Fetch(ctx context.Context, externalPriceID
 		err = errors.New("missing required external_price_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("prices/external_price_id/%s", externalPriceID)
+	path := fmt.Sprintf("prices/external_price_id/%s", requestconfig.EscapePathParam(externalPriceID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }

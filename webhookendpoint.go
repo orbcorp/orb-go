@@ -62,7 +62,7 @@ func (r *WebhookEndpointService) Get(ctx context.Context, webhookEndpointID stri
 		err = errors.New("missing required webhook_endpoint_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("webhook_endpoints/%s", webhookEndpointID)
+	path := fmt.Sprintf("webhook_endpoints/%s", requestconfig.EscapePathParam(webhookEndpointID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -74,7 +74,7 @@ func (r *WebhookEndpointService) Update(ctx context.Context, webhookEndpointID s
 		err = errors.New("missing required webhook_endpoint_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("webhook_endpoints/%s", webhookEndpointID)
+	path := fmt.Sprintf("webhook_endpoints/%s", requestconfig.EscapePathParam(webhookEndpointID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, body, &res, opts...)
 	return res, err
 }
@@ -113,7 +113,7 @@ func (r *WebhookEndpointService) Delete(ctx context.Context, webhookEndpointID s
 		err = errors.New("missing required webhook_endpoint_id parameter")
 		return err
 	}
-	path := fmt.Sprintf("webhook_endpoints/%s", webhookEndpointID)
+	path := fmt.Sprintf("webhook_endpoints/%s", requestconfig.EscapePathParam(webhookEndpointID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, nil, nil, opts...)
 	return err
 }
@@ -126,7 +126,7 @@ func (r *WebhookEndpointService) Disable(ctx context.Context, webhookEndpointID 
 		err = errors.New("missing required webhook_endpoint_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("webhook_endpoints/%s/disable", webhookEndpointID)
+	path := fmt.Sprintf("webhook_endpoints/%s/disable", requestconfig.EscapePathParam(webhookEndpointID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }
@@ -139,7 +139,7 @@ func (r *WebhookEndpointService) Enable(ctx context.Context, webhookEndpointID s
 		err = errors.New("missing required webhook_endpoint_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("webhook_endpoints/%s/enable", webhookEndpointID)
+	path := fmt.Sprintf("webhook_endpoints/%s/enable", requestconfig.EscapePathParam(webhookEndpointID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }

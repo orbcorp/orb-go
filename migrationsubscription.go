@@ -55,7 +55,7 @@ func (r *MigrationSubscriptionService) List(ctx context.Context, migrationID str
 		err = errors.New("missing required migration_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("migrations/%s/subscriptions", migrationID)
+	path := fmt.Sprintf("migrations/%s/subscriptions", requestconfig.EscapePathParam(migrationID))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, query, &res, opts...)
 	if err != nil {
 		return nil, err

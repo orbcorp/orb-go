@@ -153,7 +153,7 @@ func (r *CustomerService) Update(ctx context.Context, customerID string, body Cu
 		err = errors.New("missing required customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/%s", customerID)
+	path := fmt.Sprintf("customers/%s", requestconfig.EscapePathParam(customerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, body, &res, opts...)
 	return res, err
 }
@@ -209,7 +209,7 @@ func (r *CustomerService) Delete(ctx context.Context, customerID string, opts ..
 		err = errors.New("missing required customer_id parameter")
 		return err
 	}
-	path := fmt.Sprintf("customers/%s", customerID)
+	path := fmt.Sprintf("customers/%s", requestconfig.EscapePathParam(customerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, nil, nil, opts...)
 	return err
 }
@@ -225,7 +225,7 @@ func (r *CustomerService) NewPortalSession(ctx context.Context, customerID strin
 		err = errors.New("missing required customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/%s/portal_sessions", customerID)
+	path := fmt.Sprintf("customers/%s/portal_sessions", requestconfig.EscapePathParam(customerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -241,7 +241,7 @@ func (r *CustomerService) NewPortalSessionByExternalID(ctx context.Context, exte
 		err = errors.New("missing required external_customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/external_customer_id/%s/portal_sessions", externalCustomerID)
+	path := fmt.Sprintf("customers/external_customer_id/%s/portal_sessions", requestconfig.EscapePathParam(externalCustomerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -258,7 +258,7 @@ func (r *CustomerService) Fetch(ctx context.Context, customerID string, opts ...
 		err = errors.New("missing required customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/%s", customerID)
+	path := fmt.Sprintf("customers/%s", requestconfig.EscapePathParam(customerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -274,7 +274,7 @@ func (r *CustomerService) FetchByExternalID(ctx context.Context, externalCustome
 		err = errors.New("missing required external_customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/external_customer_id/%s", externalCustomerID)
+	path := fmt.Sprintf("customers/external_customer_id/%s", requestconfig.EscapePathParam(externalCustomerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -289,7 +289,7 @@ func (r *CustomerService) ResetPortalURL(ctx context.Context, customerID string,
 		err = errors.New("missing required customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/%s/reset_portal_url", customerID)
+	path := fmt.Sprintf("customers/%s/reset_portal_url", requestconfig.EscapePathParam(customerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }
@@ -304,7 +304,7 @@ func (r *CustomerService) ResetPortalURLByExternalID(ctx context.Context, extern
 		err = errors.New("missing required external_customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/external_customer_id/%s/reset_portal_url", externalCustomerID)
+	path := fmt.Sprintf("customers/external_customer_id/%s/reset_portal_url", requestconfig.EscapePathParam(externalCustomerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }
@@ -322,7 +322,7 @@ func (r *CustomerService) SyncPaymentMethodsFromGateway(ctx context.Context, cus
 		err = errors.New("missing required customer_id parameter")
 		return err
 	}
-	path := fmt.Sprintf("customers/%s/sync_payment_methods_from_gateway", customerID)
+	path := fmt.Sprintf("customers/%s/sync_payment_methods_from_gateway", requestconfig.EscapePathParam(customerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, nil, opts...)
 	return err
 }
@@ -340,7 +340,7 @@ func (r *CustomerService) SyncPaymentMethodsFromGatewayByExternalCustomerID(ctx 
 		err = errors.New("missing required external_customer_id parameter")
 		return err
 	}
-	path := fmt.Sprintf("customers/external_customer_id/%s/sync_payment_methods_from_gateway", externalCustomerID)
+	path := fmt.Sprintf("customers/external_customer_id/%s/sync_payment_methods_from_gateway", requestconfig.EscapePathParam(externalCustomerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, nil, opts...)
 	return err
 }
@@ -355,7 +355,7 @@ func (r *CustomerService) UpdateByExternalID(ctx context.Context, id string, bod
 		err = errors.New("missing required id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("customers/external_customer_id/%s", id)
+	path := fmt.Sprintf("customers/external_customer_id/%s", requestconfig.EscapePathParam(id))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, body, &res, opts...)
 	return res, err
 }

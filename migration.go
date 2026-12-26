@@ -69,7 +69,7 @@ func (r *MigrationService) Get(ctx context.Context, migrationID string, opts ...
 		err = errors.New("missing required migration_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("migrations/%s", migrationID)
+	path := fmt.Sprintf("migrations/%s", requestconfig.EscapePathParam(migrationID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -112,7 +112,7 @@ func (r *MigrationService) Cancel(ctx context.Context, migrationID string, opts 
 		err = errors.New("missing required migration_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("migrations/%s/cancel", migrationID)
+	path := fmt.Sprintf("migrations/%s/cancel", requestconfig.EscapePathParam(migrationID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }

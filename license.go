@@ -61,7 +61,7 @@ func (r *LicenseService) Get(ctx context.Context, licenseID string, opts ...opti
 		err = errors.New("missing required license_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("licenses/%s", licenseID)
+	path := fmt.Sprintf("licenses/%s", requestconfig.EscapePathParam(licenseID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -118,7 +118,7 @@ func (r *LicenseService) Deactivate(ctx context.Context, licenseID string, body 
 		err = errors.New("missing required license_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("licenses/%s/deactivate", licenseID)
+	path := fmt.Sprintf("licenses/%s/deactivate", requestconfig.EscapePathParam(licenseID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -130,7 +130,7 @@ func (r *LicenseService) GetByExternalID(ctx context.Context, externalLicenseID 
 		err = errors.New("missing required external_license_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("licenses/external_license_id/%s", externalLicenseID)
+	path := fmt.Sprintf("licenses/external_license_id/%s", requestconfig.EscapePathParam(externalLicenseID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, query, &res, opts...)
 	return res, err
 }

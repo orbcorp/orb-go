@@ -52,7 +52,7 @@ func (r *AlertService) Get(ctx context.Context, alertID string, opts ...option.R
 		err = errors.New("missing required alert_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("alerts/%s", alertID)
+	path := fmt.Sprintf("alerts/%s", requestconfig.EscapePathParam(alertID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -67,7 +67,7 @@ func (r *AlertService) Update(ctx context.Context, alertConfigurationID string, 
 		err = errors.New("missing required alert_configuration_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("alerts/%s", alertConfigurationID)
+	path := fmt.Sprintf("alerts/%s", requestconfig.EscapePathParam(alertConfigurationID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, body, &res, opts...)
 	return res, err
 }
@@ -130,7 +130,7 @@ func (r *AlertService) Delete(ctx context.Context, alertConfigurationID string, 
 		err = errors.New("missing required alert_configuration_id parameter")
 		return err
 	}
-	path := fmt.Sprintf("alerts/%s", alertConfigurationID)
+	path := fmt.Sprintf("alerts/%s", requestconfig.EscapePathParam(alertConfigurationID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, nil, nil, opts...)
 	return err
 }
@@ -159,7 +159,7 @@ func (r *AlertService) NewForCustomer(ctx context.Context, customerID string, bo
 		err = errors.New("missing required customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("alerts/customer_id/%s", customerID)
+	path := fmt.Sprintf("alerts/customer_id/%s", requestconfig.EscapePathParam(customerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -188,7 +188,7 @@ func (r *AlertService) NewForExternalCustomer(ctx context.Context, externalCusto
 		err = errors.New("missing required external_customer_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("alerts/external_customer_id/%s", externalCustomerID)
+	path := fmt.Sprintf("alerts/external_customer_id/%s", requestconfig.EscapePathParam(externalCustomerID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -217,7 +217,7 @@ func (r *AlertService) NewForPlan(ctx context.Context, planID string, body Alert
 		err = errors.New("missing required plan_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("alerts/plan_id/%s", planID)
+	path := fmt.Sprintf("alerts/plan_id/%s", requestconfig.EscapePathParam(planID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -244,7 +244,7 @@ func (r *AlertService) NewForSubscription(ctx context.Context, subscriptionID st
 		err = errors.New("missing required subscription_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("alerts/subscription_id/%s", subscriptionID)
+	path := fmt.Sprintf("alerts/subscription_id/%s", requestconfig.EscapePathParam(subscriptionID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -258,7 +258,7 @@ func (r *AlertService) Disable(ctx context.Context, alertConfigurationID string,
 		err = errors.New("missing required alert_configuration_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("alerts/%s/disable", alertConfigurationID)
+	path := fmt.Sprintf("alerts/%s/disable", requestconfig.EscapePathParam(alertConfigurationID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -272,7 +272,7 @@ func (r *AlertService) Enable(ctx context.Context, alertConfigurationID string, 
 		err = errors.New("missing required alert_configuration_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("alerts/%s/enable", alertConfigurationID)
+	path := fmt.Sprintf("alerts/%s/enable", requestconfig.EscapePathParam(alertConfigurationID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }

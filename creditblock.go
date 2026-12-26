@@ -47,7 +47,7 @@ func (r *CreditBlockService) Get(ctx context.Context, blockID string, opts ...op
 		err = errors.New("missing required block_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("credit_blocks/%s", blockID)
+	path := fmt.Sprintf("credit_blocks/%s", requestconfig.EscapePathParam(blockID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -67,7 +67,7 @@ func (r *CreditBlockService) Update(ctx context.Context, blockID string, body Cr
 		err = errors.New("missing required block_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("credit_blocks/%s", blockID)
+	path := fmt.Sprintf("credit_blocks/%s", requestconfig.EscapePathParam(blockID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, body, &res, opts...)
 	return res, err
 }
@@ -94,7 +94,7 @@ func (r *CreditBlockService) Delete(ctx context.Context, blockID string, opts ..
 		err = errors.New("missing required block_id parameter")
 		return err
 	}
-	path := fmt.Sprintf("credit_blocks/%s", blockID)
+	path := fmt.Sprintf("credit_blocks/%s", requestconfig.EscapePathParam(blockID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, nil, nil, opts...)
 	return err
 }
@@ -122,7 +122,7 @@ func (r *CreditBlockService) ListInvoices(ctx context.Context, blockID string, o
 		err = errors.New("missing required block_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("credit_blocks/%s/invoices", blockID)
+	path := fmt.Sprintf("credit_blocks/%s/invoices", requestconfig.EscapePathParam(blockID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }

@@ -109,7 +109,7 @@ func (r *CreditNoteService) Fetch(ctx context.Context, creditNoteID string, opts
 		err = errors.New("missing required credit_note_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("credit_notes/%s", creditNoteID)
+	path := fmt.Sprintf("credit_notes/%s", requestconfig.EscapePathParam(creditNoteID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }

@@ -327,7 +327,7 @@ func (r *SubscriptionService) Update(ctx context.Context, subscriptionID string,
 		err = errors.New("missing required subscription_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("subscriptions/%s", subscriptionID)
+	path := fmt.Sprintf("subscriptions/%s", requestconfig.EscapePathParam(subscriptionID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, body, &res, opts...)
 	return res, err
 }
@@ -452,7 +452,7 @@ func (r *SubscriptionService) Cancel(ctx context.Context, subscriptionID string,
 		err = errors.New("missing required subscription_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("subscriptions/%s/cancel", subscriptionID)
+	path := fmt.Sprintf("subscriptions/%s/cancel", requestconfig.EscapePathParam(subscriptionID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -465,7 +465,7 @@ func (r *SubscriptionService) Fetch(ctx context.Context, subscriptionID string, 
 		err = errors.New("missing required subscription_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("subscriptions/%s", subscriptionID)
+	path := fmt.Sprintf("subscriptions/%s", requestconfig.EscapePathParam(subscriptionID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -486,7 +486,7 @@ func (r *SubscriptionService) FetchCosts(ctx context.Context, subscriptionID str
 		err = errors.New("missing required subscription_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("subscriptions/%s/costs", subscriptionID)
+	path := fmt.Sprintf("subscriptions/%s/costs", requestconfig.EscapePathParam(subscriptionID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, query, &res, opts...)
 	return res, err
 }
@@ -503,7 +503,7 @@ func (r *SubscriptionService) FetchSchedule(ctx context.Context, subscriptionID 
 		err = errors.New("missing required subscription_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("subscriptions/%s/schedule", subscriptionID)
+	path := fmt.Sprintf("subscriptions/%s/schedule", requestconfig.EscapePathParam(subscriptionID))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, query, &res, opts...)
 	if err != nil {
 		return nil, err
@@ -728,7 +728,7 @@ func (r *SubscriptionService) FetchUsage(ctx context.Context, subscriptionID str
 		err = errors.New("missing required subscription_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("subscriptions/%s/usage", subscriptionID)
+	path := fmt.Sprintf("subscriptions/%s/usage", requestconfig.EscapePathParam(subscriptionID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, query, &res, opts...)
 	return res, err
 }
@@ -863,7 +863,7 @@ func (r *SubscriptionService) PriceIntervals(ctx context.Context, subscriptionID
 		err = errors.New("missing required subscription_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("subscriptions/%s/price_intervals", subscriptionID)
+	path := fmt.Sprintf("subscriptions/%s/price_intervals", requestconfig.EscapePathParam(subscriptionID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -875,7 +875,7 @@ func (r *SubscriptionService) RedeemCoupon(ctx context.Context, subscriptionID s
 		err = errors.New("missing required subscription_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("subscriptions/%s/redeem_coupon", subscriptionID)
+	path := fmt.Sprintf("subscriptions/%s/redeem_coupon", requestconfig.EscapePathParam(subscriptionID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -1080,7 +1080,7 @@ func (r *SubscriptionService) SchedulePlanChange(ctx context.Context, subscripti
 		err = errors.New("missing required subscription_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("subscriptions/%s/schedule_plan_change", subscriptionID)
+	path := fmt.Sprintf("subscriptions/%s/schedule_plan_change", requestconfig.EscapePathParam(subscriptionID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -1093,7 +1093,7 @@ func (r *SubscriptionService) TriggerPhase(ctx context.Context, subscriptionID s
 		err = errors.New("missing required subscription_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("subscriptions/%s/trigger_phase", subscriptionID)
+	path := fmt.Sprintf("subscriptions/%s/trigger_phase", requestconfig.EscapePathParam(subscriptionID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -1124,7 +1124,7 @@ func (r *SubscriptionService) UnscheduleCancellation(ctx context.Context, subscr
 		err = errors.New("missing required subscription_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("subscriptions/%s/unschedule_cancellation", subscriptionID)
+	path := fmt.Sprintf("subscriptions/%s/unschedule_cancellation", requestconfig.EscapePathParam(subscriptionID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }
@@ -1140,7 +1140,7 @@ func (r *SubscriptionService) UnscheduleFixedFeeQuantityUpdates(ctx context.Cont
 		err = errors.New("missing required subscription_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("subscriptions/%s/unschedule_fixed_fee_quantity_updates", subscriptionID)
+	path := fmt.Sprintf("subscriptions/%s/unschedule_fixed_fee_quantity_updates", requestconfig.EscapePathParam(subscriptionID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -1167,7 +1167,7 @@ func (r *SubscriptionService) UnschedulePendingPlanChanges(ctx context.Context, 
 		err = errors.New("missing required subscription_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("subscriptions/%s/unschedule_pending_plan_changes", subscriptionID)
+	path := fmt.Sprintf("subscriptions/%s/unschedule_pending_plan_changes", requestconfig.EscapePathParam(subscriptionID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }
@@ -1192,7 +1192,7 @@ func (r *SubscriptionService) UpdateFixedFeeQuantity(ctx context.Context, subscr
 		err = errors.New("missing required subscription_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("subscriptions/%s/update_fixed_fee_quantity", subscriptionID)
+	path := fmt.Sprintf("subscriptions/%s/update_fixed_fee_quantity", requestconfig.EscapePathParam(subscriptionID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }
@@ -1221,7 +1221,7 @@ func (r *SubscriptionService) UpdateTrial(ctx context.Context, subscriptionID st
 		err = errors.New("missing required subscription_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("subscriptions/%s/update_trial", subscriptionID)
+	path := fmt.Sprintf("subscriptions/%s/update_trial", requestconfig.EscapePathParam(subscriptionID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
 	return res, err
 }

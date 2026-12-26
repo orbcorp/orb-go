@@ -68,7 +68,7 @@ func (r *MetricService) Update(ctx context.Context, metricID string, body Metric
 		err = errors.New("missing required metric_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("metrics/%s", metricID)
+	path := fmt.Sprintf("metrics/%s", requestconfig.EscapePathParam(metricID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPut, path, body, &res, opts...)
 	return res, err
 }
@@ -117,7 +117,7 @@ func (r *MetricService) Archive(ctx context.Context, metricID string, opts ...op
 		err = errors.New("missing required metric_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("metrics/%s/archive", metricID)
+	path := fmt.Sprintf("metrics/%s/archive", requestconfig.EscapePathParam(metricID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }
@@ -131,7 +131,7 @@ func (r *MetricService) Fetch(ctx context.Context, metricID string, opts ...opti
 		err = errors.New("missing required metric_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("metrics/%s", metricID)
+	path := fmt.Sprintf("metrics/%s", requestconfig.EscapePathParam(metricID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -145,7 +145,7 @@ func (r *MetricService) Publish(ctx context.Context, metricID string, opts ...op
 		err = errors.New("missing required metric_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("metrics/%s/publish", metricID)
+	path := fmt.Sprintf("metrics/%s/publish", requestconfig.EscapePathParam(metricID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }
@@ -159,7 +159,7 @@ func (r *MetricService) Unarchive(ctx context.Context, metricID string, opts ...
 		err = errors.New("missing required metric_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("metrics/%s/unarchive", metricID)
+	path := fmt.Sprintf("metrics/%s/unarchive", requestconfig.EscapePathParam(metricID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }

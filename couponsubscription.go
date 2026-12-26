@@ -54,7 +54,7 @@ func (r *CouponSubscriptionService) List(ctx context.Context, couponID string, q
 		err = errors.New("missing required coupon_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("coupons/%s/subscriptions", couponID)
+	path := fmt.Sprintf("coupons/%s/subscriptions", requestconfig.EscapePathParam(couponID))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, query, &res, opts...)
 	if err != nil {
 		return nil, err

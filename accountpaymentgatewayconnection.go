@@ -73,7 +73,7 @@ func (r *AccountPaymentGatewayConnectionService) Fetch(ctx context.Context, paym
 		err = errors.New("missing required payment_gateway_connection_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("account/payment_gateway_connections/%s", paymentGatewayConnectionID)
+	path := fmt.Sprintf("account/payment_gateway_connections/%s", requestconfig.EscapePathParam(paymentGatewayConnectionID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }

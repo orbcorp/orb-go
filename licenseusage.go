@@ -61,7 +61,7 @@ func (r *LicenseUsageService) GetUsage(ctx context.Context, licenseID string, qu
 		err = errors.New("missing required license_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("licenses/%s/usage", licenseID)
+	path := fmt.Sprintf("licenses/%s/usage", requestconfig.EscapePathParam(licenseID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, query, &res, opts...)
 	return res, err
 }

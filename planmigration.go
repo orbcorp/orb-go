@@ -59,7 +59,7 @@ func (r *PlanMigrationService) Get(ctx context.Context, planID string, migration
 		err = errors.New("missing required migration_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("plans/%s/migrations/%s", planID, migrationID)
+	path := fmt.Sprintf("plans/%s/migrations/%s", requestconfig.EscapePathParam(planID), requestconfig.EscapePathParam(migrationID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
 }
@@ -76,7 +76,7 @@ func (r *PlanMigrationService) List(ctx context.Context, planID string, query Pl
 		err = errors.New("missing required plan_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("plans/%s/migrations", planID)
+	path := fmt.Sprintf("plans/%s/migrations", requestconfig.EscapePathParam(planID))
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, query, &res, opts...)
 	if err != nil {
 		return nil, err
@@ -108,7 +108,7 @@ func (r *PlanMigrationService) Cancel(ctx context.Context, planID string, migrat
 		err = errors.New("missing required migration_id parameter")
 		return nil, err
 	}
-	path := fmt.Sprintf("plans/%s/migrations/%s/cancel", planID, migrationID)
+	path := fmt.Sprintf("plans/%s/migrations/%s/cancel", requestconfig.EscapePathParam(planID), requestconfig.EscapePathParam(migrationID))
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, &res, opts...)
 	return res, err
 }
