@@ -132,8 +132,12 @@ type Coupon struct {
 	ID string `json:"id" api:"required"`
 	// An archived coupon can no longer be redeemed. Active coupons will have a value
 	// of null for `archived_at`; this field will be non-null for archived coupons.
-	ArchivedAt time.Time      `json:"archived_at" api:"required,nullable" format:"date-time"`
-	Discount   CouponDiscount `json:"discount" api:"required"`
+	ArchivedAt time.Time `json:"archived_at" api:"required,nullable" format:"date-time"`
+	// The currency or custom pricing unit of an amount discount coupon. The coupon can
+	// only be redeemed on subscriptions invoiced in it. `null` for percentage discount
+	// coupons.
+	Currency string         `json:"currency" api:"required,nullable"`
+	Discount CouponDiscount `json:"discount" api:"required"`
 	// This allows for a coupon's discount to apply for a limited time (determined in
 	// months); a `null` value here means "unlimited time".
 	DurationInMonths int64 `json:"duration_in_months" api:"required,nullable"`
@@ -151,6 +155,7 @@ type Coupon struct {
 type couponJSON struct {
 	ID               apijson.Field
 	ArchivedAt       apijson.Field
+	Currency         apijson.Field
 	Discount         apijson.Field
 	DurationInMonths apijson.Field
 	MaxRedemptions   apijson.Field
@@ -273,9 +278,12 @@ func (r CouponNewParams) MarshalJSON() (data []byte, err error) {
 }
 
 type CouponNewParamsDiscount struct {
-	DiscountType       param.Field[CouponNewParamsDiscountDiscountType] `json:"discount_type" api:"required"`
-	AmountDiscount     param.Field[string]                              `json:"amount_discount"`
-	PercentageDiscount param.Field[float64]                             `json:"percentage_discount"`
+	DiscountType   param.Field[CouponNewParamsDiscountDiscountType] `json:"discount_type" api:"required"`
+	AmountDiscount param.Field[string]                              `json:"amount_discount"`
+	// An ISO 4217 currency string for the discount amount. The coupon can only be
+	// redeemed on subscriptions invoiced in this currency.
+	Currency           param.Field[string]  `json:"currency"`
+	PercentageDiscount param.Field[float64] `json:"percentage_discount"`
 }
 
 func (r CouponNewParamsDiscount) MarshalJSON() (data []byte, err error) {
@@ -319,6 +327,9 @@ func (r CouponNewParamsDiscountNewCouponPercentageDiscountDiscountType) IsKnown(
 type CouponNewParamsDiscountNewCouponAmountDiscount struct {
 	AmountDiscount param.Field[string]                                                     `json:"amount_discount" api:"required"`
 	DiscountType   param.Field[CouponNewParamsDiscountNewCouponAmountDiscountDiscountType] `json:"discount_type" api:"required"`
+	// An ISO 4217 currency string for the discount amount. The coupon can only be
+	// redeemed on subscriptions invoiced in this currency.
+	Currency param.Field[string] `json:"currency"`
 }
 
 func (r CouponNewParamsDiscountNewCouponAmountDiscount) MarshalJSON() (data []byte, err error) {
