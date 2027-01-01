@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.155.0](https://github.com/orbcorp/orb-go/compare/v1.154.0...v1.155.0) (2027-01-01)
+
+
+### Features
+
+* **api:** api update ([a082f06](https://github.com/orbcorp/orb-go/commit/a082f066123a5bb363ccbf0f728aa836da7a6bdb))
+
 ## [1.154.0](https://github.com/orbcorp/orb-go/compare/v1.153.1...v1.154.0) (2026-12-24)
 
 
